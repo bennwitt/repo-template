@@ -226,6 +226,70 @@ def test_adoption_keeps_a_flat_src_layout(tmp_path: Path) -> None:
     assert not update_project(root, check=True).needs_attention
 
 
+UV_BUILD = '\n[build-system]\nrequires = ["uv_build"]\nbuild-backend = "uv_build"\n'
+
+
+@pytest.mark.parametrize(
+    "backend",
+    [
+        'module-root = "svc/api"\nmodule-name = "app"\n',
+        'module-root = "svc/api"\n',
+        'module-name = "app"\n',
+        'module-root = ""\n',
+    ],
+)
+def test_adoption_keeps_a_module_the_build_backend_puts_outside_src(
+    tmp_path: Path, backend: str
+) -> None:
+    root = tmp_path / "layered"
+    (root / "svc/api/app").mkdir(parents=True)
+    (root / "pyproject.toml").write_text(
+        '[project]\nname = "layered"\nversion = "1.0.0"\n'
+        + UV_BUILD
+        + "\n[tool.uv.build-backend]\n"
+        + backend
+    )
+
+    update_project(root)
+
+    assert not (root / "src").exists()
+    assert not (root / "tests/test_smoke.py").exists()
+    assert "mypy" not in tomllib.loads((root / "pyproject.toml").read_text())["tool"]
+    assert not update_project(root, check=True).needs_attention
+
+
+def test_update_stops_managing_a_scaffold_the_build_backend_doesnt_use(tmp_path: Path) -> None:
+    root = tmp_path / "layered"
+    root.mkdir()
+    (root / "pyproject.toml").write_text('[project]\nname = "layered"\nversion = "1.0.0"\n')
+    update_project(root)
+    assert "src/layered/py.typed" in json.loads((root / ".repo-template.json").read_text())["files"]
+    with (root / "pyproject.toml").open("a") as pyproject:
+        pyproject.write('\n[tool.uv.build-backend]\nmodule-root = "svc/api"\nmodule-name = "app"\n')
+
+    update_project(root)
+
+    assert (
+        "src/layered/py.typed"
+        not in json.loads((root / ".repo-template.json").read_text())["files"]
+    )
+    assert not update_project(root, check=True).needs_attention
+
+
+@pytest.mark.parametrize("backend", ["", '\n[tool.uv.build-backend]\nmodule-root = "src"\n'])
+def test_a_uv_build_backend_in_src_keeps_the_package_scaffold(tmp_path: Path, backend: str) -> None:
+    root = tmp_path / "plain"
+    root.mkdir()
+    (root / "pyproject.toml").write_text(
+        '[project]\nname = "plain"\nversion = "1.0.0"\n' + UV_BUILD + backend
+    )
+
+    update_project(root)
+
+    assert (root / "src/plain/py.typed").is_file()
+    assert not update_project(root, check=True).needs_attention
+
+
 def test_adoption_asks_to_move_an_existing_claude_guide_into_agents_md(tmp_path: Path) -> None:
     root = _existing_repository(tmp_path / "guided", claude="# Guide\n\nRun the tests.\n")
 

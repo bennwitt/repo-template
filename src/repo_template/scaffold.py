@@ -423,9 +423,34 @@ def new_project(
 
 
 def _uses_package_layout(root: Path, context: ProjectContext) -> bool:
-    """False when the code already lives in src/ but not in src/<package>/: a flat layout."""
+    """False when the code lives anywhere but src/<package>/: a flat layout in src/, or a uv_build
+    `module-root` or `module-name` in pyproject.toml that puts the package elsewhere."""
+    declared = _declared_module(root, context.package_name)
+    if declared is not None:
+        module_root, names = declared
+        return module_root == Path("src") and context.package_name in names
     src = root / "src"
     return not src.is_dir() or (src / context.package_name).is_dir()
+
+
+def _declared_module(root: Path, package: str) -> tuple[Path, list[str]] | None:
+    """The module root and names that [tool.uv.build-backend] declares, with uv_build's default
+    (src/, and `package`) for whichever it leaves out, or None when it declares neither."""
+    try:
+        data = tomllib.loads((root / "pyproject.toml").read_text())
+    except (OSError, tomllib.TOMLDecodeError):
+        return None
+    uv = data.get("tool", {}).get("uv", {})
+    backend = uv.get("build-backend") if isinstance(uv, dict) else None
+    if not isinstance(backend, dict) or not {"module-root", "module-name"} & backend.keys():
+        return None
+    module_root = backend.get("module-root", "src")
+    names = backend.get("module-name", package)
+    if isinstance(names, str):
+        names = [names]
+    if not isinstance(module_root, str) or not isinstance(names, list):
+        return None
+    return Path(module_root), [name for name in names if isinstance(name, str)]
 
 
 def read_manifest(root: Path) -> dict[str, Any]:

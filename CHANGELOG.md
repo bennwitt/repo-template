@@ -38,6 +38,12 @@ Document the end-to-end update process for keeping the standards machine checkou
 
 ## Unreleased
 
+- `update` no longer creates `src/<package>/`, its smoke test or a `[tool.mypy]` table naming it
+  in a repository whose `[tool.uv.build-backend]` `module-root` or `module-name` puts the
+  package somewhere else (for example `module-root = "svc/contxt"`). Before, a repository
+  without a `src/` folder got the scaffold back on every update. A scaffold an earlier update
+  recorded is dropped from the manifest; delete the folder itself by hand.
+
 - Add the `taxonomy` and `neo4j` packs and extend `knowledge-graph` from one skill to six:
   - `knowledge-graph`: this repository's new `graph-rag` (whether a graph beats hybrid vector
     search at all, seed-then-expand with a bounded personalized walk, hub dampening,
