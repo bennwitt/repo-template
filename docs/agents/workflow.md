@@ -73,6 +73,9 @@ Format only project-owned files, never recursively through installed skill symli
 | Drive or test a browser | playwright-cli or stagehand-browse | playwright or stagehand pack |
 | Build UI from a Figma design | figma-implement-design | figma pack |
 | Design search or retrieval | hybrid-search, rag-architect | retrieval pack |
+| Decide on and evaluate graph retrieval | graph-rag | knowledge-graph pack |
+| Build a knowledge graph | kg-builder, knowledge-graph-extraction | knowledge-graph pack |
+| Design or apply a taxonomy | taxonomy-design, taxonomy-classification | taxonomy pack |
 | Evaluate or optimize prompts | promptfoo-evals, dspy-gepa-optimizer | prompt-optimization pack |
 | Design or audit an agent's architecture | agent-architecture | agent-patterns pack |
 | Instrument a feature | observability-and-instrumentation | sre pack |

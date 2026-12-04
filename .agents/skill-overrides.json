@@ -149,6 +149,16 @@
       "description": "description: \"Use when the user wants to design, redesign, shape, critique, audit, polish, simplify, harden, animate, or otherwise improve a frontend interface: websites, landing pages, dashboards, product UI, components, forms, settings, onboarding, empty states, and native iOS or Android screens. Handles UX review, hierarchy, layout, typography, color, motion, UX copy, accessibility, responsive behavior, edge cases, and capturing or documenting design systems (DESIGN.md, tokens). Also for making bland UI bolder, loud UI quieter, or ambitious visual effects. Not for backend-only or non-UI tasks.\"\n"
     }
   },
+  "kg-builder": {
+    "why": "Upstream is ~480 characters and hands off to a task-decomposer skill this catalog doesn't carry.",
+    "frontmatter": {
+      "description": "Design and build a knowledge graph from documents: competency questions, an ontology with domain and range, entity, relation and event extraction, a sampled quality gate, entity resolution (blocking, matching, merge with undo), provenance and supersession, GraphRAG serving. Use to plan or review the whole build."
+    },
+    "upstream": "fdc6afdfe2d1aa9365e17a7ed20f9a559057a517",
+    "base": {
+      "description": "description: 'Designs and builds knowledge graphs from documents — ontology modeling with domain/range constraints, entity/relation/event extraction, entity resolution, provenance and supersession, and GraphRAG serving. Use when asked to \"build a knowledge graph\", \"design an ontology\", \"extract entities and relations\", \"deduplicate entities\", \"entity resolution\", \"add GraphRAG\", or \"graph memory for an agent\". NOT for multi-agent task graphs or agent orchestration, use task-decomposer.'\n"
+    }
+  },
   "langchain-dependencies": {
     "why": "Upstream triggers on \"setting up a new project\" of any kind.",
     "frontmatter": {
@@ -199,6 +209,86 @@
     "base": {
       "description": "description: \"Build, deploy, evaluate, optimize, fine-tune, and manage Microsoft Foundry agents, models, and resources end to end. USE FOR: foundry, azd ai agent, azd provision/deploy, hosted agent scaffold/develop/run/deploy/troubleshoot, prompt agent, managed harness agent, Copilot harness, voice agent, create/update/invoke/evaluate agent, add tool to agent, agent insights, batch/continuous eval, continuous monitoring, agent CI/CD, optimize/improve prompt, optimize agent instructions, Agent Optimizer, dataset curation from traces, deploy model, model fine-tuning (SFT/DPO/RFT), Foundry project, RBAC, role assignment, permissions, quota, capacity, region, deployment failure, AI Services, create Foundry resource, knowledge index, customize deployment, onboard, availability, training-data, grader, distillation, large file upload. DO NOT USE FOR: Azure Functions, App Service, general Azure deploy (use azure-deploy), general Azure prep (use azure-prepare).\"\n",
       "disable-model-invocation": null
+    }
+  },
+  "neo4j-cypher-skill": {
+    "why": "Upstream is ~590 characters and names sibling skills this catalog doesn't carry.",
+    "frontmatter": {
+      "description": "Write, optimize and validate Cypher 25 queries for Neo4j 2025.x and 2026.x: MATCH, MERGE, subqueries, batch writes, indexes, vector and fulltext SEARCH, APOC, graph types, query plans. Use when authoring or tuning Cypher. Not for driver migration or server administration."
+    },
+    "upstream": "b4897939eb7db8dded1994bd9c4009bb9bbde217",
+    "base": {
+      "description": "description: Generates, optimizes, and validates Cypher 25 queries for Neo4j 2025.x and 2026.x.\n  Use when writing new Cypher queries, optimizing slow queries, graph pattern matching, vector\n  or fulltext search, subqueries, or batch writes. Covers MATCH, MERGE, CREATE, WITH, RETURN,\n  CALL, UNWIND, FOREACH, LOAD CSV, SEARCH, expressions, functions, indexes, and subqueries.\n  Does NOT handle driver migration or API changes — use neo4j-migration-skill.\n  Does NOT cover DB administration or server ops — use neo4j-cli-tools-skill.\n  Does NOT cover Cypher on the relate embedded engine — use the relate skill.\n"
+    }
+  },
+  "neo4j-document-import-skill": {
+    "why": "Upstream is ~750 characters and names sibling skills this catalog doesn't carry. Upstream also pre-approves every Bash command and any web fetch while the skill is active; that stays with the session's own permission settings.",
+    "frontmatter": {
+      "description": "Ingest documents into Neo4j as a knowledge graph: chunking PDFs, HTML and text, LLM entity and relationship extraction with neo4j-graphrag SimpleKGPipeline, schema-guided extraction, entity resolution, Document to Chunk to Entity structure, LangChain and LlamaIndex loaders. Not for CSV import or retrieval afterwards.",
+      "allowed-tools": "Read"
+    },
+    "upstream": "583e7669c19a7b6c5378ec0a7c7ad256e256c273",
+    "base": {
+      "description": "description: Ingests unstructured and semi-structured documents into Neo4j as a knowledge graph.\n  Use when chunking PDFs, HTML, plain text, or Markdown; extracting entities and relationships\n  from text with an LLM (SimpleKGPipeline, neo4j-graphrag); loading JSON via apoc.load.json;\n  building Document→Chunk→Entity graph structures; or connecting LangChain/LlamaIndex document\n  loaders to Neo4j. Covers neo4j-graphrag SimpleKGPipeline, LLM Graph Builder web UI, entity\n  resolution, chunking strategies, and graph schema design for RAG pipelines.\n  Does NOT handle structured CSV/relational import — use neo4j-import-skill.\n  Does NOT handle GraphRAG retrieval after ingestion — use neo4j-graphrag-skill.\n  Does NOT handle vector index creation — use neo4j-vector-index-skill.\n",
+      "allowed-tools": "allowed-tools: Bash WebFetch\n"
+    }
+  },
+  "neo4j-gds-skill": {
+    "why": "Upstream is ~800 characters and names sibling skills this catalog doesn't carry. Upstream also pre-approves every Bash command and any web fetch while the skill is active; that stays with the session's own permission settings.",
+    "frontmatter": {
+      "description": "Neo4j Graph Data Science plugin through the Python client 2.x or Cypher: graph projections and catalog, stream, stats, mutate and write modes, memory estimation, PageRank, Louvain, WCC, FastRP, KNN, node similarity, ML pipelines. For self-managed Neo4j or Aura Pro with GDS installed; not Aura Graph Analytics sessions.",
+      "allowed-tools": "Read"
+    },
+    "upstream": "009445051c91dcde9a5fd578b09ec4ef66a14714",
+    "base": {
+      "description": "description: Neo4j Graph Data Science (GDS) embedded plugin via Python client or Cypher —\n  covers graphdatascience client 2.x, GraphDataScience, gds.graph.project.native,\n  gds.graph.project.cypher, snake_case endpoints, graph catalog operations,\n  stream/stats/mutate/write modes, memory estimation, PageRank, Louvain, WCC, FastRP, KNN,\n  Node Similarity, ML pipelines, and cleanup. Use for Aura Pro, self-managed, local, or\n  offline Neo4j DBMS with the GDS plugin installed. Does NOT cover Aura Graph Analytics\n  GDS Sessions, AuraGraphDataScience, GdsSessions, gds.graph.project.remote, or AuraDB\n  Cypher API projection/session management — use neo4j-aura-graph-analytics-skill.\n  Does NOT handle Cypher authoring — use neo4j-cypher-skill.\n  Does NOT cover driver setup — use neo4j-driver-python-skill or other driver skill.\n",
+      "allowed-tools": "allowed-tools: Bash WebFetch\n"
+    }
+  },
+  "neo4j-graphrag-skill": {
+    "why": "Upstream is ~870 characters and names sibling skills this catalog doesn't carry. Upstream also pre-approves every Bash command and any web fetch while the skill is active; that stays with the session's own permission settings.",
+    "frontmatter": {
+      "description": "GraphRAG retrieval on Neo4j with the neo4j-graphrag Python package (1.22+): choosing Vector, Hybrid, VectorCypher, HybridCypher, Text2Cypher or Tools retrievers, retrieval_query Cypher, filters, LLM and embedder providers, pipeline wiring. Not for building the graph (neo4j-document-import-skill) or plain vector search.",
+      "allowed-tools": "Read"
+    },
+    "upstream": "7476dcf78267db73b73a59d431995b430160cbe5",
+    "base": {
+      "description": "description: Build GraphRAG retrieval pipelines on Neo4j using the neo4j-graphrag Python\n  package (v1.22.0+). Covers retriever selection (VectorRetriever, HybridRetriever,\n  VectorCypherRetriever, HybridCypherRetriever, Text2CypherRetriever, ToolsRetriever),\n  external vector DB retrievers (Weaviate, Pinecone, Qdrant), retrieval_query Cypher\n  fragments, query_params, filters, GraphRAG pipeline wiring (GraphRAG + LLM + prompt),\n  all LLM providers (OpenAI, Anthropic, Gemini/VertexAI, Bedrock, Cohere, Mistral, Ollama),\n  embedder setup, index creation, token usage tracking, Cypher 25 SEARCH clause, and\n  LangChain/LlamaIndex integration. Does NOT handle KG construction — use\n  neo4j-document-import-skill. Does NOT handle plain vector search — use\n  neo4j-vector-index-skill. Does NOT handle GDS analytics — use neo4j-gds-skill.\n  Does NOT handle agent memory — use neo4j-agent-memory-skill.\n",
+      "allowed-tools": "allowed-tools: Bash WebFetch\n"
+    }
+  },
+  "neo4j-modeling-skill": {
+    "why": "Upstream is ~680 characters and names sibling skills this catalog doesn't carry. Upstream also pre-approves every Bash command and any web fetch while the skill is active; that stays with the session's own permission settings.",
+    "frontmatter": {
+      "description": "Design, review and refactor Neo4j graph data models: labels versus relationship types versus properties, relational or document schemas to graph, intermediate nodes for n-ary relationships, supernodes and other anti-patterns, constraints and indexes. Not for writing Cypher (neo4j-cypher-skill) or importing data.",
+      "allowed-tools": "Read"
+    },
+    "upstream": "7225d878e4fccb048d010467f2d619a09a9811d9",
+    "base": {
+      "description": "description: Design, review, and refactor Neo4j graph data models. Use when choosing node\n  labels vs relationship types vs properties, migrating relational/document schemas to\n  graph, detecting anti-patterns (generic labels, supernodes, missing constraints),\n  designing intermediate nodes for n-ary relationships, enforcing schema with constraints\n  and indexes, or assessing an existing model against graph modeling best practices.\n  Does NOT handle Cypher query authoring — use neo4j-cypher-skill.\n  Does NOT handle Spring Data Neo4j entity mapping — use neo4j-spring-data-skill.\n  Does NOT handle GraphQL type definitions — use neo4j-graphql-skill.\n  Does NOT handle data import — use neo4j-import-skill.\n",
+      "allowed-tools": "allowed-tools: WebFetch Bash\n"
+    }
+  },
+  "neo4j-vector-index-skill": {
+    "why": "Upstream is ~880 characters. Upstream also pre-approves every Bash command and any web fetch while the skill is active; that stays with the session's own permission settings.",
+    "frontmatter": {
+      "description": "Neo4j vector indexes and similarity search: CREATE VECTOR INDEX, HNSW and quantization options, the SEARCH clause (2026.01+) or db.index.vector.queryNodes, storing and batch-updating embeddings, hybrid vector plus fulltext search. Not for GraphRAG graph traversal (neo4j-graphrag-skill) or GDS embeddings (neo4j-gds-skill).",
+      "allowed-tools": "Read"
+    },
+    "upstream": "1fa786f468ddd20e044bbf8109434be8e8a60892",
+    "base": {
+      "description": "description: Create and manage Neo4j vector indexes, run vector similarity search (ANN/kNN),\n  store embeddings on nodes or relationships, use SEARCH clause (Neo4j 2026.01+, preferred) or\n  db.index.vector.queryNodes() procedure (deprecated 2026.04, still works on 2025.x), configure\n  HNSW and quantization options, pick similarity function and embedding provider dimensions, and\n  batch-update embeddings. Use when tasks involve CREATE VECTOR INDEX, vector.dimensions,\n  cosine/euclidean search, embedding ingestion pipelines, semantic or structural nearest-neighbor\n  lookup, or hybrid search (vector + fulltext, multiple vector sources, or graph-derived scores).\n  Does NOT handle GraphRAG retrieval_query graph traversal — use neo4j-graphrag-skill.\n  Does NOT handle fulltext-only/keyword-only search — use neo4j-cypher-skill.\n  Does NOT compute GDS graph embeddings (FastRP, Node2Vec) — use neo4j-gds-skill.\n",
+      "allowed-tools": "allowed-tools: Bash WebFetch\n"
+    }
+  },
+  "ontology-building": {
+    "why": "Upstream is ~680 characters; keep the four modes and what it is not for.",
+    "frontmatter": {
+      "description": "Build, extend, review or refactor an ontology, domain model, taxonomy or knowledge-graph schema: competency questions, class hierarchy versus concept scheme, is-a and reification tests, anti-patterns, a provenance layer, governance. An encoding-agnostic method. Not for trained ML models or routine schema tweaks."
+    },
+    "upstream": "22c76a236c8f3b63c8491aca740f4d314c2b7a4c",
+    "base": {
+      "description": "description: Builds, extends, reviews, or audits an ontology, domain model, conceptual/data model, taxonomy, or knowledge-graph/property-graph schema — deciding what entities, classes, relations, or aggregates should exist, how to shape a class or role hierarchy, how to scope with competency questions, and how to validate coherence (is-a correctness, anti-patterns, agent-actionability). Use when designing a data model, building a taxonomy, modeling a domain, defining a class hierarchy or knowledge-graph schema, or reviewing an existing ontology/domain model for coherence or AI-agent fitness. Skip for trained ML/statistical models, or routine schema tweaks with no structural decision.\n"
     }
   },
   "playwright-best-practices": {

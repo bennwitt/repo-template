@@ -20,6 +20,14 @@
       },
       "discover": "none"
     },
+    "Mathews-Tom/armory": {
+      "license": "MIT",
+      "copyright": "Copyright (c) 2026 Tom",
+      "licenseFiles": {
+        "LICENSE": "85858e0d57b222969b78decd94668708d0574d36"
+      },
+      "discover": "none"
+    },
     "PrefectHQ/fastmcp": {
       "license": "Apache-2.0",
       "copyright": "Not stated upstream (the LICENSE has no copyright line)",
@@ -112,7 +120,7 @@
     },
     "currents-dev/playwright-best-practices-skill": {
       "license": "MIT",
-      "copyright": "Copyright \u00a9 2026 Currents Software Inc.",
+      "copyright": "Copyright © 2026 Currents Software Inc.",
       "licenseFiles": {
         "LICENSE.md": "0312fd7de9487ced54515687d0026fc146aba947"
       },
@@ -136,7 +144,7 @@
     },
     "fastapi/fastapi": {
       "license": "MIT",
-      "copyright": "Copyright (c) 2018 Sebasti\u00e1n Ram\u00edrez",
+      "copyright": "Copyright (c) 2018 Sebastián Ramírez",
       "licenseFiles": {
         "LICENSE": "3e92463e6bd522a2a21e5f0a80d8089d6c4be20d"
       },
@@ -148,7 +156,7 @@
     },
     "gepa-ai/gepa": {
       "license": "MIT",
-      "copyright": "Copyright \u00a9 2025 Lakshya A Agrawal",
+      "copyright": "Copyright © 2025 Lakshya A Agrawal",
       "licenseFiles": {
         "LICENSE": "a2d71aed19ccc43d94b9c3afe6430da9b2277f32"
       },
@@ -267,6 +275,14 @@
         "additions": "review"
       }
     },
+    "mgillett43/ontology-skills": {
+      "license": "CC-BY-4.0",
+      "copyright": "Not stated upstream (its LICENSE has no copyright line)",
+      "licenseFiles": {
+        "LICENSE": "da6ab6cc8f333d7e89a99812866df8f24374d47c"
+      },
+      "discover": "none"
+    },
     "microsoft/azure-skills": {
       "license": "MIT",
       "copyright": "Copyright 2025 (c) Microsoft Corporation.",
@@ -333,6 +349,14 @@
       "copyright": "Not stated upstream (its LICENSE has no copyright line)",
       "licenseFiles": {
         "LICENSE": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64"
+      },
+      "discover": "none"
+    },
+    "neo4j/agent-skills": {
+      "license": "MIT",
+      "copyright": "Copyright (c) 2026 Neo4j Contrib",
+      "licenseFiles": {
+        "LICENSE": "400fc101ce6a7d9b31b0e247bab54133ed73ce8c"
       },
       "discover": "none"
     },
@@ -575,6 +599,9 @@
       }
     },
     "github-workflow": {
+      "license": "MIT"
+    },
+    "graph-rag": {
       "license": "MIT"
     },
     "implement": {
@@ -957,6 +984,12 @@
         "commit": "bc45be1ab9bcc196c2519b3f09b7b6a40ac60404"
       }
     },
+    "taxonomy-classification": {
+      "license": "MIT"
+    },
+    "taxonomy-design": {
+      "license": "MIT"
+    },
     "tdd": {
       "license": "MIT",
       "derivedFrom": {
@@ -1300,6 +1333,14 @@
       "commit": "36f3fe8052da7c57083783268c6ea3265d075265",
       "tree": "2f52c2781746ab9061abead213bc18375bd01119"
     },
+    "graphrag": {
+      "commit": "42289059901710441bfa8081c08c3a9f36b93f9c",
+      "tree": "85ff116e51b8b72b4cf54cf92b638868f8dade60",
+      "last_synced_at": "2026-12-04T02:33:01.366Z",
+      "last_validated_at": "2026-12-04T02:33:01.366Z",
+      "validation_ref": "42289059901710441bfa8081c08c3a9f36b93f9c",
+      "validation_scope": "integrity-and-skill-scan"
+    },
     "grill-me": {
       "commit": "fcf0071560d32913c9d4f820e0d7ca467c881619",
       "tree": "3df14e2d3a89459bf300614be9247e3ce74798f8"
@@ -1354,6 +1395,14 @@
     "improve-codebase-architecture": {
       "commit": "4ae2317ddb22b046e26455e4f9c9b3aaaf62212d",
       "tree": "587147dd230da299cc5e84971cb0a33f6676f8a6"
+    },
+    "kg-builder": {
+      "commit": "c489031f83fd53cebaa96ad693e0ad980c75e0a9",
+      "tree": "5796bd2c73b84746cce72af91c64a0312787ea3e",
+      "last_synced_at": "2026-12-04T02:32:33.983Z",
+      "last_validated_at": "2026-12-04T02:32:33.983Z",
+      "validation_ref": "c489031f83fd53cebaa96ad693e0ad980c75e0a9",
+      "validation_scope": "integrity-and-skill-scan"
     },
     "langchain-dependencies": {
       "commit": "d00eed0bf1b3debfb8e248f98037da7ad07a0972",
@@ -1423,6 +1472,14 @@
       "validation_ref": "9594a7a7158e6fee41d9f319a1ed59037eab5552",
       "validation_scope": "integrity-and-skill-scan"
     },
+    "lightrag": {
+      "commit": "42289059901710441bfa8081c08c3a9f36b93f9c",
+      "tree": "4323eddea548b25f280f4c53bafc31219ef5c9d5",
+      "last_synced_at": "2026-12-04T02:33:06.144Z",
+      "last_validated_at": "2026-12-04T02:33:06.144Z",
+      "validation_ref": "42289059901710441bfa8081c08c3a9f36b93f9c",
+      "validation_scope": "integrity-and-skill-scan"
+    },
     "llama-cpp": {
       "commit": "3d56c09c5218b066a735925fbfce8d97851bb992",
       "tree": "9e4960f80921e3445e8576b55bd2164bf0ef4370",
@@ -1483,6 +1540,70 @@
       "last_synced_at": "2026-11-18T19:04:46.162Z",
       "last_validated_at": "2026-11-18T19:04:46.162Z",
       "validation_ref": "4946a8d3ca032c01c5d2374c558e2fcbbfcefeca",
+      "validation_scope": "integrity-and-skill-scan"
+    },
+    "neo4j-cypher-skill": {
+      "commit": "6f45dec0a80fa4cddb7fa14910ecaf55b20f66f1",
+      "tree": "bcbf8aa21b7369e5a0e6581601adab061c8ccf37",
+      "last_synced_at": "2026-12-04T02:33:24.792Z",
+      "last_validated_at": "2026-12-04T02:33:24.792Z",
+      "validation_ref": "6f45dec0a80fa4cddb7fa14910ecaf55b20f66f1",
+      "validation_scope": "integrity-and-skill-scan"
+    },
+    "neo4j-document-import-skill": {
+      "commit": "6f45dec0a80fa4cddb7fa14910ecaf55b20f66f1",
+      "tree": "c878a1fb5ed180c1b04dca4f133a9250508aff39",
+      "last_synced_at": "2026-12-04T02:41:14.678Z",
+      "last_validated_at": "2026-12-04T02:41:14.678Z",
+      "validation_ref": "6f45dec0a80fa4cddb7fa14910ecaf55b20f66f1",
+      "validation_scope": "integrity-and-skill-scan",
+      "allowFindings": {
+        "reason": "placeholder credential in a LangChain Neo4jGraph example (password=\"password\"), not a secret",
+        "counts": {
+          "high": 1
+        }
+      }
+    },
+    "neo4j-gds-skill": {
+      "commit": "6f45dec0a80fa4cddb7fa14910ecaf55b20f66f1",
+      "tree": "536d8e54c1749501c023637cd7b5cfb53db04613",
+      "last_synced_at": "2026-12-04T02:33:34.900Z",
+      "last_validated_at": "2026-12-04T02:33:34.900Z",
+      "validation_ref": "6f45dec0a80fa4cddb7fa14910ecaf55b20f66f1",
+      "validation_scope": "integrity-and-skill-scan"
+    },
+    "neo4j-graphrag-skill": {
+      "commit": "6f45dec0a80fa4cddb7fa14910ecaf55b20f66f1",
+      "tree": "62ceb250e844c70b9777d827a0e50ca9fc2ebfff",
+      "last_synced_at": "2026-12-04T02:33:47.349Z",
+      "last_validated_at": "2026-12-04T02:33:47.349Z",
+      "validation_ref": "6f45dec0a80fa4cddb7fa14910ecaf55b20f66f1",
+      "validation_scope": "integrity-and-skill-scan"
+    },
+    "neo4j-modeling-skill": {
+      "commit": "6f45dec0a80fa4cddb7fa14910ecaf55b20f66f1",
+      "tree": "46482775c2f7c28f51ea145a268a2cd12707a9d5",
+      "last_synced_at": "2026-12-04T02:33:29.383Z",
+      "last_validated_at": "2026-12-04T02:33:29.383Z",
+      "validation_ref": "6f45dec0a80fa4cddb7fa14910ecaf55b20f66f1",
+      "validation_scope": "integrity-and-skill-scan"
+    },
+    "neo4j-vector-index-skill": {
+      "commit": "6f45dec0a80fa4cddb7fa14910ecaf55b20f66f1",
+      "tree": "a452a48cac3307cc02d49cc4f99a8261341de26e",
+      "last_synced_at": "2026-12-04T02:33:40.330Z",
+      "last_validated_at": "2026-12-04T02:33:40.330Z",
+      "validation_ref": "6f45dec0a80fa4cddb7fa14910ecaf55b20f66f1",
+      "validation_scope": "integrity-and-skill-scan"
+    },
+    "ontology-building": {
+      "commit": "e83dc68c486b21103d128d2e320f3e9b694a7469",
+      "tree": "8bff08256cfa108afb9a7ffc03f490fd2fdb934a",
+      "license": "CC-BY-4.0",
+      "copyright": "© 2026 Mark Gillett (stated in the repository README; the LICENSE is the CC BY 4.0 text, without a copyright line)",
+      "last_synced_at": "2026-12-04T02:32:56.652Z",
+      "last_validated_at": "2026-12-04T02:32:56.652Z",
+      "validation_ref": "e83dc68c486b21103d128d2e320f3e9b694a7469",
       "validation_scope": "integrity-and-skill-scan"
     },
     "pgvector-semantic-search": {
