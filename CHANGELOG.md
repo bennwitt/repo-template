@@ -38,6 +38,33 @@ Document the end-to-end update process for keeping the standards machine checkou
 
 ## Unreleased
 
+- Add the `taxonomy` and `neo4j` packs and extend `knowledge-graph` from one skill to six:
+  - `knowledge-graph`: this repository's new `graph-rag` (whether a graph beats hybrid vector
+    search at all, seed-then-expand with a bounded personalized walk, hub dampening,
+    query-aware pruning and rank fusion, explanatory paths, and an equal-budget ablation with
+    a sign test; cited methods, storage and LangGraph references; two runnable scripts),
+    `kg-builder` (the whole build: competency questions, ontology with domain and range,
+    extraction, a sampled quality gate, entity resolution with undo, supersession),
+    `ontology-building`, and the `graphrag` and `lightrag` tool skills.
+    `knowledge-graph-extraction` gains `references/corpus-findings.md`: six failures measured
+    on a 105-document run (entity-to-passage links that were 99% of all edges, descriptions
+    leaking across merged nodes, sentence-long names, whole tables as evidence, transient
+    validation failures, no gold set), each with its fix.
+  - `taxonomy`: this repository's `taxonomy-design` (warrant, facets versus one tree, concept
+    and label rules, hierarchy tests, a coverage and agreement trial, SKOS with a validation
+    script, LLM-proposed terms under human approval, deprecation and versioning) and
+    `taxonomy-classification` (closed label schema, retrieved examples, verbatim evidence, an
+    explicit no-fit answer, retries, and a scoring script), with `ontology-building`
+    (CC-BY-4.0, Mark Gillett).
+  - `neo4j`: six of Neo4j's official skills (Cypher 25, graph data modeling, Graph Data
+    Science, vector indexes, GraphRAG retrievers, document import). Their descriptions are
+    shortened and their blanket `Bash` and `WebFetch` pre-approval is narrowed to `Read`, so
+    tool approval stays with the session. `neo4j-document-import-skill` carries one reviewed
+    scanner allowance: a placeholder password in a connection example.
+  - The engineering workflow table routes graph retrieval, knowledge-graph builds and
+    taxonomy work to these skills. `docs/evaluations/knowledge-graph.md` records what was
+    reviewed, vendored and rejected, and why.
+
 - Add the `pragmatic-design` pack: this repository's `seventy-two-percent-plan` (a one-page
   plan for a solution that is solid for one use case and no more: fixed appetite, one-way
   doors settled with boring choices, two-way doors left to the build, data declared
@@ -262,10 +289,13 @@ Document the end-to-end update process for keeping the standards machine checkou
 - MCP servers re-pinned to their newest release at least 7 days old: `shadcn`.
 - Skills added from upstream: `agent-architecture`, `ann-algorithms`, `bm25-tuning`,
   `complexity-analyzer`, `data-structure-selector`, `dspy-evaluation-harness`, `dspy-fundamentals`,
-  `dspy-gepa-optimizer`, `evaluate-rag`, `gepa-optimize-anything`, `hybrid-search`, `impeccable`,
-  `librechat`, `librechat-docs`, `llama-cpp`, `mongodb-query-optimizer`, `mongodb-schema-design`,
-  `mongodb-search-and-ai`, `pgvector-semantic-search`, `postgres-hybrid-text-search`,
-  `promptfoo-evals`, `rag-evaluation`, `reranking`, `ui-ux-pro-max`, `vector-quantization`.
+  `dspy-gepa-optimizer`, `evaluate-rag`, `gepa-optimize-anything`, `graphrag`, `hybrid-search`,
+  `impeccable`, `kg-builder`, `librechat`, `librechat-docs`, `lightrag`, `llama-cpp`,
+  `mongodb-query-optimizer`, `mongodb-schema-design`, `mongodb-search-and-ai`, `neo4j-cypher-skill`,
+  `neo4j-document-import-skill`, `neo4j-gds-skill`, `neo4j-graphrag-skill`, `neo4j-modeling-skill`,
+  `neo4j-vector-index-skill`, `ontology-building`, `pgvector-semantic-search`,
+  `postgres-hybrid-text-search`, `promptfoo-evals`, `rag-evaluation`, `reranking`, `ui-ux-pro-max`,
+  `vector-quantization`.
 
 ## 0.5.4 - 2026-10-14
 

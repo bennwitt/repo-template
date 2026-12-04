@@ -1320,6 +1320,96 @@
       "skillFolderHash": "c4298d9d001a41c9c2a3797fddee509bc4dd7ba0",
       "installedAt": "2026-11-19T13:51:32.514Z",
       "updatedAt": "2026-11-19T13:51:32.514Z"
+    },
+    "kg-builder": {
+      "source": "Mathews-Tom/armory",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/Mathews-Tom/armory.git",
+      "skillPath": "skills/kg-builder/SKILL.md",
+      "skillFolderHash": "5796bd2c73b84746cce72af91c64a0312787ea3e",
+      "installedAt": "2026-12-04T02:32:33.983Z",
+      "updatedAt": "2026-12-04T02:32:33.983Z"
+    },
+    "ontology-building": {
+      "source": "mgillett43/ontology-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/mgillett43/ontology-skills.git",
+      "skillPath": "plugins/ontology-building/skills/ontology-building/SKILL.md",
+      "skillFolderHash": "8bff08256cfa108afb9a7ffc03f490fd2fdb934a",
+      "installedAt": "2026-12-04T02:32:56.652Z",
+      "updatedAt": "2026-12-04T02:32:56.652Z"
+    },
+    "graphrag": {
+      "source": "TerminalSkills/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/TerminalSkills/skills.git",
+      "skillPath": "skills/graphrag/SKILL.md",
+      "skillFolderHash": "85ff116e51b8b72b4cf54cf92b638868f8dade60",
+      "installedAt": "2026-12-04T02:33:01.366Z",
+      "updatedAt": "2026-12-04T02:33:01.366Z"
+    },
+    "lightrag": {
+      "source": "TerminalSkills/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/TerminalSkills/skills.git",
+      "skillPath": "skills/lightrag/SKILL.md",
+      "skillFolderHash": "4323eddea548b25f280f4c53bafc31219ef5c9d5",
+      "installedAt": "2026-12-04T02:33:06.144Z",
+      "updatedAt": "2026-12-04T02:33:06.144Z"
+    },
+    "neo4j-cypher-skill": {
+      "source": "neo4j/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/neo4j/agent-skills.git",
+      "skillPath": "neo4j-cypher-skill/SKILL.md",
+      "skillFolderHash": "bcbf8aa21b7369e5a0e6581601adab061c8ccf37",
+      "installedAt": "2026-12-04T02:33:24.792Z",
+      "updatedAt": "2026-12-04T02:33:24.792Z"
+    },
+    "neo4j-modeling-skill": {
+      "source": "neo4j/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/neo4j/agent-skills.git",
+      "skillPath": "neo4j-modeling-skill/SKILL.md",
+      "skillFolderHash": "46482775c2f7c28f51ea145a268a2cd12707a9d5",
+      "installedAt": "2026-12-04T02:33:29.383Z",
+      "updatedAt": "2026-12-04T02:33:29.383Z"
+    },
+    "neo4j-gds-skill": {
+      "source": "neo4j/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/neo4j/agent-skills.git",
+      "skillPath": "neo4j-gds-skill/SKILL.md",
+      "skillFolderHash": "536d8e54c1749501c023637cd7b5cfb53db04613",
+      "installedAt": "2026-12-04T02:33:34.900Z",
+      "updatedAt": "2026-12-04T02:33:34.900Z"
+    },
+    "neo4j-vector-index-skill": {
+      "source": "neo4j/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/neo4j/agent-skills.git",
+      "skillPath": "neo4j-vector-index-skill/SKILL.md",
+      "skillFolderHash": "a452a48cac3307cc02d49cc4f99a8261341de26e",
+      "installedAt": "2026-12-04T02:33:40.330Z",
+      "updatedAt": "2026-12-04T02:33:40.330Z"
+    },
+    "neo4j-graphrag-skill": {
+      "source": "neo4j/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/neo4j/agent-skills.git",
+      "skillPath": "neo4j-graphrag-skill/SKILL.md",
+      "skillFolderHash": "62ceb250e844c70b9777d827a0e50ca9fc2ebfff",
+      "installedAt": "2026-12-04T02:33:47.349Z",
+      "updatedAt": "2026-12-04T02:33:47.349Z"
+    },
+    "neo4j-document-import-skill": {
+      "source": "neo4j/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/neo4j/agent-skills.git",
+      "skillPath": "neo4j-document-import-skill/SKILL.md",
+      "skillFolderHash": "c878a1fb5ed180c1b04dca4f133a9250508aff39",
+      "installedAt": "2026-12-04T02:41:14.678Z",
+      "updatedAt": "2026-12-04T02:41:14.678Z"
     }
   },
   "dismissed": {

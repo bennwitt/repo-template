@@ -192,9 +192,14 @@
     ]
   },
   "knowledge-graph": {
-    "description": "Extracting knowledge graphs from text",
+    "description": "Knowledge graphs from text and retrieval over them: ontology design, evidence-anchored extraction, entity resolution, provenance, graph RAG design with an equal-budget evaluation, and the Microsoft GraphRAG and LightRAG tools.",
     "skills": [
-      "knowledge-graph-extraction"
+      "knowledge-graph-extraction",
+      "kg-builder",
+      "ontology-building",
+      "graph-rag",
+      "graphrag",
+      "lightrag"
     ]
   },
   "langchain": {
@@ -283,6 +288,17 @@
       {
         "server": "mongodb"
       }
+    ]
+  },
+  "neo4j": {
+    "description": "Neo4j, from its official skills: Cypher 25, graph data modeling, Graph Data Science algorithms, vector indexes, GraphRAG retrievers and document import.",
+    "skills": [
+      "neo4j-cypher-skill",
+      "neo4j-modeling-skill",
+      "neo4j-gds-skill",
+      "neo4j-vector-index-skill",
+      "neo4j-graphrag-skill",
+      "neo4j-document-import-skill"
     ]
   },
   "openwebui": {
@@ -395,6 +411,14 @@
     ],
     "excludes": [
       "playwright"
+    ]
+  },
+  "taxonomy": {
+    "description": "Taxonomies, controlled vocabularies and ontologies: design and governance, SKOS encoding with a validation script, classifying content against a taxonomy with evidence, and ontology building, review and refactoring.",
+    "skills": [
+      "taxonomy-design",
+      "taxonomy-classification",
+      "ontology-building"
     ]
   },
   "typescript": {

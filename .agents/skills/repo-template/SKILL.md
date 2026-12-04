@@ -226,6 +226,10 @@ llama.cpp operation and the Llama desktop app.
 case without day-0 enterprise architecture: `seventy-two-percent-plan` writes the one-page plan
 (appetite, one-way doors, boring technology, disposable data, deliberately skipped, hardening
 path) and `the-fool` stress-tests it.
+`knowledge-graph` is for building a graph from documents and retrieving over it (schema,
+extraction, entity resolution, `graph-rag` for retrieval design and its equal-budget
+evaluation); `taxonomy` for designing a controlled vocabulary or classifying content against
+one; `neo4j` when the graph lives in Neo4j.
 
 ## New repositories
 

@@ -685,6 +685,14 @@ one-page plan that settles the one-way doors (runtime, store kind, hosting shape
 identifiers) with boring choices, declares the data disposable and the downtime tolerance,
 lists what is deliberately skipped with the trigger to add it, and sketches the hardening path
 a larger team would take; `the-fool` runs the pre-mortem on it.
+`knowledge-graph` covers a graph from text end to end: `ontology-building` and `kg-builder`
+for the schema and the build, `knowledge-graph-extraction` for an evidence-anchored pipeline
+with a gold-set harness, and `graph-rag` for deciding whether graph retrieval is worth having
+and proving it against vector search at equal budget (`graphrag` and `lightrag` are the tool
+skills). `taxonomy` is for controlled vocabularies: `taxonomy-design` to build and govern one
+(with a SKOS check), `taxonomy-classification` to file content under it with evidence.
+`neo4j` holds Neo4j's own skills for Cypher, modeling, Graph Data Science, vector indexes and
+GraphRAG; no server comes with it.
 
 ### MCP servers: global and per pack
 
@@ -875,13 +883,14 @@ itself.
 | `foundry` | Microsoft Foundry: agents, models, evaluation and the Foundry SDK, through the Azure MCP foundry tools. | `azure-ai`, `azure-ai-projects-ts`, `foundry-langchain`, `microsoft-foundry` |
 | `golang` | Go services: goroutines and channels, interfaces and generics, gRPC or REST, testing and pprof. | `golang-pro` |
 | `gradio` | Building Gradio apps and calling Gradio apps through their API | `frontend-design`, `gradio`, `hf-gradio` |
-| `knowledge-graph` | Extracting knowledge graphs from text | `knowledge-graph-extraction` |
+| `knowledge-graph` | Knowledge graphs from text and retrieval over them: ontology design, evidence-anchored extraction, entity resolution, provenance, graph RAG design with an equal-budget evaluation, and the Microsoft GraphRAG and LightRAG tools. | `graph-rag`, `graphrag`, `kg-builder`, `knowledge-graph-extraction`, `lightrag`, `ontology-building` |
 | `langchain` | LangChain, LangGraph, Deep Agents and LangSmith (langchain-ai/langchain-skills) | `deep-agents-core`, `deep-agents-memory`, `deep-agents-orchestration`, `deepagents-python-quickstart`, `deepagents-typescript-quickstart`, `ecosystem-primer`, `langchain-dependencies`, `langchain-fundamentals`, `langchain-middleware`, `langchain-python-quickstart`, `langchain-rag`, `langchain-typescript-quickstart`, `langgraph-cli`, `langgraph-fundamentals`, `langgraph-human-in-the-loop`, `langgraph-persistence`, `langgraph-python-quickstart`, `langgraph-typescript-quickstart`, `managed-deep-agents` |
 | `librechat` | LibreChat as the chat front end: librechat.yaml, custom endpoints, MCP servers, agents and deployment; the @librechat/agents SDK and tool registries. | `librechat`, `librechat-agents`, `librechat-docs` |
 | `local-inference` | Local models on a workstation GPU: vLLM, llama.cpp and Ollama, recipes, memory sizing, benchmarks, and Meta Muse Glimmer. | `hf-mem`, `huggingface-local-models`, `llama-app`, `llama-cpp`, `local-model-serving`, `model-recipes`, `muse-glimmer`, `vllm-bench-serve` |
 | `mcp` | Develop Python and TypeScript MCP servers and clients: current protocol, FastMCP, official SDKs, migration, auth, real transports and compatibility tests. | `fastmcp-server`, `mcp-developer`, `mcp-servers`, `mcp-typescript-sdk-upgrade-to-v2`, `python-mcp-server-generator` |
 | `ml-engineering` | Machine-learning engineering: training pipelines and experiment tracking, fine-tuning with LoRA or QLoRA, RAG systems, and prompt design and evaluation. | `fine-tuning-expert`, `ml-pipeline`, `prompt-engineer`, `rag-architect` |
 | `mongodb` | MongoDB: schema design patterns, query and index optimization, Atlas Search, Atlas Vector Search and hybrid search, with the official MCP server in read-only mode. | `mongodb-query-optimizer`, `mongodb-schema-design`, `mongodb-search-and-ai` |
+| `neo4j` | Neo4j, from its official skills: Cypher 25, graph data modeling, Graph Data Science algorithms, vector indexes, GraphRAG retrievers and document import. | `neo4j-cypher-skill`, `neo4j-document-import-skill`, `neo4j-gds-skill`, `neo4j-graphrag-skill`, `neo4j-modeling-skill`, `neo4j-vector-index-skill` |
 | `openwebui` | Open WebUI as the chat front end for your own agents: connections, Pipes, Tools, Filters, tool servers and deployment. | `frontend-design`, `openwebui` |
 | `performance` | Measured browser, service, database and memory performance: matched baselines, profiling, experiment records and honest source-only audits. Uses available tools; ships no MCP server. | `performance-optimization` |
 | `playwright` | Playwright, complete: drive a real browser through the Playwright MCP server (every optional capability) or the playwright-cli skill, and write, debug and read traces of end-to-end tests. | `playwright-best-practices`, `playwright-cli`, `playwright-expert`, `playwright-trace` |
@@ -893,6 +902,7 @@ itself.
 | `spring-boot` | Spring Boot 3 services: REST controllers, Spring Security 6, Spring Data JPA and WebFlux. | `spring-boot-engineer` |
 | `sre` | Reliability: SLOs, incidents, feature instrumentation, bounded metrics, logs, tracing, alert/runbook verification, and chaos experiments. | `chaos-engineer`, `monitoring-expert`, `observability-and-instrumentation`, `sre-engineer` |
 | `stagehand` | Stagehand browser automation, self-hosted on your own Chrome and model: Stagehand v4 code (act, extract, observe), this repository's stagehand MCP server, and the browse CLI. Excludes the playwright pack. | `stagehand`, `stagehand-browse` |
+| `taxonomy` | Taxonomies, controlled vocabularies and ontologies: design and governance, SKOS encoding with a validation script, classifying content against a taxonomy with evidence, and ontology building, review and refactoring. | `ontology-building`, `taxonomy-classification`, `taxonomy-design` |
 | `typescript` | TypeScript repositories (deep-module boundaries, shoehorn test data) | `migrate-to-shoehorn`, `setup-ts-deep-modules`, `typescript-pro` |
 | `ux` | Framework-neutral UX and interface design: task flows, hierarchy, accessibility, visual direction, searchable patterns and rendered review. | `frontend-design`, `impeccable`, `ui-ux-pro-max`, `web-interface-guidelines` |
 | `vision` | Computer vision in Python: OpenCV, and Meta SAM 3 segmentation. | `opencv-python`, `sam3` |
@@ -969,7 +979,9 @@ itself.
 | `github-workflow` | global | this repository | MIT |  |
 | `golang-pro` | pack `golang` | [jeffallan/claude-skills](https://github.com/jeffallan/claude-skills/tree/63a6720222acfe0311422568ed9e65262107c64d/skills/golang-pro) | MIT |  |
 | `gradio` | pack `gradio` | [gradio-app/gradio](https://github.com/gradio-app/gradio/tree/b79748e4801ad9a73c6839a637a68dcad9a366b3/.agents/skills/gradio) | Apache-2.0 |  |
+| `graph-rag` | pack `knowledge-graph` | this repository | MIT |  |
 | `graphql-architect` | pack `api` | [jeffallan/claude-skills](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/graphql-architect) | MIT |  |
+| `graphrag` | pack `knowledge-graph` | [TerminalSkills/skills](https://github.com/TerminalSkills/skills/tree/42289059901710441bfa8081c08c3a9f36b93f9c/skills/graphrag) | Apache-2.0 |  |
 | `grill-me` | global | [mattpocock/skills](https://github.com/mattpocock/skills/tree/fcf0071560d32913c9d4f820e0d7ca467c881619/skills/productivity/grill-me) | MIT | runs only as `/grill-me` |
 | `grill-with-docs` | global | [mattpocock/skills](https://github.com/mattpocock/skills/tree/447ca70872026d5b79d6073a546dac082117fed7/skills/engineering/grill-with-docs) | MIT | runs only as `/grill-with-docs` |
 | `grilling` | global | [mattpocock/skills](https://github.com/mattpocock/skills/tree/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d/skills/productivity/grilling) | MIT |  |
@@ -982,6 +994,7 @@ itself.
 | `implement` | global | this repository | MIT | derived from [mattpocock/skills](https://github.com/mattpocock/skills/tree/49dd158d1076134a641b33efb035946536778336/skills/engineering/implement); derived from [obra/superpowers](https://github.com/obra/superpowers/tree/22f0b463e7a5e579904dd6211a520321035526f7/skills/executing-plans); runs only as `/implement` |
 | `implement-spec` | global | this repository | MIT | derived from [mattpocock/skills](https://github.com/mattpocock/skills/tree/c612defa9e5cf9372262d0279eb124993ba77b71/skills/engineering/implement-spec); derived from [obra/superpowers](https://github.com/obra/superpowers/tree/22f0b463e7a5e579904dd6211a520321035526f7/skills/subagent-driven-development); runs only as `/implement-spec` |
 | `improve-codebase-architecture` | global | [mattpocock/skills](https://github.com/mattpocock/skills/tree/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d/skills/engineering/improve-codebase-architecture) | MIT | runs only as `/improve-codebase-architecture` |
+| `kg-builder` | pack `knowledge-graph` | [Mathews-Tom/armory](https://github.com/Mathews-Tom/armory/tree/c489031f83fd53cebaa96ad693e0ad980c75e0a9/skills/kg-builder) | MIT | description overridden |
 | `knowledge-graph-extraction` | pack `knowledge-graph` | this repository | MIT | derived from [anthropics/claude-cookbooks](https://github.com/anthropics/claude-cookbooks/tree/ef99c70e2e6d5e4f5e227ee6745df32bcac72fdc/capabilities/knowledge_graph) |
 | `langchain-dependencies` | pack `langchain` | [langchain-ai/langchain-skills](https://github.com/langchain-ai/langchain-skills/tree/d00eed0bf1b3debfb8e248f98037da7ad07a0972/config/skills/langchain-dependencies) | MIT | description overridden |
 | `langchain-fundamentals` | pack `langchain` | [langchain-ai/langchain-skills](https://github.com/langchain-ai/langchain-skills/tree/d00eed0bf1b3debfb8e248f98037da7ad07a0972/config/skills/langchain-fundamentals) | MIT | description overridden |
@@ -1004,6 +1017,7 @@ itself.
 | `librechat` | pack `librechat` | [TerminalSkills/skills](https://github.com/TerminalSkills/skills/tree/42289059901710441bfa8081c08c3a9f36b93f9c/skills/librechat) | Apache-2.0 |  |
 | `librechat-agents` | pack `librechat` | this repository | MIT |  |
 | `librechat-docs` | pack `librechat` | [LibreChat-AI/docs](https://github.com/LibreChat-AI/docs/tree/9594a7a7158e6fee41d9f319a1ed59037eab5552/public/.well-known/agent-skills/librechat-docs) | MIT |  |
+| `lightrag` | pack `knowledge-graph` | [TerminalSkills/skills](https://github.com/TerminalSkills/skills/tree/42289059901710441bfa8081c08c3a9f36b93f9c/skills/lightrag) | Apache-2.0 |  |
 | `llama-app` | pack `local-inference` | this repository | MIT |  |
 | `llama-cpp` | pack `local-inference` | [magnus919/agent-skills](https://github.com/magnus919/agent-skills/tree/3d56c09c5218b066a735925fbfce8d97851bb992/llama-cpp) | MIT |  |
 | `local-model-serving` | pack `local-inference` | this repository | MIT |  |
@@ -1021,7 +1035,14 @@ itself.
 | `mongodb-search-and-ai` | pack `mongodb` | [mongodb/agent-skills](https://github.com/mongodb/agent-skills/tree/4946a8d3ca032c01c5d2374c558e2fcbbfcefeca/skills/mongodb-search-and-ai) | Apache-2.0 |  |
 | `monitoring-expert` | pack `sre` | this repository | MIT | derived from [jeffallan/claude-skills](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/monitoring-expert) |
 | `muse-glimmer` | pack `local-inference` | this repository | MIT |  |
+| `neo4j-cypher-skill` | pack `neo4j` | [neo4j/agent-skills](https://github.com/neo4j/agent-skills/tree/6f45dec0a80fa4cddb7fa14910ecaf55b20f66f1/neo4j-cypher-skill) | MIT | description overridden |
+| `neo4j-document-import-skill` | pack `neo4j` | [neo4j/agent-skills](https://github.com/neo4j/agent-skills/tree/6f45dec0a80fa4cddb7fa14910ecaf55b20f66f1/neo4j-document-import-skill) | MIT | description, allowed-tools overridden |
+| `neo4j-gds-skill` | pack `neo4j` | [neo4j/agent-skills](https://github.com/neo4j/agent-skills/tree/6f45dec0a80fa4cddb7fa14910ecaf55b20f66f1/neo4j-gds-skill) | MIT | description, allowed-tools overridden |
+| `neo4j-graphrag-skill` | pack `neo4j` | [neo4j/agent-skills](https://github.com/neo4j/agent-skills/tree/6f45dec0a80fa4cddb7fa14910ecaf55b20f66f1/neo4j-graphrag-skill) | MIT | description, allowed-tools overridden |
+| `neo4j-modeling-skill` | pack `neo4j` | [neo4j/agent-skills](https://github.com/neo4j/agent-skills/tree/6f45dec0a80fa4cddb7fa14910ecaf55b20f66f1/neo4j-modeling-skill) | MIT | description, allowed-tools overridden |
+| `neo4j-vector-index-skill` | pack `neo4j` | [neo4j/agent-skills](https://github.com/neo4j/agent-skills/tree/6f45dec0a80fa4cddb7fa14910ecaf55b20f66f1/neo4j-vector-index-skill) | MIT | description, allowed-tools overridden |
 | `observability-and-instrumentation` | pack `sre` | this repository | MIT | derived from [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills/tree/aeac41d4d005999432bb7312f7ff06383a91d59d/skills/observability-and-instrumentation) |
+| `ontology-building` | pack `knowledge-graph`, pack `taxonomy` | [mgillett43/ontology-skills](https://github.com/mgillett43/ontology-skills/tree/e83dc68c486b21103d128d2e320f3e9b694a7469/plugins/ontology-building/skills/ontology-building) | CC-BY-4.0 | description overridden |
 | `opencv-python` | pack `vision` | this repository | MIT |  |
 | `openwebui` | pack `openwebui` | this repository | MIT |  |
 | `performance-optimization` | pack `performance` | this repository | MIT | derived from [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills/tree/aeac41d4d005999432bb7312f7ff06383a91d59d/skills/performance-optimization) |
@@ -1069,6 +1090,8 @@ itself.
 | `stagehand` | pack `stagehand` | this repository | MIT | derived from [browserbase/stagehand](https://github.com/browserbase/stagehand/tree/5a5b48acfadf637f2243233745fc5fc277b89b34/packages/docs/v4) |
 | `stagehand-browse` | pack `stagehand` | this repository | MIT | derived from [browserbase/stagehand](https://github.com/browserbase/stagehand/tree/bc45be1ab9bcc196c2519b3f09b7b6a40ac60404/packages/cli/skills/browse) |
 | `supply-chain-risk-auditor` | global | [trailofbits/skills](https://github.com/trailofbits/skills/tree/123037ec8aed26f0d86327cc39137ee5043e5deb/plugins/supply-chain-risk-auditor/skills/supply-chain-risk-auditor) | CC-BY-SA-4.0 |  |
+| `taxonomy-classification` | pack `taxonomy` | this repository | MIT |  |
+| `taxonomy-design` | pack `taxonomy` | this repository | MIT |  |
 | `tdd` | global | this repository | MIT | derived from [mattpocock/skills](https://github.com/mattpocock/skills/tree/49dd158d1076134a641b33efb035946536778336/skills/engineering/tdd); derived from [obra/superpowers](https://github.com/obra/superpowers/tree/22f0b463e7a5e579904dd6211a520321035526f7/skills/test-driven-development) |
 | `teach` | global | [mattpocock/skills](https://github.com/mattpocock/skills/tree/49dd158d1076134a641b33efb035946536778336/skills/productivity/teach) | MIT | runs only as `/teach` |
 | `test-master` | pack `dev-workflows` | [jeffallan/claude-skills](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/test-master) | MIT |  |

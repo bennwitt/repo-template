@@ -52,6 +52,10 @@ Adapt `scripts/kg_pipeline.py` rather than writing from scratch — it already h
 
 `--skip-resolution` builds the control graph (every mention its own node) so what resolution buys can be shown, not asserted.
 
+## At corpus scale
+
+A five-document corpus hides the failures that dominate a hundred-document one. Before trusting a graph that size, read `references/corpus-findings.md`: entity-to-passage links that were 99% of all edges and carried no information, descriptions leaking between documents on merged nodes, sentence-long entity names, whole tables cited as evidence, and transient validation failures that blocked an index build. Each has a measured fix.
+
 ## Evaluation is a feedback loop, not a number
 
 `scripts/eval_extraction.py` splits **extract** (cached replicates) from **score** (free, re-grades every cached run against the *current* gold and alias files, so fixing the alias map re-grades the old baseline too). It reports the achievable **ceiling** first, three relation tiers (strict / relaxed / undirected), split-aware entity precision, and a **noise band**. A delta inside the band is not a result — on a two-document gold set a four-point recall change is unprovable, and the harness says so.
@@ -70,3 +74,6 @@ No temporal validity on edges beyond what the text states — "who owned this *a
 - `references/prompts.md` — what each prompt clause does; what was measured when a clause changed.
 - `references/scaling.md` — blocking, caching, batches, incremental updates, property-graph and relational storage.
 - `references/evaluation.md` — gold format, what the metrics can and cannot resolve.
+- `references/corpus-findings.md` — six failures measured on a 105-document run, each with its fix.
+
+Neighbouring skills: `kg-builder` for the whole build including events, merge policy and supersession; `ontology-building` for the schema method; `graph-rag` for retrieval over the finished graph and proving it beats vector search.
