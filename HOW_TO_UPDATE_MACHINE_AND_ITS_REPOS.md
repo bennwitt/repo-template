@@ -381,7 +381,8 @@ behind).
      the project's version (`uv init --package` doesn't define it: add it, or delete the test).
    - **Merges:** `pyproject.toml` and `.gitignore`, then refreshes `uv.lock`.
    - **Leaves alone:** a tool the project already configures keeps its settings, and code in
-     `src/` but not in `src/<package>/` keeps its layout.
+     `src/` but not in `src/<package>/`, or where a `[tool.uv.build-backend]` `module-root` or
+     `module-name` puts it, keeps its layout.
 5. Fill in the Purpose and Boundaries sections of `AGENTS.md`.
 6. Check: `uv sync --dev && uv run pytest`, and `repo-template check .` prints "Standards are
    current."

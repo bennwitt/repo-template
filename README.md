@@ -305,8 +305,10 @@ through the same decisions.
 `update` infers the name, description and Python version from `pyproject.toml`, and adapts to
 what is already there:
 
-- code that lives in `src/` but not in `src/<package>/` keeps its layout: no package scaffold,
-  smoke test or `[tool.mypy]` table that would name a package the repository doesn't have;
+- code that lives in `src/` but not in `src/<package>/`, or wherever a `[tool.uv.build-backend]`
+  `module-root` or `module-name` puts it other than `src/<package>/`, keeps its layout: no
+  package scaffold, smoke test or `[tool.mypy]` table that would name a package the repository
+  doesn't have;
 - a tool the project already configures (any `[tool.ruff…]`, `[tool.pytest…]` or `[tool.mypy]`
   table) keeps its settings, since adding even a line length changes how it formats code;
 - a `CLAUDE.md` that holds the agent guide is offered a move into `AGENTS.md`, instead of

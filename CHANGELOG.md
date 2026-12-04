@@ -1,5 +1,38 @@
 # Changelog
 
+## [docs] Add quick checklist for standards and repo-template workflows
+**2026-11-20** at 20:36 UTC
+
+Add a new QUICK_LIST.md reference guide that documents the standard workflow for verifying machine standards checkout status, syncing a repository with standards, and managing repo-template packs and skills, including key caveats and an interactive shortcut.
+
+### Changes
+
+**Added:**
+- `QUICK_LIST.md`
+
+### Details
+## What was added
+- Created `QUICK_LIST.md` as a step-by-step operator cheat sheet.
+- Documented commands to:
+  - Verify local standards checkout freshness (`setup-machine.sh --check`, `repo-template --version`).
+  - Navigate to a target repository.
+  - Check/update repository standards alignment.
+  - List, preview, add, and remove packs.
+  - List, preview, add, and remove skills.
+
+## Clarifications included
+- Explained that pack/skill names should be used without displayed prefixes (e.g., `pack:cli` -> `--pack cli`).
+- Noted that `--remove-skill` cannot remove skills supplied by a selected pack.
+- Provided guidance to remove the pack first, then re-add desired skills individually.
+- Added interactive shortcut guidance for `repo-template update . --select`.
+- Stated that repo setup mode (`--personal` / `--packs-only`) is remembered by check/update.
+
+## Why
+- Provides a concise, copy-paste-friendly checklist for routine standards maintenance.
+- Reduces operator error by surfacing command nuances and dependency behavior in one place.
+
+---
+
 ## [docs] Add machine and repo update workflow to cheat sheet
 **2026-11-15** at 23:14 UTC
 
@@ -37,6 +70,12 @@ Document the end-to-end update process for keeping the standards machine checkou
 ---
 
 ## Unreleased
+
+- `update` no longer creates `src/<package>/`, its smoke test or a `[tool.mypy]` table naming it
+  in a repository whose `[tool.uv.build-backend]` `module-root` or `module-name` puts the
+  package somewhere else (for example `module-root = "svc/contxt"`). Before, a repository
+  without a `src/` folder got the scaffold back on every update. A scaffold an earlier update
+  recorded is dropped from the manifest; delete the folder itself by hand.
 
 - Add the `taxonomy` and `neo4j` packs and extend `knowledge-graph` from one skill to six:
   - `knowledge-graph`: this repository's new `graph-rag` (whether a graph beats hybrid vector
