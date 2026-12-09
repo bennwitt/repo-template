@@ -7,6 +7,11 @@ configuration across machines.
 
 ### Repositories and files
 
+**Machine profile**:
+The client and hosting combination selected by machine setup. `claude-codex-github` installs
+Claude Code and Codex globals. `copilot-azure-devops` installs personal Copilot skills and
+MCP servers for Azure DevOps work. Repository adoption profiles govern project files.
+
 **Standards repository**:
 This Git repository: the CLI, the project baseline, and the portable globals it links into each
 machine.

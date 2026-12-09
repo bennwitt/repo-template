@@ -29,7 +29,13 @@ pack selection never enables them. The maintenance workflow alone publishes and 
 tested PRs through a scoped App. For freshness, admission, providers and automation activation,
 read [docs/maintenance.md](docs/maintenance.md).
 
-`setup-machine.sh` (macOS and Linux) sets up a machine in one run: it clones or pulls the standards
+Machine setup records either `claude-codex-github` or `copilot-azure-devops` in
+`~/.repo-template/machine-profile`. Copilot setup accepts an organization-supplied standards
+folder or an explicit internal mirror. Its globals link personal skills and merge read-only
+servers into Copilot's native `mcp-config.json`. Azure Repos application checkouts need no
+repository adoption for this machine setup.
+
+For Claude/Codex, `setup-machine.sh` (macOS and Linux) clones or pulls the standards
 repository (only a clean `main`), installs the CLI with `uv tool install --editable`, previews
 `globals` before applying it, and offers the optional tools at the versions
 `.agents/machine-tools.json` pins (`azd` only once its download's SHA-256 matches). Every

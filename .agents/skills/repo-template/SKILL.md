@@ -139,6 +139,15 @@ when the repository has its own `.repo-template.json`, it is adopted for everyon
 `skill_packs` and `individual_skills` to `[]` in `.git/repo-template.json`, rerun `update`,
 then delete that file.
 
+## Copilot-only machines using Azure DevOps
+
+Run `bash setup-machine.sh` and choose `copilot-azure-devops`. Use an organization-distributed
+standards folder or set `REPO_TEMPLATE_URL` to the internal mirror. Preview machine changes with
+`repo-template globals --machine-profile copilot-azure-devops --check`. Setup installs the
+azure-devops pack, review, debugging and TDD skills in Copilot's personal skills directory
+and the read-only Azure DevOps and Microsoft Learn servers. Open the Azure Repos checkout
+directly. Supply the organization when reading a work item and complete Entra sign-in in Copilot.
+
 ## GitHub Copilot in VS Code
 
 When a maintainer requests Copilot for a full Python/uv repository, preview
@@ -148,7 +157,7 @@ and verify with `repo-template check <repo>`. For a new repository use
 guide and tracked team skills. Developers use their organization's Copilot session
 and follow `docs/agents/copilot.md` from a clean clone.
 
-When explicitly requested, add `--copilot-mcp microsoft-learn` or `--copilot-mcp github`
+When explicitly requested, add `--copilot-mcp azure-devops`, `--copilot-mcp microsoft-learn` or `--copilot-mcp github`
 to the preview and update. Withdraw a selection with `--remove-copilot-mcp NAME`.
 Check the shared root `.mcp.json` and preserve project-owned definitions. Pack selection,
 machine setup and organization-managed Copilot servers have separate scopes.

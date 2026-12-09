@@ -1,7 +1,7 @@
 # repo-template
 
 **One standard for every repository you start and every machine you code on, built so AI coding
-agents (Claude Code, Codex) find what they need and do their best work.**
+agents (Claude Code, Codex, and Copilot) find what they need and do their best work.**
 
 `repo-template` is two things that belong together:
 
@@ -13,7 +13,7 @@ agents (Claude Code, Codex) find what they need and do their best work.**
 2. **A versioned catalog of agent skills and settings.** `.agents/skills/` (and `.agents/packs/`
    for skills only some repositories want) holds the skills you rely on: test-driven development, bug diagnosis, architecture review, spec → tickets →
    implementation, code review, LangChain/LangGraph, evals and more. One command links them
-   into Claude Code and Codex on any machine.
+   into Claude Code and Codex, or installs the Copilot selection for Azure DevOps.
 
 For everyday commands, use the [quick cheat sheet](CHEAT_SHEET.md). For first-time setup and
 detailed update steps, see [the machine and repository guide](HOW_TO_UPDATE_MACHINE_AND_ITS_REPOS.md).
@@ -183,6 +183,21 @@ Code on that machine has no user settings: no deny rules, plugins or receipt hoo
 
 ## Quick start
 
+### Choose a machine profile
+
+On macOS or Linux, run `bash setup-machine.sh`. First-time interactive setup asks which
+workflow to install. The choice is saved for later setup runs and `repo-template globals`.
+
+| Machine profile | What setup installs |
+| --- | --- |
+| `claude-codex-github` | Claude Code and Codex skills, client settings and the existing GitHub integrations. This is the default for a first unattended run. |
+| `copilot-azure-devops` | Personal Copilot skills for Azure Boards, Azure Repos PR review, Azure Pipelines triage, Copilot configuration, code review, debugging and TDD. Copilot gets read-only Azure DevOps and Microsoft Learn MCP tools. |
+
+For a Copilot-only machine, run the script from an organization-supplied copy of the
+standards, or set `REPO_TEMPLATE_URL` to your internal standards mirror. Open your Azure
+Repos checkout directly after setup. The skills and servers are personal to the machine.
+For noninteractive installation and verification, see the [machine guide](HOW_TO_UPDATE_MACHINE_AND_ITS_REPOS.md#copilot-only-machines-with-azure-devops).
+
 ### GitHub Copilot in VS Code
 
 Maintainers can opt a full Python/uv repository into Copilot with a flag. Choose the
@@ -204,7 +219,8 @@ use `code-review` on your staged changes.
 
 MCP is a separate choice. Use your organization's approved tools directly, or preview a
 repository selection with `repo-template check . --copilot-mcp microsoft-learn` and apply
-it with `update`. The other supported name is `github`, using the read-only endpoint and
+it with `update`. Select `azure-devops` for Azure DevOps Services with Entra sign-in.
+Select `github` for its read-only endpoint and
 the machine's `GITHUB_PERSONAL_ACCESS_TOKEN`. Use `--remove-copilot-mcp NAME` to withdraw a
 selection. Both Claude Code and Copilot can discover the shared root `.mcp.json`.
 See the [Copilot guide](src/repo_template/copilot_assets/copilot.md) for verification.
@@ -902,6 +918,7 @@ itself.
 | `api` | API contracts, compatibility and retry/idempotency semantics, REST/OpenAPI resources, and GraphQL schemas, resolvers and federation. | `api-and-interface-design`, `api-designer`, `graphql-architect` |
 | `atlassian` | Jira and Confluence through an Atlassian MCP server. It needs a sign-in, so connect one yourself (such as the Atlassian plugin); the pack ships none. | `atlassian-mcp` |
 | `azure` | Azure: prepare, validate and deploy with azd, diagnostics, resource lookup, Storage, App Insights, Entra app registration and azure-identity. | `appinsights-instrumentation`, `azure-deploy`, `azure-diagnostics`, `azure-identity-py`, `azure-identity-ts`, `azure-prepare`, `azure-resource-lookup`, `azure-storage`, `azure-validate`, `entra-app-registration` |
+| `azure-devops` | Copilot workflows for Azure Boards, Azure Repos pull requests and Azure Pipelines. | `azure-boards`, `azure-pipelines-triage`, `azure-repos-review`, `copilot-workspace` |
 | `cli` | Command-line tools: subcommands and flags, interactive prompts, progress output and shell completion. | `cli-developer` |
 | `databases` | PostgreSQL and SQL: writing and reviewing queries, schema and index design, execution plans and tuning, pgvector indexes and hybrid text search. | `database-optimizer`, `pgvector-semantic-search`, `postgres-hybrid-text-search`, `postgres-pro`, `sql-pro` |
 | `delivery` | Quality constraints, version-verified implementation and release readiness. Complements the core spec, plan, implementation, testing and review workflows; readiness does not deploy. | `constraint-driven-development`, `shipping-and-launch`, `source-driven-development` |
@@ -947,11 +964,14 @@ itself.
 | `atlassian-mcp` | pack `atlassian` | [jeffallan/claude-skills](https://github.com/jeffallan/claude-skills/tree/63a6720222acfe0311422568ed9e65262107c64d/skills/atlassian-mcp) | MIT |  |
 | `azure-ai` | pack `foundry` | [microsoft/azure-skills](https://github.com/microsoft/azure-skills/tree/5aa6e04819634ca4945ef57d6aa059eb4f5944e7/skills/azure-ai) | MIT |  |
 | `azure-ai-projects-ts` | pack `foundry` | [microsoft/skills](https://github.com/microsoft/skills/tree/fc164ba1d7a0c10377dbcc1c9ac07253b9329fdb/.github/plugins/azure-sdk-typescript/skills/azure-ai-projects-ts) | MIT |  |
+| `azure-boards` | pack `azure-devops` | this repository | MIT |  |
 | `azure-deploy` | pack `azure` | [microsoft/azure-skills](https://github.com/microsoft/azure-skills/tree/5aa6e04819634ca4945ef57d6aa059eb4f5944e7/skills/azure-deploy) | MIT | description overridden |
 | `azure-diagnostics` | pack `azure` | [microsoft/azure-skills](https://github.com/microsoft/azure-skills/tree/5aa6e04819634ca4945ef57d6aa059eb4f5944e7/skills/azure-diagnostics) | MIT | description overridden |
 | `azure-identity-py` | pack `azure` | [microsoft/skills](https://github.com/microsoft/skills/tree/fc164ba1d7a0c10377dbcc1c9ac07253b9329fdb/.github/plugins/azure-sdk-python/skills/azure-identity-py) | MIT |  |
 | `azure-identity-ts` | pack `azure` | [microsoft/skills](https://github.com/microsoft/skills/tree/fc164ba1d7a0c10377dbcc1c9ac07253b9329fdb/.github/plugins/azure-sdk-typescript/skills/azure-identity-ts) | MIT |  |
+| `azure-pipelines-triage` | pack `azure-devops` | this repository | MIT |  |
 | `azure-prepare` | pack `azure` | [microsoft/azure-skills](https://github.com/microsoft/azure-skills/tree/9bbcb2e7188e02dab5cc47d981f34f38a2d0419d/skills/azure-prepare) | MIT | description overridden |
+| `azure-repos-review` | pack `azure-devops` | this repository | MIT |  |
 | `azure-resource-lookup` | pack `azure` | [microsoft/azure-skills](https://github.com/microsoft/azure-skills/tree/5aa6e04819634ca4945ef57d6aa059eb4f5944e7/skills/azure-resource-lookup) | MIT | description overridden |
 | `azure-storage` | pack `azure` | [microsoft/azure-skills](https://github.com/microsoft/azure-skills/tree/5aa6e04819634ca4945ef57d6aa059eb4f5944e7/skills/azure-storage) | MIT | description overridden |
 | `azure-validate` | pack `azure` | [microsoft/azure-skills](https://github.com/microsoft/azure-skills/tree/5aa6e04819634ca4945ef57d6aa059eb4f5944e7/skills/azure-validate) | MIT | description overridden |
@@ -967,6 +987,7 @@ itself.
 | `complexity-analyzer` | pack `algorithms` | [a5c-ai/babysitter](https://github.com/a5c-ai/babysitter/tree/feb68abe397acc14f32b34984975c48fedba2b33/library/specializations/algorithms-optimization/skills/complexity-analyzer) | MIT |  |
 | `compose-gpu-serving` | global | this repository | MIT |  |
 | `constraint-driven-development` | pack `delivery` | this repository | MIT | derived from [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills/tree/aeac41d4d005999432bb7312f7ff06383a91d59d/skills/constraint-driven-development) |
+| `copilot-workspace` | pack `azure-devops` | this repository | MIT |  |
 | `data-structure-selector` | pack `algorithms` | [a5c-ai/babysitter](https://github.com/a5c-ai/babysitter/tree/feb68abe397acc14f32b34984975c48fedba2b33/library/specializations/algorithms-optimization/skills/data-structure-selector) | MIT | description overridden |
 | `database-optimizer` | pack `databases` | [jeffallan/claude-skills](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/database-optimizer) | MIT |  |
 | `debugging-wizard` | pack `dev-workflows` | [jeffallan/claude-skills](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/debugging-wizard) | MIT |  |
@@ -1147,6 +1168,7 @@ itself.
 | MCP server | Where | Clients | Runs | Denied tools | Why |
 | --- | --- | --- | --- | --- | --- |
 | `azure` | pack `azure`, pack `foundry` | claude, codex | `uvx msmcp-azure@3.0.0` |  | Read-only Azure tools through az login; each pack picks its namespaces (no Key Vault). App Service settings, which can hold connection strings, are returned only after a consent prompt. The foundry and arm namespaces proxy Microsoft's hosted servers, so which of their tools count as read-only comes from those services at run time, and foundryextensions can call deployed models, which spends tokens. The first start downloads about 62 MB. |
+| `azure-devops` | global | copilot | https://mcp.dev.azure.com/ |  | Azure DevOps Services for Copilot machines. The client sends X-MCP-Readonly: true and supplies the organization on each call. Sign in with Microsoft Entra ID. |
 | `azure-write` | global | claude, codex | `uvx msmcp-azure@3.0.0` |  | Optional infrastructure-changing Azure and Foundry tools. Activate explicitly on this machine; client approvals remain unchanged. |
 | `docs-langchain` | pack `langchain` | claude, codex | https://docs.langchain.com/mcp | `submit_feedback` | Searches the LangChain, LangGraph and Deep Agents docs, current to the release, instead of what a model remembers. |
 | `fastmcp-docs` | pack `mcp` | claude, codex | https://gofastmcp.com/mcp | `submit_feedback` | Searches the FastMCP docs (two read-only tools); its feedback tool is denied. |
@@ -1156,7 +1178,7 @@ itself.
 | `gradio-docs` | pack `gradio` | claude, codex | https://gradio-docs-mcp.hf.space/gradio_api/mcp/ |  | Searches and loads the Gradio docs for the gradio pack. |
 | `huggingface` | global | claude, codex | https://huggingface.co/mcp |  | Finds and inspects models, datasets and Spaces on the Hub, anonymously (read-only). |
 | `langsmith` | global | claude, codex | https://api.smith.langchain.com/mcp |  | Optional authenticated LangSmith workspace integration. Complete OAuth in the client; this template stores no credentials. |
-| `microsoft-learn` | global | codex | https://learn.microsoft.com/api/mcp |  | Microsoft and Azure documentation for Codex; Claude Code has it from the microsoft-docs plugin. |
+| `microsoft-learn` | global | codex, copilot | https://learn.microsoft.com/api/mcp |  | Microsoft and Azure documentation for Codex and Copilot; Claude Code has it from the microsoft-docs plugin. |
 | `mongodb` | pack `mongodb` | claude, codex | `npx mongodb-mcp-server@3.3.0` |  | MongoDB's official server for the mongodb pack, pinned, in --readOnly mode: only its read, connect and metadata tools are registered, so it can list databases, collections, indexes and schemas, run find and aggregate, explain queries and inspect search indexes, and never create, update or delete. The deployment comes from the machine's MDB_MCP_CONNECTION_STRING (or the connect tool); no connection string is stored here, and telemetry is off. Atlas tools appear only when MDB_MCP_API_CLIENT_ID and MDB_MCP_API_CLIENT_SECRET are set on the machine. |
 | `playwright` | pack `playwright` | claude, codex | `npx @playwright/mcp@0.0.83` | `browser_run_code_unsafe` | Drives a real browser for the playwright pack, with every optional capability (coordinate clicks, PDF, devtools tracing and video, network routing, storage and cookies, test assertions, config). Pinned, with a fresh profile each session (--isolated), headless, and output written outside the repository; replaces the playwright plugin, which runs @latest with a persistent profile. browser_run_code_unsafe stays denied: it runs code in the server's own process. |
 | `playwright-unsafe` | pack `playwright` | claude, codex | `npx @playwright/mcp@0.0.83` |  | Optional: the playwright pack's server with browser_run_code_unsafe allowed, which runs code in the server's own process, so it can do anything this machine's user can. Only in repositories with the playwright pack, on a machine granted it (globals --allow-write-mcp playwright-unsafe), and only in Claude Code's local scope and the ignored .codex/config.toml, never the committed .mcp.json. Claude Code asks before each call. It runs its own browser beside the playwright server's: browse in it for run-code to see the page. |

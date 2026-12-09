@@ -1,3 +1,5 @@
+For a Copilot-only machine using Azure Repos, follow the [Copilot setup steps](HOW_TO_UPDATE_MACHINE_AND_ITS_REPOS.md#copilot-only-machines-with-azure-devops). The checklist below covers Claude/Codex with GitHub.
+
 # 0. Is this machine's standards checkout current with GitHub? (read-only)
   bash ~/aiDevStandards/setup-machine.sh --check
   repo-template --version          # should show (/home/benn/aiDevStandards)

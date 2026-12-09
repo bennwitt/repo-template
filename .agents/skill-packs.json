@@ -444,5 +444,14 @@
       "opencv-python",
       "sam3"
     ]
+  },
+  "azure-devops": {
+    "description": "Copilot workflows for Azure Boards, Azure Repos pull requests and Azure Pipelines.",
+    "skills": [
+      "azure-boards",
+      "azure-repos-review",
+      "azure-pipelines-triage",
+      "copilot-workspace"
+    ]
   }
 }

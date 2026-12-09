@@ -38,11 +38,12 @@ from repo_template.mcp_globals import (
     codex_config,
     sync_claude_mcp,
     sync_codex_mcp,
+    sync_copilot_mcp,
 )
 from repo_template.model import Result
 from repo_template.plugins import filter_servers, supplied
 from repo_template.policies import marked_block_intact, merge_marked_block
-from repo_template.settings import SOURCE_NAME, sync_claude_settings
+from repo_template.settings import SOURCE_NAME, read_state, sync_claude_settings, write_state
 from repo_template.skillfile import field_lines
 
 GITIGNORE_START = "# >>> repo-template personal AI directories"
@@ -903,17 +904,73 @@ def _sync_global_gitignore(home: Path, result: Result, *, check: bool, stamp: st
             result.errors.append(f"cannot write {path}: {exc.strerror or exc}")
 
 
+MACHINE_PROFILES = ("claude-codex-github", "copilot-azure-devops")
+
+
+def machine_profile(home: Path, explicit: str | None = None) -> str:
+    path = home / ".repo-template/machine-profile"
+    value = explicit or (path.read_text().strip() if path.exists() else MACHINE_PROFILES[0])
+    if value not in MACHINE_PROFILES:
+        raise ValueError(f"unknown machine profile {value!r}; expected one of {MACHINE_PROFILES}")
+    return value
+
+
+def _sync_copilot(root: Path, home: Path, *, check: bool) -> Result:
+    result = Result(root)
+    agents = root / ".agents"
+    pack = load_skill_packs(agents).get("azure-devops")
+    if not pack:
+        raise ValueError("the standards catalog needs the azure-devops pack")
+    targets = {}
+    for name in [*pack, "code-review", "diagnosing-bugs", "tdd"]:
+        if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", name):
+            raise ValueError(f"invalid skill name in the Copilot catalog: {name!r}")
+        source = skill_folder(root, name)
+        if not (source / "SKILL.md").is_file() or source.is_symlink():
+            raise ValueError(f"{source}: missing Copilot skill or unexpected link")
+        targets[name] = source
+    configured = os.environ.get("COPILOT_HOME") if home == Path.home().resolve() else None
+    directory = Path(configured or home / ".copilot").expanduser()
+    if not directory.is_absolute():
+        raise ValueError("COPILOT_HOME must be an absolute path")
+    for folder in (directory, directory / "skills"):
+        if folder.is_symlink() or (folder.exists() and not folder.is_dir()):
+            raise ValueError(f"{folder}: expected a Copilot directory; preserved")
+
+    stamp = datetime.now().astimezone().strftime("%Y%m%d-%H%M%S-%f")
+    skills = directory / "skills"
+    previous = read_state(home).get("copilot_skill_links", {})
+    if not isinstance(previous, dict):
+        raise ValueError("invalid copilot_skill_links in globals-state.json")
+
+    def owned(link: Path) -> bool:
+        return previous.get(str(link)) == os.readlink(link)
+
+    sync_copilot_mcp(home, directory, load_mcp_servers(agents), result, stamp=stamp, check=check)
+    linked: set[Path] = set()
+    _sync_links(skills, targets, owned, result, check=check, stop=directory, owned_paths=linked)
+    _prune_links(skills, owned, set(targets), result, check=check)
+    if not check:
+        record = {str(path): str(targets[path.name]) for path in linked}
+        if previous != record:
+            write_state(home, {**read_state(home), "copilot_skill_links": record})
+    return result
+
+
 def sync_globals(
     standards_root: Path,
     *,
     home: Path | None = None,
     check: bool = False,
     claude: ClaudeMcp | None = None,
+    profile: str | None = None,
 ) -> Result:
     """`claude` is Claude Code's user-scope MCP config; by default the `claude` CLI, and only
     for this machine's own home (a test's home gets none unless it passes a fake)."""
     standards_root = find_standards_root(standards_root)
     home = (home or Path.home()).expanduser().resolve()
+    if machine_profile(home, profile) == "copilot-azure-devops":
+        return _sync_copilot(standards_root, home, check=check)
     result = Result(standards_root)
     stamp = datetime.now().astimezone().strftime("%Y%m%d-%H%M%S")
 

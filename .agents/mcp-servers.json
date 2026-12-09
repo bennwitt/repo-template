@@ -160,11 +160,12 @@
     "microsoft-learn": {
       "scope": "global",
       "clients": [
-        "codex"
+        "codex",
+        "copilot"
       ],
       "url": "https://learn.microsoft.com/api/mcp",
       "source": "https://learn.microsoft.com/training/support/mcp",
-      "why": "Microsoft and Azure documentation for Codex; Claude Code has it from the microsoft-docs plugin."
+      "why": "Microsoft and Azure documentation for Codex and Copilot; Claude Code has it from the microsoft-docs plugin."
     },
     "playwright": {
       "scope": "pack",
@@ -342,6 +343,18 @@
       "url": "https://api.smith.langchain.com/mcp",
       "source": "https://github.com/langchain-ai/langchain-plugins/tree/main/plugins/langsmith-mcp",
       "why": "Optional authenticated LangSmith workspace integration. Complete OAuth in the client; this template stores no credentials."
+    },
+    "azure-devops": {
+      "scope": "global",
+      "clients": [
+        "copilot"
+      ],
+      "url": "https://mcp.dev.azure.com/",
+      "source": "https://learn.microsoft.com/en-us/azure/devops/mcp-server/remote-mcp-server",
+      "why": "Azure DevOps Services for Copilot machines. The client sends X-MCP-Readonly: true and supplies the organization on each call. Sign in with Microsoft Entra ID.",
+      "headers": {
+        "X-MCP-Readonly": "true"
+      }
     }
   }
 }

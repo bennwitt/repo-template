@@ -31,7 +31,13 @@ from repo_template.repository import AGENTS_DIR, SUBPROCESS, create_repository, 
 from repo_template.resolve import TerminalPrompt, resolve_conflicts, visible
 from repo_template.scaffold import manifest_version, normalize_project_name, read_manifest
 from repo_template.selection import Selection
-from repo_template.standards import find_standards_root, installed_root, sync_globals
+from repo_template.standards import (
+    MACHINE_PROFILES,
+    find_standards_root,
+    installed_root,
+    machine_profile,
+    sync_globals,
+)
 from repo_template.tools import check_machine_tools, load_machine_tools
 from repo_template.upstream import (
     GhApi,
@@ -213,13 +219,18 @@ def _parser() -> argparse.ArgumentParser:
     )
 
     globals_parser = subparsers.add_parser(
-        "globals", help="connect global Codex and Claude configuration to this standards repo"
+        "globals", help="install the selected machine profile from the standards catalog"
     )
     globals_parser.add_argument(
         "--standards-root",
         type=Path,
         help="the standards repository (default: $AI_DEV_STANDARDS, else the checkout this CLI "
         "is installed from)",
+    )
+    globals_parser.add_argument(
+        "--machine-profile",
+        choices=MACHINE_PROFILES,
+        help="preview or apply this machine setup (default: the choice saved by setup-machine.sh)",
     )
     mode = globals_parser.add_mutually_exclusive_group()
     mode.add_argument(
@@ -728,6 +739,8 @@ def _globals(args: argparse.Namespace) -> int:
     if args.upgrade:
         return _upgrade(root, args)
     if args.plugin or args.remove_plugin or args.allow_write_mcp or args.revoke_write_mcp:
+        if machine_profile(Path.home(), args.machine_profile) == "copilot-azure-devops":
+            raise ValueError("plugin and write grants configure the Claude/Codex machine profile")
         servers = load_mcp_servers(root / ".agents")
         for name in [*args.allow_write_mcp, *args.revoke_write_mcp]:
             if ":" not in name and (name not in servers or not servers[name].opt_in):
@@ -743,12 +756,12 @@ def _globals(args: argparse.Namespace) -> int:
         )
         _print_result(result, check=args.check)
         if args.check:
-            baseline = sync_globals(root, check=True)
+            baseline = sync_globals(root, check=True, profile=args.machine_profile)
             _print_result(baseline, check=True)
             return 1 if result.needs_attention or baseline.needs_attention else 0
         if result.errors:
             return _exit_code(result)
-    result = sync_globals(root, check=args.check)
+    result = sync_globals(root, check=args.check, profile=args.machine_profile)
     _print_result(result, check=args.check)
     if args.check:
         return 1 if result.needs_attention else 0
@@ -777,6 +790,8 @@ def main(argv: list[str] | None = None) -> int:
             args.plugin or args.remove_plugin or args.allow_write_mcp or args.revoke_write_mcp
         ) and (args.list or args.upstream or args.upgrade):
             parser.error("plugin and write activation options need globals or globals --check")
+        if args.machine_profile and (args.list or args.upstream or args.upgrade):
+            parser.error("--machine-profile works with globals or globals --check")
         if args.repo is not None and not args.list:
             parser.error("--repo works only with --list")
         if args.json and not (args.list or args.upstream or args.upgrade):

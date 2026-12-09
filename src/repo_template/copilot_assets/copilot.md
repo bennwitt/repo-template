@@ -19,7 +19,7 @@ Your organization controls which models, tools, and MCP servers are available. I
 distributes. Verify access by asking for a read operation and inspecting the tool call.
 With MCP disabled, the shared instructions and three team skills still work.
 
-A maintainer can publish the catalog's Microsoft Learn documentation tools or GitHub
+A maintainer can publish the catalog's Microsoft Learn documentation tools, Azure DevOps tools or GitHub
 repository reading tools for this repository. Preview first:
 
 ```bash
@@ -31,7 +31,9 @@ repo-template check .
 With the standards catalog installed, `repo-template globals --list --repo .` shows the
 available and selected Copilot servers. Use `github` for the GitHub read-only endpoint. Its token reference resolves
 `GITHUB_PERSONAL_ACCESS_TOKEN` on the host running the session. Keep the read-only
-credential there. Repeat the option to select both servers. To withdraw a selection,
+credential there. Select `azure-devops` for read-only Azure Boards, Repos and Pipelines tools.
+Sign in with Microsoft Entra ID and provide the organization with each request.
+Repeat the option to select multiple servers. To withdraw a selection,
 preview and apply `--remove-copilot-mcp NAME`. Claude Code also discovers the shared
 root `.mcp.json`. Review all entries before trusting a workspace. Organization-managed
 servers can be configured independently of this file.

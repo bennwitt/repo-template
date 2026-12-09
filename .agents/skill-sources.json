@@ -1027,6 +1027,18 @@
         },
         "commit": "434b7f91364665f2f733b310ec54809bf8f37937"
       }
+    },
+    "azure-boards": {
+      "license": "MIT"
+    },
+    "azure-repos-review": {
+      "license": "MIT"
+    },
+    "azure-pipelines-triage": {
+      "license": "MIT"
+    },
+    "copilot-workspace": {
+      "license": "MIT"
     }
   },
   "skills": {
