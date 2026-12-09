@@ -183,6 +183,32 @@ Code on that machine has no user settings: no deny rules, plugins or receipt hoo
 
 ## Quick start
 
+### GitHub Copilot in VS Code
+
+Maintainers can opt a full Python/uv repository into Copilot with a flag. Choose the
+creation command for a new repository, or preview and apply the update in an existing one.
+
+```bash
+repo-template new my-project --add-copilot
+repo-template check . --add-copilot
+repo-template update . --add-copilot
+```
+
+The manifest remembers the choice. The change adds a VS Code extension recommendation,
+a guide in `docs/agents/copilot.md`, and tracked `code-review`, `diagnosing-bugs`, and
+`tdd` skills with their supporting files and licenses in `.github/skills/`. Commit the
+changes to share them. Teammates can open a clean clone and use their organization's
+Copilot account and permitted model. Copilot reads the existing `AGENTS.md`. In VS Code,
+open **Chat: Open Customizations**, check Instructions and Skills, then ask the agent to
+use `code-review` on your staged changes.
+
+MCP is a separate choice. Use your organization's approved tools directly, or preview a
+repository selection with `repo-template check . --copilot-mcp microsoft-learn` and apply
+it with `update`. The other supported name is `github`, using the read-only endpoint and
+the machine's `GITHUB_PERSONAL_ACCESS_TOKEN`. Use `--remove-copilot-mcp NAME` to withdraw a
+selection. Both Claude Code and Copilot can discover the shared root `.mcp.json`.
+See the [Copilot guide](src/repo_template/copilot_assets/copilot.md) for verification.
+
 ### Install (once per machine)
 
 Run [`setup-machine.sh`](setup-machine.sh) on macOS or Linux: download it, read it, run it. It

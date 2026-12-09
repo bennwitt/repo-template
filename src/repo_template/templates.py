@@ -1,7 +1,9 @@
 from __future__ import annotations
 
+import json
 from textwrap import dedent
 
+from repo_template.copilot import starter_files
 from repo_template.model import ProjectContext, TemplateFile
 from repo_template.policies import PolicyName
 
@@ -166,7 +168,9 @@ writing-shape are experimental; their availability is not a recommendation to us
 """
 
 
-def project_files(context: ProjectContext, *, package: bool = True) -> list[TemplateFile]:
+def project_files(
+    context: ProjectContext, *, package: bool = True, copilot: bool = False
+) -> list[TemplateFile]:
     """Return the complete, rendered Python/uv baseline.
 
     `package` is False for an existing repository whose code isn't in `src/<package>/`: the
@@ -238,7 +242,10 @@ def project_files(context: ProjectContext, *, package: bool = True) -> list[Temp
         ```
 
         Copy `.env.example` to `.env` for local configuration. Never commit `.env`.
-        """,
+        """
+        + (
+            "\n        [Using GitHub Copilot in VS Code](docs/agents/copilot.md)" if copilot else ""
+        ),
         policy="seed",
     )
     add(
@@ -414,18 +421,18 @@ def project_files(context: ProjectContext, *, package: bool = True) -> list[Temp
         """,
         policy="seed",
     )
+    recommendations = [
+        "ms-python.python",
+        "charliermarsh.ruff",
+        "openai.chatgpt",
+        "anthropic.claude-code",
+    ]
+    if copilot:
+        recommendations.append("GitHub.copilot-chat")
+        files.extend(starter_files())
     add(
         ".vscode/extensions.json",
-        """
-        {
-          "recommendations": [
-            "ms-python.python",
-            "charliermarsh.ruff",
-            "openai.chatgpt",
-            "anthropic.claude-code"
-          ]
-        }
-        """,
+        json.dumps({"recommendations": recommendations}, indent=2),
         policy="json_merge",
     )
     add(

@@ -9,9 +9,11 @@ import os
 from collections.abc import Sequence
 from dataclasses import dataclass, field, replace
 from datetime import UTC, datetime
+from functools import partial
 from pathlib import Path
 from typing import Any
 
+from repo_template.copilot import Copilot, check_destinations
 from repo_template.mcp import Server, for_packs, load_mcp_servers, pack_servers, usable
 from repo_template.mcp_globals import (
     CLAUDE_STATE,
@@ -147,8 +149,15 @@ def _mcp(
     """None for a repository with no packs and no MCP records, which needs no MCP catalog (CI
     has no ~/.agents); `always` for one whose records live elsewhere (personal). `home` is the
     machine whose grants decide which optional servers the packs bring."""
-    if not always and not packs and not recorded_mcp(manifest) and not kept_mcp(manifest):
-        return None
+    if not always and not packs:
+        records = recorded_mcp(manifest).keys() | kept_mcp(manifest).keys()
+        if not records:
+            return None
+        # Published Copilot endpoints are bundled with the CLI. A clean clone
+        # with only these records has no machine catalog or local pack state.
+        copilot = Copilot.select(manifest)
+        if copilot and not manifest.get("skill_packs") and records <= set(copilot.servers):
+            return None
     servers = load_mcp_servers(agents_dir)
     definitions = load_skill_packs(agents_dir)
     known = [pack for pack in packs if pack in definitions]
@@ -165,13 +174,25 @@ def _mcp(
     )
 
 
-def _plan_claude(root: Path, mcp: _Mcp | None, manifest: dict[str, Any]) -> McpPlan | None:
+def _plan_claude(
+    root: Path, mcp: _Mcp | None, manifest: dict[str, Any], copilot: Copilot | None = None
+) -> McpPlan | None:
     """The committed .mcp.json: the packs' servers, except the optional ones this machine is
     granted, which go to its own local scope (_sync_machine_servers)."""
-    if mcp is None:
+    if mcp is None and copilot is None:
         return None
-    team = {name: server for name, server in mcp.servers.items() if not server.opt_in}
-    return plan_project_mcp(root, team, manifest, owned=mcp.owned, removals=mcp.removals)
+    team = (
+        {name: server for name, server in mcp.servers.items() if not server.opt_in} if mcp else {}
+    )
+    owned = manifest.get("project_owned", [])
+    return plan_project_mcp(
+        root,
+        team,
+        manifest,
+        owned={p for p in owned if isinstance(p, str)} if isinstance(owned, list) else set(),
+        removals=mcp.removals if mcp else True,
+        copilot=copilot,
+    )
 
 
 def _sync_codex(
@@ -199,6 +220,8 @@ def create_repository(
     lock: bool = True,
     packs: Sequence[str] = (),
     skills: Sequence[str] = (),
+    add_copilot: bool = False,
+    copilot_mcp: Sequence[str] = (),
     runner: Runner = SUBPROCESS,
     agents_dir: Path = AGENTS_DIR,
     claude: ClaudeMcp | None = None,
@@ -211,7 +234,8 @@ def create_repository(
     require_compatible(packs, skills, agents_dir)
     home = (home or Path.home()).expanduser().resolve()
     mcp = _mcp(target.resolve(), list(packs), agents_dir, {}, home=home)
-    plan = _plan_claude(target.resolve(), mcp, {})
+    copilot = Copilot.select({}, enable=add_copilot, add=copilot_mcp)
+    plan = _plan_claude(target.resolve(), mcp, {}, copilot)
     result = new_project(
         target,
         name=name,
@@ -220,9 +244,12 @@ def create_repository(
         packs=packs,
         skills=skills,
         mcp=plan.manifest if plan else None,
+        copilot=copilot,
+        mcp_document=plan.claude if plan else None,
     )
     if plan:
-        apply_project_mcp(result.root, plan, result, check=False)
+        # new_project wrote the planned document before recording its digest.
+        apply_project_mcp(result.root, plan, result, check=True)
     _sync_codex(result.root, mcp, result, check=False)
     if mcp:
         result.errors.extend(mcp.errors)
@@ -477,6 +504,9 @@ def update_repository(
     skills: Sequence[str] = (),
     remove_packs: Sequence[str] = (),
     remove_skills: Sequence[str] = (),
+    add_copilot: bool = False,
+    copilot_mcp: Sequence[str] = (),
+    remove_copilot_mcp: Sequence[str] = (),
     runner: Runner = SUBPROCESS,
     agents_dir: Path = AGENTS_DIR,
     packs_only: bool = False,
@@ -498,6 +528,13 @@ def update_repository(
     manifest = preflight(
         root, packs_only=packs_only, personal=personal, add_packs=packs, add_skills=skills
     )
+    copilot = Copilot.select(
+        manifest, enable=add_copilot, add=copilot_mcp, remove=remove_copilot_mcp
+    )
+    if copilot is not None:
+        if packs_only or personal or manifest.get("profile") in (PERSONAL, PACKS_ONLY):
+            raise ValueError("--add-copilot requires the full Python/uv repository profile")
+        check_destinations(root.resolve())
     selection = Selection.from_manifest(manifest).change(packs, skills, remove_packs, remove_skills)
     require_compatible(selection.packs, selection.skills, agents_dir)
     if personal or manifest.get("profile") == PERSONAL:
@@ -519,11 +556,11 @@ def update_repository(
     wanted = selection.packs
     home = (home or Path.home()).expanduser().resolve()
     mcp = _mcp(root.resolve(), wanted, agents_dir, manifest, home=home)
-    plan = _plan_claude(root.resolve(), mcp, manifest)
+    plan = _plan_claude(root.resolve(), mcp, manifest, copilot)
     first = Result(root.resolve())
     if plan:  # .mcp.json first: the manifest written next records only what was written
         apply_project_mcp(root.resolve(), plan, first, check=check)
-    update = update_packs_only if packs_only else update_project
+    update = update_packs_only if packs_only else partial(update_project, copilot=copilot)
     result = update(
         root,
         check=check,

@@ -8,6 +8,18 @@ Already set up? The [quick cheat sheet](CHEAT_SHEET.md) has the everyday command
 
 `repo-template check` never writes anything: run it whenever you're unsure what `update` would do.
 
+### For developers using GitHub Copilot in VS Code
+
+If the team has enabled Copilot, clone the repository and open its root in VS Code.
+Sign in to your organization's Copilot account and follow `docs/agents/copilot.md`.
+The starter skills are tracked and available before any machine setup.
+
+Maintainers can use `repo-template new my-project --add-copilot` for a new Python/uv
+repository. For an existing full repository, run `repo-template check . --add-copilot`,
+review the preview, then run `repo-template update . --add-copilot`. Verify with
+`repo-template check .` and commit the team files. Future updates use the recorded choice.
+The [README](README.md#github-copilot-in-vs-code) explains optional MCP server selection.
+
 ## 1. Set up or update the machine
 
 **You need** Git, Claude Code (installed and signed in once) and Node 22 or 24 LTS. The script

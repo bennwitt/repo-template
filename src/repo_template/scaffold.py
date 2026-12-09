@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Any
 
 from repo_template import __version__
+from repo_template.copilot import Copilot
 from repo_template.model import Conflict, ProjectContext, Result, TemplateFile
 from repo_template.policies import POLICIES, Outcome, PolicyName, digest
 from repo_template.selection import Selection
@@ -308,6 +309,7 @@ def _build_manifest(
     previous: dict[str, Any] | None = None,
     mcp: Mapping[str, Mapping[str, str]] | None = None,
     skills: Sequence[str] = (),
+    copilot: Copilot | None = None,
 ) -> dict[str, Any]:
     records: dict[str, dict[str, Any]] = {}
     for spec in specs:
@@ -336,6 +338,8 @@ def _build_manifest(
         },
         "files": records,
     }
+    if copilot is not None:
+        manifest["copilot"] = {"servers": list(copilot.servers)}
     if packs:
         manifest["skill_packs"] = sorted(set(packs))
     if skills:
@@ -405,6 +409,8 @@ def new_project(
     python_version: str,
     packs: Sequence[str] = (),
     skills: Sequence[str] = (),
+    copilot: Copilot | None = None,
+    mcp_document: dict[str, Any] | None = None,
     mcp: Mapping[str, Mapping[str, str]] | None = None,
 ) -> Result:
     target = target.resolve()
@@ -413,11 +419,18 @@ def new_project(
     target.mkdir(parents=True, exist_ok=True)
     project = normalize_project_name(name)
     context = ProjectContext(project, package_name(project), description, python_version)
-    specs = project_files(context)
+    specs = project_files(context, copilot=copilot is not None)
     result = Result(target)
     for spec in specs:
         _apply_file(target, spec, {}, result, check=False, baseline={})
-    _write_manifest(target, _build_manifest(target, context, specs, packs, mcp=mcp, skills=skills))
+    if mcp_document is not None:
+        write_file(
+            target, ".mcp.json", json.dumps(mcp_document, indent=2, ensure_ascii=False) + "\n"
+        )
+    _write_manifest(
+        target,
+        _build_manifest(target, context, specs, packs, mcp=mcp, skills=skills, copilot=copilot),
+    )
     result.created.append(MANIFEST_NAME)
     return result
 
@@ -609,6 +622,7 @@ def update_project(
     root: Path,
     *,
     check: bool = False,
+    copilot: Copilot | None = None,
     add_packs: Sequence[str] = (),
     add_skills: Sequence[str] = (),
     remove_packs: Sequence[str] = (),
@@ -628,7 +642,10 @@ def update_project(
         add_packs, add_skills, remove_packs, remove_skills
     )
     context = _context_from_manifest(root, manifest)
-    specs = project_files(context, package=_uses_package_layout(root, context))
+    copilot = copilot or Copilot.select(manifest)
+    specs = project_files(
+        context, package=_uses_package_layout(root, context), copilot=copilot is not None
+    )
     baseline = {spec.relative_path: spec for spec in specs}
     result = Result(root)
     for spec in specs:
@@ -643,5 +660,6 @@ def update_project(
         manifest,
         _carried(manifest, mcp),
         skills=selection.skills,
+        copilot=copilot,
     )
     return _finish_manifest(root, manifest, proposed, result, check=check)

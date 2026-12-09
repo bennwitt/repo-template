@@ -10,6 +10,8 @@ from functools import partial
 from pathlib import Path
 
 from repo_template import __version__, catalog_view
+from repo_template.copilot import SERVERS as COPILOT_SERVERS
+from repo_template.copilot import Copilot
 from repo_template.development import check_development
 from repo_template.maintenance import (
     CachedGitHub,
@@ -164,6 +166,18 @@ def _parser() -> argparse.ArgumentParser:
 
     for command in (create, update, check):
         command.add_argument(
+            "--add-copilot",
+            action="store_true",
+            help="enable shared GitHub Copilot skills and onboarding for VS Code (full profile)",
+        )
+        command.add_argument(
+            "--copilot-mcp",
+            action="append",
+            default=[],
+            choices=sorted(COPILOT_SERVERS),
+            help="publish a reviewed read-only MCP server for a Copilot-enabled repository",
+        )
+        command.add_argument(
             "--skill",
             action="append",
             default=[],
@@ -171,6 +185,13 @@ def _parser() -> argparse.ArgumentParser:
             help="add an individual catalog skill without its whole pack or pack MCP servers",
         )
     for command in (update, check):
+        command.add_argument(
+            "--remove-copilot-mcp",
+            action="append",
+            default=[],
+            choices=sorted(COPILOT_SERVERS),
+            help="withdraw a published Copilot MCP server selection",
+        )
         command.add_argument(
             "--remove-pack",
             action="append",
@@ -329,6 +350,8 @@ def _new(args: argparse.Namespace) -> int:
         lock=not args.no_lock,
         packs=args.pack,
         skills=args.skill,
+        add_copilot=args.add_copilot,
+        copilot_mcp=args.copilot_mcp,
     )
     _print_result(result)
     print(f"\nRepository: {target}")
@@ -370,6 +393,9 @@ def _pick(args: argparse.Namespace) -> bool:
             remove_skills=args.remove_skill,
             packs_only=args.packs_only,
             personal=args.personal,
+            add_copilot=args.add_copilot,
+            copilot_mcp=args.copilot_mcp,
+            remove_copilot_mcp=args.remove_copilot_mcp,
         )
         _print_result(preview, check=True)
         if preview.errors:
@@ -398,6 +424,9 @@ def _update(args: argparse.Namespace) -> int:
         remove_skills=args.remove_skill,
         packs_only=args.packs_only,
         personal=args.personal,
+        add_copilot=args.add_copilot,
+        copilot_mcp=args.copilot_mcp,
+        remove_copilot_mcp=args.remove_copilot_mcp,
     )
     # Only baseline files conflict, so packs-only and personal runs never reach the second pass
     # below (which relies on the recorded profile, not the flags).
@@ -445,6 +474,9 @@ def _check(args: argparse.Namespace) -> int:
             remove_skills=args.remove_skill,
             packs_only=args.packs_only,
             personal=args.personal,
+            add_copilot=args.add_copilot,
+            copilot_mcp=args.copilot_mcp,
+            remove_copilot_mcp=args.remove_copilot_mcp,
         )
         _print_result(result, check=True)
         return 1 if result.needs_attention else 0
@@ -462,6 +494,9 @@ def _check(args: argparse.Namespace) -> int:
                 remove_skills=args.remove_skill,
                 packs_only=args.packs_only,
                 personal=args.personal,
+                add_copilot=args.add_copilot,
+                copilot_mcp=args.copilot_mcp,
+                remove_copilot_mcp=args.remove_copilot_mcp,
             )
         except (OSError, ValueError) as exc:
             print(f"{path}: error")
@@ -677,11 +712,16 @@ def _globals(args: argparse.Namespace) -> int:
     root = find_standards_root(args.standards_root)
     if args.list:
         selection = Selection()
+        copilot = None
         if args.repo is not None:
             if not args.repo.is_dir():
                 raise ValueError(f"repository directory does not exist: {args.repo}")
-            selection = Selection.from_manifest(read_manifest(args.repo.resolve()))
-        catalog_view.show_catalog(root / ".agents", args.list, selection, json_output=args.json)
+            manifest = read_manifest(args.repo.resolve())
+            selection = Selection.from_manifest(manifest)
+            copilot = Copilot.select(manifest)
+        catalog_view.show_catalog(
+            root / ".agents", args.list, selection, json_output=args.json, copilot=copilot
+        )
         return 0
     if args.upstream:
         return _upstream(root, args)

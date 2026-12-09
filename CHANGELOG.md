@@ -71,6 +71,10 @@ Document the end-to-end update process for keeping the standards machine checkou
 
 ## Unreleased
 
+- Add opt-in GitHub Copilot support for VS Code with `--add-copilot` on `new`, `check`,
+  and `update`. Full repositories can publish three starter skills and explicitly select
+  read-only Microsoft Learn and GitHub MCP tools.
+
 - `update` no longer creates `src/<package>/`, its smoke test or a `[tool.mypy]` table naming it
   in a repository whose `[tool.uv.build-backend]` `module-root` or `module-name` puts the
   package somewhere else (for example `module-root = "svc/contxt"`). Before, a repository
