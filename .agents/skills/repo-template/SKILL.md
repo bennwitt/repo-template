@@ -139,6 +139,20 @@ when the repository has its own `.repo-template.json`, it is adopted for everyon
 `skill_packs` and `individual_skills` to `[]` in `.git/repo-template.json`, rerun `update`,
 then delete that file.
 
+## GitHub Copilot in VS Code
+
+When a maintainer requests Copilot for a full Python/uv repository, preview
+`repo-template check <repo> --add-copilot`, apply `repo-template update <repo> --add-copilot`,
+and verify with `repo-template check <repo>`. For a new repository use
+`repo-template new <name> --add-copilot`. Commit the manifest, VS Code recommendation,
+guide and tracked team skills. Developers use their organization's Copilot session
+and follow `docs/agents/copilot.md` from a clean clone.
+
+When explicitly requested, add `--copilot-mcp microsoft-learn` or `--copilot-mcp github`
+to the preview and update. Withdraw a selection with `--remove-copilot-mcp NAME`.
+Check the shared root `.mcp.json` and preserve project-owned definitions. Pack selection,
+machine setup and organization-managed Copilot servers have separate scopes.
+
 ## Skill packs
 
 Before substantial implementation, or when the stack or task needs a missing capability,

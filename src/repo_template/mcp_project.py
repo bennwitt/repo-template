@@ -25,6 +25,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
+from repo_template.copilot import SERVERS as COPILOT_SERVERS
+from repo_template.copilot import Copilot
 from repo_template.mcp import Server, claude_entry, codex_toml, codex_value, digest
 from repo_template.model import Result
 from repo_template.scaffold import write_file
@@ -72,24 +74,30 @@ def plan_project_mcp(
     *,
     owned: set[str],
     removals: bool,
+    copilot: Copilot | None = None,
 ) -> McpPlan:
     """`servers` are the pack servers the repository's packs use; `removals` is False while a
     listed pack isn't defined: its servers, and their args, can't be known, so entries are
     only created, never changed or removed."""
     plan = McpPlan(record=recorded_mcp(manifest), kept=kept_mcp(manifest))
-    if PROJECT_FILE not in owned:
-        _plan_claude(root, servers, plan, removals)
-    return plan
-
-
-def _plan_claude(root: Path, servers: Mapping[str, Server], plan: McpPlan, removals: bool) -> None:
+    if PROJECT_FILE in owned and copilot is None:
+        return plan
     path = root / PROJECT_FILE
-    recorded, kept = dict(plan.record), dict(plan.kept)
     wanted = {
         name: claude_entry(server, CLAUDE_CACHE)
         for name, server in servers.items()
         if "claude" in server.clients
     }
+    if copilot is not None:
+        for name in sorted(set(copilot.servers) | (wanted.keys() & COPILOT_SERVERS.keys())):
+            reviewed = COPILOT_SERVERS[name]
+            if name in wanted and wanted[name] != {
+                k: v for k, v in reviewed.items() if k != "tools"
+            }:
+                raise ValueError(
+                    f"{PROJECT_FILE}: pack server {name} conflicts with its reviewed endpoint"
+                )
+            wanted[name] = reviewed
     document: Any = {}
     if path.exists() or path.is_symlink():
         try:
@@ -97,19 +105,76 @@ def _plan_claude(root: Path, servers: Mapping[str, Server], plan: McpPlan, remov
         except (OSError, UnicodeDecodeError, json.JSONDecodeError):
             document = None
         if not isinstance(document, dict) or not isinstance(document.get("mcpServers", {}), dict):
-            if wanted or recorded:
+            if copilot is not None:
+                raise ValueError(
+                    f"{PROJECT_FILE}: Copilot needs a regular JSON file with an mcpServers object"
+                )
+            if wanted or plan.record:
                 plan.labels.append(
                     ("preserved", f"{PROJECT_FILE} (not a JSON object with mcpServers; left alone)")
                 )
-            return
-    current: dict[str, Any] = dict(document.get("mcpServers", {}))
+            return plan
+    current = dict(document.get("mcpServers", {}))
+    if PROJECT_FILE not in owned:
+        _reconcile_entries(document, current, wanted, plan, removals, copilot)
+    if copilot is not None:
+        effective = (
+            (plan.claude or document).get("mcpServers", {}) if not plan.delete_claude else {}
+        )
+        for name, entry in effective.items():
+            if name in COPILOT_SERVERS:
+                _check_copilot_entry(name, entry)
+            elif name in servers and (servers[name].deny or servers[name].access == "write"):
+                raise ValueError(
+                    f"{PROJECT_FILE}: {name!r} needs client-specific tool restrictions; "
+                    "Claude-only deny rules do not apply in Copilot"
+                )
+            else:
+                plan.labels.append(
+                    (
+                        "note",
+                        f"{PROJECT_FILE}: {name!r} is outside the reviewed "
+                        "Copilot catalog; verify its tools against organization policy",
+                    )
+                )
+        if PROJECT_FILE in owned and set(copilot.servers) - effective.keys():
+            raise ValueError(
+                f"{PROJECT_FILE} is project_owned; add the selected servers there first"
+            )
+    return plan
+
+
+def _check_copilot_entry(name: str, entry: Any) -> None:
+    reviewed = COPILOT_SERVERS[name]
+    tools = entry.get("tools") if isinstance(entry, dict) else None
+    if (
+        not isinstance(tools, list)
+        or not tools
+        or not all(isinstance(tool, str) and tool in reviewed["tools"] for tool in tools)
+        or {**entry, "tools": reviewed["tools"]} != reviewed
+    ):
+        raise ValueError(
+            f"{PROJECT_FILE}: {name!r} differs from the reviewed endpoint, "
+            "credentials or read-only tool list; entry preserved"
+        )
+
+
+def _reconcile_entries(
+    document: dict[str, Any],
+    current: dict[str, Any],
+    wanted: dict[str, dict[str, Any]],
+    plan: McpPlan,
+    removals: bool,
+    copilot: Copilot | None,
+) -> None:
+    recorded, kept = dict(plan.record), dict(plan.kept)
     updated = dict(current)
     record: dict[str, str] = {}
     new_kept: dict[str, str] = {}
     for name, entry in wanted.items():
         have, mine, want = current.get(name), recorded.get(name), digest(entry)
         label = f"{PROJECT_FILE} mcpServers.{name}"
-        if have is None:
+        if name not in current:
             if mine is not None or name in kept:  # deleted in this repository: stays so
                 if kept.get(name) != DELETED:
                     plan.labels.append(("preserved", f"{label} (deleted in this repository; kept)"))
@@ -119,7 +184,9 @@ def _plan_claude(root: Path, servers: Mapping[str, Server], plan: McpPlan, remov
             record[name] = want
             plan.labels.append(("created", label))
         elif digest(have) == want:
-            record[name] = want
+            # A pre-existing matching team definition still belongs to the team.
+            if mine is not None or copilot is None or name not in copilot.servers:
+                record[name] = want
         elif mine is not None and digest(have) == mine and removals:
             updated[name] = entry
             record[name] = want
@@ -155,7 +222,7 @@ def _plan_claude(root: Path, servers: Mapping[str, Server], plan: McpPlan, remov
     if updated == current:
         return
     if not updated and set(document) <= {"mcpServers"}:
-        plan.delete_claude = path.exists()
+        plan.delete_claude = True
         return
     plan.claude = {**document, "mcpServers": updated}
 

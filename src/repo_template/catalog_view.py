@@ -6,6 +6,8 @@ import json
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
+from repo_template.copilot import SERVERS as COPILOT_SERVERS
+from repo_template.copilot import Copilot
 from repo_template.resolve import visible
 from repo_template.selection import Selection
 from repo_template.skillfile import read_fields
@@ -94,29 +96,39 @@ def detail(entry: Entry, selection: Selection) -> str:
     )
 
 
-def show_catalog(agents: Path, mode: str, selection: Selection, *, json_output: bool) -> None:
+def show_catalog(
+    agents: Path,
+    mode: str,
+    selection: Selection,
+    *,
+    json_output: bool,
+    copilot: Copilot | None = None,
+) -> None:
     rows = [e for e in entries(agents) if mode == "all" or e.kind + "s" == mode]
     if json_output:
-        print(
-            json.dumps(
-                {
-                    "catalog": str(agents),
-                    "selection": asdict(selection),
-                    "entries": [
-                        dict(
-                            asdict(e),
-                            selected=selected(e, selection),
-                            supplied_by=sorted(set(e.packs) & set(selection.packs)),
-                        )
-                        for e in rows
-                    ],
-                },
-                indent=2,
-                sort_keys=True,
-            )
-        )
+        document: dict[str, object] = {
+            "catalog": str(agents),
+            "selection": asdict(selection),
+            "entries": [
+                dict(
+                    asdict(e),
+                    selected=selected(e, selection),
+                    supplied_by=sorted(set(e.packs) & set(selection.packs)),
+                )
+                for e in rows
+            ],
+        }
+        if copilot:
+            document["copilot"] = {
+                "available_servers": sorted(COPILOT_SERVERS),
+                "servers": copilot.servers,
+            }
+        print(json.dumps(document, indent=2, sort_keys=True))
         return
     print(visible(f"Catalog: {agents}"))
+    if copilot:
+        selected_servers = ", ".join(copilot.servers) or "none selected"
+        print(f"Copilot MCP: {selected_servers} (available: {', '.join(sorted(COPILOT_SERVERS))})")
     for entry in rows:
         mark = "x" if selected(entry, selection) else " "
         print(visible(f"[{mark}] {entry.key} — {entry.description}"))
