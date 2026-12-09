@@ -145,7 +145,7 @@ def test_uvx_runs_its_pin_in_any_of_the_forms_uv_takes(tmp_path: Path, args: lis
         ({"pin": {**NPX["pin"], "publishedAt": "yesterday"}}, "ISO-8601"),
         ({"pin": {**NPX["pin"], "extra": 1}}, "'pin' takes"),
         ({"codex": {"sandbox": "off"}}, "'codex' takes"),
-        ({"clients": ["cursor"]}, "claude and/or codex"),
+        ({"clients": ["cursor"]}, "claude, codex or copilot"),
         ({"args": ["-y", "@x/mcp@1.0.0", "--api-key", "x"]}, "no secrets in args"),
         ({"args": ["-y", "@x/mcp@1.0.0", "hf_abcdefghijklmnop"]}, "no secrets in args"),
         ({"env": {"GITHUB_PAT": "x"}}, "keyless"),
@@ -1493,3 +1493,16 @@ def test_a_machine_set_up_before_the_playwright_pack_loses_the_global_copies(
     assert not os.path.lexists(home / ".claude/skills/playwright-cli")
     assert not applied.errors, applied.errors
     assert not sync_globals(standards, home=home, check=True, claude=claude).needs_attention
+
+
+@pytest.mark.parametrize("header", [{}, {"X-MCP-Readonly": "false"}, {"Authorization": "token"}])
+def test_azure_devops_requires_readonly_header(tmp_path: Path, header: dict[str, str]) -> None:
+    server = {
+        **URL,
+        "scope": "global",
+        "clients": ["copilot"],
+        "url": "https://mcp.dev.azure.com/",
+        "headers": header,
+    }
+    with pytest.raises(ValueError, match="read-only Copilot endpoint"):
+        load_mcp_servers(_agents(tmp_path, {"azure-devops": server}))

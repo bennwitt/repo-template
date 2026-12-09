@@ -7,13 +7,36 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from repo_template.mcp import GITHUB_READONLY_URL, GITHUB_TOKEN_ENV
+from repo_template.mcp import (
+    AZURE_DEVOPS_READONLY_HEADERS,
+    AZURE_DEVOPS_URL,
+    GITHUB_READONLY_URL,
+    GITHUB_TOKEN_ENV,
+)
 from repo_template.model import TemplateFile
 
 ASSETS = Path(__file__).with_name("copilot_assets")
-# Positive tool lists for the two reviewed remote catalog endpoints. The GitHub
+# Positive tool lists for the reviewed remote catalog endpoints. The GitHub
 # credential is expanded by the client on the execution host.
 SERVERS: dict[str, dict[str, Any]] = {
+    "azure-devops": {
+        "type": "http",
+        "url": AZURE_DEVOPS_URL,
+        "headers": AZURE_DEVOPS_READONLY_HEADERS.copy(),
+        "tools": [
+            "core_list_projects",
+            "repo_repository",
+            "repo_pull_request",
+            "repo_pull_request_thread",
+            "repo_file",
+            "wit_work_item",
+            "wit_query",
+            "search_workitem",
+            "pipelines_run",
+            "pipelines_build",
+            "pipelines_build_log",
+        ],
+    },
     "github": {
         "type": "http",
         "url": GITHUB_READONLY_URL,

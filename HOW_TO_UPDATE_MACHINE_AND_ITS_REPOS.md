@@ -8,6 +8,31 @@ Already set up? The [quick cheat sheet](CHEAT_SHEET.md) has the everyday command
 
 `repo-template check` never writes anything: run it whenever you're unsure what `update` would do.
 
+### Copilot-only machines with Azure DevOps
+
+Use Git and a signed-in Copilot client on macOS or Linux. Obtain a complete copy of these
+standards from your organization, including the hidden `.agents` directory. Keep it in a
+stable folder because personal skill links point into it. From that folder run:
+
+```bash
+bash setup-machine.sh --machine-profile copilot-azure-devops --dir "$PWD" --yes
+bash setup-machine.sh --check
+```
+
+Interactive setup offers the same choice. For a managed clone, set `REPO_TEMPLATE_URL` to
+the Azure Repos clone URL of your organization's **standards mirror** and choose its local
+destination with `--dir`. A supplied copy is used in place. Refresh that copy through your
+organization's distribution process. The script remembers the choice in
+`~/.repo-template/machine-profile`. Use `--machine-profile` to switch on a later run.
+
+After setup, `repo-template globals --check` previews changes and `repo-template globals`
+applies them. Open the application checkout in Copilot. In VS Code, inspect Skills and MCP
+Servers in **Chat: Open Customizations**. In Copilot CLI use `/mcp`. Sign in with Microsoft
+Entra ID and ask for a known work item by organization, project and ID. Inspect the returned
+tool result. The Azure DevOps endpoint requires an Entra-backed Azure DevOps Services
+organization. The organization name is supplied with each tool call. The catalog also
+installs the Microsoft Learn documentation server. [Azure DevOps remote MCP](https://learn.microsoft.com/en-us/azure/devops/mcp-server/remote-mcp-server) · [Copilot MCP configuration](https://code.visualstudio.com/docs/agents/reference/mcp-configuration)
+
 ### For developers using GitHub Copilot in VS Code
 
 If the team has enabled Copilot, clone the repository and open its root in VS Code.
@@ -22,7 +47,7 @@ The [README](README.md#github-copilot-in-vs-code) explains optional MCP server s
 
 ## 1. Set up or update the machine
 
-**You need** Git, Claude Code (installed and signed in once) and Node 22 or 24 LTS. The script
+For the **Claude/Codex with GitHub** profile you need Git, Claude Code (installed and signed in once) and Node 22 or 24 LTS. The script
 installs `uv` if it's missing.
 
 | | macOS | Linux |

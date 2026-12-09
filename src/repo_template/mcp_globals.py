@@ -20,6 +20,7 @@ from copy import deepcopy
 from pathlib import Path
 from typing import Any, Protocol
 
+from repo_template.copilot import SERVERS as COPILOT_SERVERS
 from repo_template.mcp import Server, claude_entry, codex_toml, codex_value, digest
 from repo_template.model import Result
 from repo_template.runner import Completed, Runner, SubprocessRunner
@@ -491,3 +492,58 @@ def sync_codex_mcp(
             },
         },
     )
+
+
+def sync_copilot_mcp(
+    home: Path,
+    directory: Path,
+    catalog: Mapping[str, Server],
+    result: Result,
+    *,
+    stamp: str,
+    check: bool,
+) -> None:
+    """Merge reviewed read-only endpoints into Copilot’s personal MCP configuration."""
+    path = directory / "mcp-config.json"
+    if path.is_symlink() or (path.exists() and not path.is_file()):
+        raise ValueError(f"{path}: expected a regular Copilot configuration file; preserved")
+    original = path.read_bytes() if path.exists() else None
+    try:
+        data = json.loads(original) if original is not None else {}
+    except ValueError as exc:
+        raise ValueError(f"{path}: invalid Copilot configuration; preserved") from exc
+    if not isinstance(data, dict) or not isinstance(data.get("mcpServers", {}), dict):
+        raise ValueError(f"{path}: expected an object containing mcpServers; preserved")
+    entries = data.setdefault("mcpServers", {})
+    wanted = {}
+    for name, server in catalog.items():
+        if "copilot" not in server.clients or server.scope != "global" or server.opt_in:
+            continue
+        reviewed = COPILOT_SERVERS.get(name)
+        if not reviewed or server.url != reviewed["url"] or server.access != "read" or server.deny:
+            raise ValueError(f"{name}: incompatible with the reviewed Copilot configuration")
+        if name in entries and not isinstance(entries[name], dict):
+            raise ValueError(f"{path}: expected an object for {name}; preserved")
+        wanted[name] = reviewed
+    label = f"{path} mcpServers"
+    key = "copilot_mcp"
+    record = _record(home, key, str(path), fresh=original is None)
+    plan = _Plan(wanted, entries, record, label, result, adoptable=set(record["owned"]))
+    result.created.extend(f"{label}.{name}" for name in plan.add)
+    result.updated.extend(f"{label}.{name}" for name in plan.replace)
+    result.removed.extend(f"{label}.{name}" for name in plan.remove)
+    if check:
+        return
+    owned = dict(plan.owned)
+    if plan.changes:
+        changes = {**plan.add, **{name: entry for name, (entry, _) in plan.replace.items()}}
+        for name in plan.remove:
+            del entries[name]
+        entries.update(changes)
+        directory.mkdir(parents=True, mode=0o700, exist_ok=True)
+        if original is not None:
+            _backup(path, home / ".repo-template/backups" / stamp / "copilot/mcp-config.json")
+        _write_private(path, json.dumps(data, indent=2) + "\n", expected=original, mode=0o600)
+        for name, entry in changes.items():
+            owned[name] = {"stored": digest(entry), "rendered": digest(entry)}
+    _save(home, key, {**record, "owned": owned, "kept": plan.kept, "removed": plan.removed})

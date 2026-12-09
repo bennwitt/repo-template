@@ -136,7 +136,9 @@ def test_publish_and_remove_servers(tmp_path: Path, monkeypatch: pytest.MonkeyPa
     assert run("check", root, "--copilot-mcp", "microsoft-learn") == 1
     assert snapshot(root) == before
     assert run("update", root, "--copilot-mcp", "microsoft-learn") == 0
+    assert run("update", root, "--copilot-mcp", "azure-devops") == 0
     assert json.loads(path.read_text())["mcpServers"] == SERVERS
+    assert run("update", root, "--remove-copilot-mcp", "azure-devops") == 0
     assert SERVERS["microsoft-learn"]["url"] == registry["microsoft-learn"].url
     assert run("update", root, "--remove-copilot-mcp", "github") == 0
     assert run("update", root, "--remove-copilot-mcp", "microsoft-learn") == 0
@@ -246,6 +248,113 @@ def test_catalog_reports_copilot_only_for_enabled_repo(
     capsys.readouterr()
     assert main(args) == 0
     assert json.loads(capsys.readouterr().out)["copilot"] == {
-        "available_servers": ["github", "microsoft-learn"],
+        "available_servers": ["azure-devops", "github", "microsoft-learn"],
         "servers": ["github"],
     }
+
+
+def test_copilot_machine_preview_apply_and_preserve(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    home = tmp_path / "home"
+    monkeypatch.setenv("HOME", str(home))
+    monkeypatch.delenv("COPILOT_HOME", raising=False)
+    args = ["globals", "--machine-profile", "copilot-azure-devops", "--standards-root", str(ROOT)]
+    assert main([*args, "--check"]) == 1
+    assert not home.exists()
+    directory = home / ".copilot"
+    directory.mkdir(parents=True)
+    path = directory / "mcp-config.json"
+    original = '{"favorite":1,"mcpServers":{"team":{"url":"https://example.org"}}}'
+    path.write_text(original)
+    assert main(args) == 0
+    assert main([*args, "--check"]) == 0
+    skills = directory / "skills"
+    assert {p.name for p in skills.iterdir()} == {
+        "azure-boards",
+        "azure-repos-review",
+        "azure-pipelines-triage",
+        "copilot-workspace",
+        "code-review",
+        "diagnosing-bugs",
+        "tdd",
+    }
+    assert all((p / "SKILL.md").is_file() for p in skills.iterdir())
+    assert sorted(p.name for p in home.iterdir()) == [".copilot", ".repo-template"]
+    assert next((home / ".repo-template/backups").rglob("mcp-config.json")).read_text() == original
+    data = json.loads(path.read_text())
+    assert data["favorite"] == 1
+    servers = data["mcpServers"]
+    assert set(servers) == {"azure-devops", "microsoft-learn", "team"}
+    assert servers["azure-devops"]["headers"] == {"X-MCP-Readonly": "true"}
+    assert servers["azure-devops"]["url"] == "https://mcp.dev.azure.com/"
+    servers["azure-devops"]["url"] = "https://internal.example"
+    changed = json.dumps(data)
+    path.write_text(changed)
+    (skills / "azure-boards").unlink()
+    (skills / "azure-boards").mkdir()
+    assert main(args) == 2
+    assert path.read_text() == changed and not (skills / "azure-boards").is_symlink()
+
+    del servers["microsoft-learn"]
+    path.write_text(json.dumps(data))
+    assert main(args) == 2
+    assert "microsoft-learn" not in json.loads(path.read_text())["mcpServers"]
+
+
+def test_invalid_personal_copilot_config_fails_before_skills(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("HOME", str(tmp_path))
+    directory = tmp_path / "custom-copilot"
+    monkeypatch.setenv("COPILOT_HOME", str(directory))
+    directory.mkdir()
+    config = directory / "mcp-config.json"
+    config.write_text('{"mcpServers":[]}')
+    args = ["globals", "--machine-profile", "copilot-azure-devops", "--standards-root", str(ROOT)]
+    assert main(args) == 1
+    assert config.read_text() == '{"mcpServers":[]}' and not (directory / "skills").exists()
+
+
+def test_saved_copilot_profile_updates_managed_skills_and_servers(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from repo_template.standards import sync_globals
+
+    home = tmp_path / "home"
+    record = home / ".repo-template/machine-profile"
+    record.parent.mkdir(parents=True)
+    record.write_text("copilot-azure-devops\n")
+    monkeypatch.setenv("COPILOT_HOME", str(tmp_path / "other-user"))
+    assert not sync_globals(ROOT, home=home).errors
+    directory = home / ".copilot"
+    skills = directory / "skills"
+    # Shift the distribution and drop a pack member and an MCP server.
+    mirror = tmp_path / "mirror"
+    agents = mirror / ".agents"
+    for link in skills.iterdir():
+        if link.name != "azure-boards":
+            target = agents / link.resolve().relative_to(ROOT / ".agents")
+            target.mkdir(parents=True)
+            (target / "SKILL.md").write_text((link / "SKILL.md").read_text())
+    (agents / "claude-settings.json").write_text("{}")
+    pack = {"skills": ["azure-repos-review", "copilot-workspace", "azure-pipelines-triage"]}
+    (agents / "skill-packs.json").write_text(json.dumps({"azure-devops": pack}))
+    catalog = json.loads((ROOT / ".agents/mcp-servers.json").read_text())
+    catalog["servers"] = {"azure-devops": catalog["servers"]["azure-devops"]}
+    (agents / "mcp-servers.json").write_text(json.dumps(catalog))
+    foreign = skills / "azure-repos-review"
+    foreign.unlink()
+    foreign.symlink_to(tmp_path / "personal")
+    preview = sync_globals(mirror, home=home, check=True)
+    assert preview.updated and preview.removed and preview.preserved
+    assert (skills / "azure-boards").is_symlink()
+    applied = sync_globals(mirror, home=home)
+    assert applied.updated == preview.updated and applied.removed == preview.removed
+    assert foreign.readlink() == tmp_path / "personal"
+    assert not (skills / "azure-boards").is_symlink()
+    assert (skills / "tdd").resolve() == agents / "skills/tdd"
+    assert set(json.loads((directory / "mcp-config.json").read_text())["mcpServers"]) == {
+        "azure-devops"
+    }
+    assert not (tmp_path / "other-user").exists()

@@ -464,7 +464,9 @@ def filter_servers(agents: Path, home: Path, servers: Mapping[str, Any]) -> dict
     for name, server in servers.items():
         if server.opt_in and name not in grants:
             continue
-        clients = frozenset(c for c in server.clients if name not in duplicates[c])
+        clients = frozenset(
+            c for c in server.clients & duplicates.keys() if name not in duplicates[c]
+        )
         if clients:
             result[name] = replace(server, clients=clients)
     return result

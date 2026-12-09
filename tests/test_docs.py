@@ -159,7 +159,9 @@ def test_documented_commands_use_flags_that_exist() -> None:
     commands = next(
         action for action in parser._actions if isinstance(action, argparse._SubParsersAction)
     ).choices
-    script = set(FLAG.findall(SCRIPT.read_text().split("\nwhile [ $# -gt 0 ]")[1][:900]))
+    script = set(
+        FLAG.findall(SCRIPT.read_text().split("\nwhile [ $# -gt 0 ]")[1].split("\ndone", 1)[0])
+    )
     assert {"--check", "--offline", "--yes", "--dir"} <= script
     known = script | _options(parser) | {f for c in commands.values() for f in _options(c)}
     checked = 0

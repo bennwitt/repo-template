@@ -9,6 +9,8 @@
 # Usage:
 #   bash setup-machine.sh                        asks where the standards repository goes
 #   bash setup-machine.sh --dir PATH --yes       no questions (optional tools are skipped)
+#   bash setup-machine.sh --machine-profile copilot-azure-devops --dir PATH
+#                                                use a local standards copy or REPO_TEMPLATE_URL mirror
 #   bash setup-machine.sh --no-globals           everything but `repo-template globals`
 #   bash setup-machine.sh --no-tools             skip the optional tools
 #   bash setup-machine.sh --check [--offline]    report what is set up and what isn't; changes
@@ -28,6 +30,8 @@ PROFILE_END="# <<< repo-template (setup-machine.sh) <<<"
 STAMP=$(date +%Y%m%d-%H%M%S)
 
 dir=""
+machine_profile=""
+profile_record="$HOME/.repo-template/machine-profile"
 assume_yes=0
 run_globals=1
 run_tools=1
@@ -35,7 +39,7 @@ check_only=0
 offline=0
 status=0 # 1 once a step reported an error; the run goes on, and exits 1 at the end
 
-usage() { sed -n '2,21p' "$0" | sed 's/^# \{0,1\}//'; }
+usage() { sed -n '2,/^$/p' "$0" | sed 's/^# \{0,1\}//'; }
 
 say() { printf '\n==> %s\n' "$*"; }
 note() { printf '    %s\n' "$*"; }
@@ -68,6 +72,16 @@ clean_path() {
 
 while [ $# -gt 0 ]; do
   case "$1" in
+    --machine-profile)
+      [ $# -ge 2 ] && [ -n "$2" ] || die "--machine-profile needs a name"
+      machine_profile=$2
+      shift 2
+      ;;
+    --machine-profile=*)
+      machine_profile=${1#--machine-profile=}
+      [ -n "$machine_profile" ] || die "--machine-profile needs a name"
+      shift
+      ;;
     --dir)
       [ $# -ge 2 ] || die "--dir needs a path"
       dir=$2
@@ -407,7 +421,7 @@ check_machine() {
     else
       bad "AI_DEV_STANDARDS isn't $checkout in this shell: open a new terminal"
     fi
-    if have repo-template && repo-template globals --check --standards-root "$checkout" >/dev/null 2>&1; then
+    if have repo-template && profile_globals repo-template --check --standards-root "$checkout" >/dev/null 2>&1; then
       ok "globals: current (skills, settings, MCP servers, Git ignore)"
     else
       bad "globals has changes to make: 'repo-template globals --check' lists them"
@@ -483,7 +497,47 @@ for name, tool in sorted(pins.items()):
   say "$problems to fix (the ! lines)"
   exit 1
 }
-if [ "$check_only" = 1 ]; then check_machine; fi
+# A fresh interactive machine chooses a workflow before any install or remote access.
+saved_profile=""
+if [ -L "$profile_record" ]; then die "$profile_record is a link; preserved"; fi
+if [ -e "$profile_record" ]; then
+  [ -f "$profile_record" ] || die "$profile_record is not a regular file"
+  saved_profile=$(cat "$profile_record")
+  case "$saved_profile" in
+    claude-codex-github | copilot-azure-devops) ;;
+    *) die "unknown saved machine profile in $profile_record; preserved" ;;
+  esac
+fi
+if [ -z "$machine_profile" ]; then
+  if [ -n "$saved_profile" ]; then machine_profile=$saved_profile
+  elif [ "$check_only" = 1 ]; then machine_profile=claude-codex-github
+  else machine_profile=$(ask "Machine profile: Claude/Codex with GitHub (1) or Copilot with Azure DevOps (2)?" 1)
+  fi
+fi
+case "$machine_profile" in
+  1 | claude-codex-github) machine_profile=claude-codex-github ;;
+  2 | copilot-azure-devops) machine_profile=copilot-azure-devops ;;
+  *) die "unknown machine profile: choose claude-codex-github or copilot-azure-devops" ;;
+esac
+copilot_machine() { [ "$machine_profile" = copilot-azure-devops ]; }
+# Older cleanly installed Claude/Codex catalogs also understand plain globals.
+profile_globals() {
+  local cli=$1
+  shift
+  if copilot_machine || [ "$saved_profile" = copilot-azure-devops ]; then
+    "$cli" globals --machine-profile "$machine_profile" "$@"
+  else
+    "$cli" globals "$@"
+  fi
+}
+if [ "$check_only" = 1 ]; then
+  if copilot_machine; then
+    have repo-template || die "repo-template is missing from PATH; run setup first"
+    if [ -n "$dir" ]; then set -- --standards-root "$(clean_path "$dir")"; else set --; fi
+    exec repo-template globals --check --machine-profile "$machine_profile" "$@"
+  fi
+  check_machine
+fi
 
 # 1. What the machine has.
 
@@ -505,53 +559,59 @@ if ! have uv; then
   have uv || die "uv is needed: https://docs.astral.sh/uv/getting-started/installation/"
 fi
 note "uv: $(uv --version)"
-if have node; then
-  node_version=$(node --version)
-  note "node: $node_version"
-  node_major=${node_version#v}
-  node_major=${node_major%%.*}
-  case "$node_major" in
-    '' | *[!0-9]*) ;;
-    *)
-      if [ "$node_major" -lt 20 ]; then
-        warn "Node $node_version is too old for the MCP servers started with npx: install Node 22 or 24 LTS"
-      elif [ "$node_major" -lt 22 ]; then
-        warn "Node $node_version is past its end of life: move to Node 22 or 24 LTS when you can"
-      fi
-      ;;
-  esac
-else
-  warn "Node isn't installed: MCP servers started with npx (the playwright and react packs') won't run until it is (Node 22 or 24 LTS)"
-fi
-if have claude; then
-  note "claude: $(claude --version 2>/dev/null | head -n 1)"
-else
-  warn "Claude Code's CLI (claude) isn't on PATH: its MCP servers are skipped; run this again once it is"
-fi
-if have codex; then note "codex: $(codex --version 2>/dev/null | head -n 1)"; else note "codex: not installed (optional)"; fi
-
-# A machine set up before 0.4.2 has ~/.claude/settings.json linked into a standards checkout. While
-# the file is there, migrate first (the guide's Appendix A, step 1); once a pull has removed it, the
-# link dangles, and globals writes fresh settings in its place.
-GUIDE="https://github.com/bennwitt/repo-template/blob/main/HOW_TO_UPDATE_MACHINE_AND_ITS_REPOS.md"
-if [ -L "$HOME/.claude/settings.json" ]; then
-  linked=$(readlink "$HOME/.claude/settings.json")
-  case "$linked" in
-    */.claude/settings.json)
-      if is_standards "${linked%/.claude/settings.json}"; then
-        if [ -e "$HOME/.claude/settings.json" ]; then
-          die "$HOME/.claude/settings.json is a link into ${linked%/.claude/settings.json} (a machine set up before 0.4.2): migrate it first, as $GUIDE#appendix-a-setting-up-a-machine-by-hand step 1 says, then run this again"
+check_github_tools() {
+  if have node; then
+    node_version=$(node --version)
+    note "node: $node_version"
+    node_major=${node_version#v}
+    node_major=${node_major%%.*}
+    case "$node_major" in
+      '' | *[!0-9]*) ;;
+      *)
+        if [ "$node_major" -lt 20 ]; then
+          warn "Node $node_version is too old for the MCP servers started with npx: install Node 22 or 24 LTS"
+        elif [ "$node_major" -lt 22 ]; then
+          warn "Node $node_version is past its end of life: move to Node 22 or 24 LTS when you can"
         fi
-        warn "$HOME/.claude/settings.json is a link left from before 0.4.2, and its file is gone (a pull removed it): globals writes fresh settings in its place; your old ones are in Git: git -C ${linked%/.claude/settings.json} show HEAD@{1}:.claude/settings.json"
-      fi
-      ;;
-  esac
-fi
+        ;;
+    esac
+  else
+    warn "Node isn't installed: MCP servers started with npx (the playwright and react packs') won't run until it is (Node 22 or 24 LTS)"
+  fi
+  if have claude; then
+    note "claude: $(claude --version 2>/dev/null | head -n 1)"
+  else
+    warn "Claude Code's CLI (claude) isn't on PATH: its MCP servers are skipped; run this again once it is"
+  fi
+  if have codex; then note "codex: $(codex --version 2>/dev/null | head -n 1)"; else note "codex: not installed (optional)"; fi
+
+  # A machine set up before 0.4.2 has ~/.claude/settings.json linked into a standards checkout. While
+  # the file is there, migrate first (the guide's Appendix A, step 1); once a pull has removed it, the
+  # link dangles, and globals writes fresh settings in its place.
+  GUIDE="https://github.com/bennwitt/repo-template/blob/main/HOW_TO_UPDATE_MACHINE_AND_ITS_REPOS.md"
+  if [ -L "$HOME/.claude/settings.json" ]; then
+    linked=$(readlink "$HOME/.claude/settings.json")
+    case "$linked" in
+      */.claude/settings.json)
+        if is_standards "${linked%/.claude/settings.json}"; then
+          if [ -e "$HOME/.claude/settings.json" ]; then
+            die "$HOME/.claude/settings.json is a link into ${linked%/.claude/settings.json} (a machine set up before 0.4.2): migrate it first, as $GUIDE#appendix-a-setting-up-a-machine-by-hand step 1 says, then run this again"
+          fi
+          warn "$HOME/.claude/settings.json is a link left from before 0.4.2, and its file is gone (a pull removed it): globals writes fresh settings in its place; your old ones are in Git: git -C ${linked%/.claude/settings.json} show HEAD@{1}:.claude/settings.json"
+        fi
+        ;;
+    esac
+  fi
+}
+if ! copilot_machine; then check_github_tools; fi
 
 # 2. Where the standards repository lives.
 
 existing=""
-if [ -L "$HOME/.agents" ]; then
+if copilot_machine; then
+  existing=${AI_DEV_STANDARDS:-}
+  if [ -z "$existing" ] && [ -z "${REPO_TEMPLATE_URL:-}" ]; then existing=$(dirname "$0"); fi
+elif [ -L "$HOME/.agents" ]; then
   existing=$(readlink "$HOME/.agents")
   existing=${existing%/.agents}
 elif [ -n "${AI_DEV_STANDARDS:-}" ]; then
@@ -579,13 +639,19 @@ if [ -d "$dir" ]; then # with its links resolved, as globals records it
   plain_path "$dir"
 fi
 if [ -n "$existing" ] && [ -d "$existing" ]; then existing=$(physical "$existing") || existing=""; fi
-if [ -n "$existing" ] && [ "$existing" != "$dir" ] && is_standards "$existing"; then
+if ! copilot_machine && [ -n "$existing" ] && [ "$existing" != "$dir" ] && is_standards "$existing"; then
   warn "$HOME/.agents points into $existing; this run moves the machine to $dir"
 fi
 
 say "Standards repository: $dir"
-if [ -d "$dir/.git" ]; then
+if copilot_machine && [ -z "${REPO_TEMPLATE_URL:-}" ]; then
+  is_standards "$dir" || die "choose a local copy of repo-template with --dir, or set REPO_TEMPLATE_URL to your internal mirror"
+  note "using the locally supplied standards"
+elif [ -d "$dir/.git" ]; then
   is_standards "$dir" || die "$dir is a Git repository, but not repo-template; choose another folder"
+  if copilot_machine && [ "$(git -C "$dir" remote get-url origin)" != "$REPO_TEMPLATE_URL" ]; then
+    die "the checkout origin differs from REPO_TEMPLATE_URL; choose the internal mirror checkout"
+  fi
   was=$(version_of "$dir")
   branch=$(git -C "$dir" rev-parse --abbrev-ref HEAD)
   if [ -n "$(git -C "$dir" status --porcelain --untracked-files=no)" ]; then
@@ -668,7 +734,13 @@ token_in_keychain() { [ "$os" = mac ] && security find-generic-password -a "$USE
 write_profile() {
   local profile block
   profile=$(profile_file)
-  if [ "$shell_name" = fish ]; then
+  if copilot_machine; then
+    if [ "$shell_name" = fish ]; then block="$PROFILE_START
+set -gx AI_DEV_STANDARDS \"$dir\""
+    else block="$PROFILE_START
+export AI_DEV_STANDARDS=\"$dir\""
+    fi
+  elif [ "$shell_name" = fish ]; then
     block="$PROFILE_START
 set -gx AI_DEV_STANDARDS \"$dir\"
 set -gx BROWSERBASE_TELEMETRY_DISABLED 1
@@ -698,13 +770,20 @@ $PROFILE_END"
 }
 write_profile
 
+if [ "$saved_profile" != "$machine_profile" ]; then
+  mkdir -p "$(dirname "$profile_record")"
+  pending_profile=$(mktemp "$profile_record.XXXXXX")
+  printf '%s\n' "$machine_profile" >"$pending_profile"
+  mv "$pending_profile" "$profile_record"
+fi
+
 # 5. Global skills, settings and MCP servers.
 
 if [ "$run_globals" = 1 ]; then
-  say "Global skills, settings and MCP servers (repo-template globals)"
+  say "Global skills and MCP servers for $machine_profile (repo-template globals)"
   output=$(mktemp)
   set +e
-  "$bin/repo-template" globals --standards-root "$dir" --check >"$output" 2>&1
+  profile_globals "$bin/repo-template" --standards-root "$dir" --check >"$output" 2>&1
   checked=$?
   set -e
   if [ "$checked" = 0 ]; then
@@ -720,7 +799,7 @@ if [ "$run_globals" = 1 ]; then
     fi
     if confirm "Apply these changes?" y; then
       set +e
-      "$bin/repo-template" globals --standards-root "$dir" >"$output" 2>&1
+      profile_globals "$bin/repo-template" --standards-root "$dir" >"$output" 2>&1
       applied=$?
       set -e
       grep -E '^  [!x] ' "$output" | sed 's/^/  /' || true # only what needs your attention
@@ -728,7 +807,8 @@ if [ "$run_globals" = 1 ]; then
         0) note "applied" ;;
         2) note "applied; the ! lines above are kept for you to review (reported once)" ;;
         *)
-          warn "repo-template globals reported errors (the x lines above); fix them, then run this again"
+          grep '^repo-template: error:' "$output" >&2 || true
+          warn "repo-template globals reported errors (above); fix them, then run this again"
           status=1
           ;;
       esac
@@ -741,7 +821,7 @@ fi
 
 # 6. Optional tools, at the versions .agents/machine-tools.json pins.
 
-if [ "$run_tools" = 1 ]; then
+if [ "$run_tools" = 1 ] && ! copilot_machine; then
   say "Optional tools (each asks first; the default is no; the versions are pinned in .agents/machine-tools.json)"
   if ! pins_readable "$dir"; then
     warn "uv can't run Python to read $dir/.agents/machine-tools.json ('uv run python' fails): the pinned tools can't be installed"
@@ -827,6 +907,10 @@ fi
 
 say "Done"
 if [ "$status" != 0 ]; then warn "some steps reported problems (above); fix them, then run this again"; fi
+if copilot_machine; then
+  note "Open your Azure Repos checkout in Copilot. Sign in to Azure DevOps with Microsoft Entra ID and read a work item by organization, project and ID."
+  exit "$status"
+fi
 note "Open a new terminal, then restart Claude Code and Codex"
 note "Check the MCP servers: claude mcp list   (huggingface connected; github too once its token is set)"
 note "Your repositories: section 2 of $dir/HOW_TO_UPDATE_MACHINE_AND_ITS_REPOS.md"

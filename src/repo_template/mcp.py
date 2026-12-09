@@ -78,6 +78,8 @@ SERVER_KEYS = {
     "access",
     "allow",
 }
+AZURE_DEVOPS_URL = "https://mcp.dev.azure.com/"
+AZURE_DEVOPS_READONLY_HEADERS = {"X-MCP-Readonly": "true"}
 GITHUB_READONLY_URL = "https://api.githubcopilot.com/mcp/readonly"
 GITHUB_TOKEN_ENV = "GITHUB_PERSONAL_ACCESS_TOKEN"
 CODEX_KEYS = {"startup_timeout_sec", "tool_timeout_sec", "enabled_tools", "env_vars"}
@@ -259,16 +261,24 @@ def _server(path: Path, name: str, raw: Any) -> Server:
         raise _fail(path, name, "a server name is lowercase letters, digits and hyphens")
     if not isinstance(raw, dict):
         raise _fail(path, name, "a server is an object")
-    unknown = set(raw) - SERVER_KEYS
+    allowed_keys = SERVER_KEYS | {"headers"} if name == "azure-devops" else SERVER_KEYS
+    unknown = set(raw) - allowed_keys
     if unknown:  # Codex ignores unknown keys silently, so a typo here would go unnoticed
         raise _fail(path, name, f"unknown keys {sorted(unknown)}")
     scope = raw.get("scope")
     if scope not in {"global", "pack"}:
         raise _fail(path, name, "'scope' is global or pack")
     clients = raw.get("clients", sorted(CLIENTS))
-    if not _strings(clients) or not clients or set(clients) - CLIENTS:
-        raise _fail(path, name, "'clients' lists claude and/or codex")
+    if not _strings(clients) or not clients or set(clients) - (CLIENTS | {"copilot"}):
+        raise _fail(path, name, "'clients' lists claude, codex or copilot")
     command, url = raw.get("command"), raw.get("url")
+    if name == "azure-devops" and (
+        url != AZURE_DEVOPS_URL
+        or clients != ["copilot"]
+        or scope != "global"
+        or raw.get("headers") != AZURE_DEVOPS_READONLY_HEADERS
+    ):
+        raise _fail(path, name, "Azure DevOps requires its reviewed read-only Copilot endpoint")
     access = raw.get("access", "read")
     opt_in = raw.get("optIn", False)
     if access not in {"read", "write"} or not isinstance(opt_in, bool):

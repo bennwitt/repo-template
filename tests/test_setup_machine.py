@@ -920,3 +920,55 @@ def test_a_uv_that_cant_run_python_is_reported_not_taken_for_no_pins(
     assert not any(
         call.startswith(("npm install", "curl")) for call in _tool_calls(machine["home"])
     )
+
+
+def test_choose_copilot_from_local_distribution_and_reuse_choice(
+    machine: dict[str, Path], tmp_path: Path
+) -> None:
+    source = tmp_path / "Internal Standards"
+    shutil.copytree(machine["origin"], source, ignore=shutil.ignore_patterns(".git"))
+    home = machine["home"]
+    # A legacy Claude installation must not participate in Copilot setup.
+    (home / ".claude").mkdir()
+    (home / ".claude/settings.json").symlink_to(source / ".claude/settings.json")
+    code, shown = _converse(
+        machine,
+        [("Machine profile:", "2"), ("Show the full list?", "n"), ("Apply these changes?", "y")],
+        "--dir",
+        str(source),
+        REPO_TEMPLATE_URL="",
+    )
+    assert code == 0, shown
+    assert all(text not in shown for text in ("Optional tools", "Keychain", "git clone"))
+    saved = home / ".repo-template/machine-profile"
+    assert saved.read_text().strip() == "copilot-azure-devops"
+    assert "GITHUB_PERSONAL_ACCESS_TOKEN" not in (home / ".zshrc").read_text()
+    assert not (home / ".agents").exists() and not (home / ".codex").exists()
+    expected = (
+        f"repo-template globals --machine-profile copilot-azure-devops --standards-root {source}"
+    )
+    assert _calls(home)[-2:] == [expected + " --check", expected]
+    checked = _run(
+        machine,
+        "--check",
+        "--dir",
+        str(source),
+        CHECK_EXIT="0",
+        PATH=f"{home}/.local/bin:{machine['stubs']}:/usr/bin:/bin",
+    )
+    assert checked.returncode == 0
+    assert _calls(home)[-1] == (
+        "repo-template globals --check --machine-profile copilot-azure-devops "
+        f"--standards-root {source}"
+    )
+
+
+def test_copilot_clone_requires_an_explicit_mirror(machine: dict[str, Path]) -> None:
+    target = machine["home"] / "internal"
+    args = ("--yes", "--machine-profile", "copilot-azure-devops", "--dir", str(target))
+    missing = _run(machine, *args, REPO_TEMPLATE_URL="")
+    assert missing.returncode == 1 and not target.exists()
+    installed = _run(machine, *args)
+    assert installed.returncode == 0, installed.stderr
+    assert _git(target, "remote", "get-url", "origin").strip() == str(machine["origin"])
+    assert not _tool_calls(machine["home"])

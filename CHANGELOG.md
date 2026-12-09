@@ -71,6 +71,11 @@ Document the end-to-end update process for keeping the standards machine checkou
 
 ## Unreleased
 
+- Machine setup now asks whether to install Claude/Codex with GitHub or Copilot with
+  Azure DevOps. Copilot machines can use an internal mirror or a distributed standards
+  folder and get personal skills plus read-only Azure DevOps and Microsoft Learn connections.
+  The catalog adds an `azure-devops` pack and the `azure-devops` Copilot MCP selection.
+
 - Add opt-in GitHub Copilot support for VS Code with `--add-copilot` on `new`, `check`,
   and `update`. Full repositories can publish three starter skills and explicitly select
   read-only Microsoft Learn and GitHub MCP tools.
