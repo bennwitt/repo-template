@@ -942,6 +942,7 @@ def test_choose_copilot_from_local_distribution_and_reuse_choice(
     assert all(text not in shown for text in ("Optional tools", "Keychain", "git clone"))
     saved = home / ".repo-template/machine-profile"
     assert saved.read_text().strip() == "copilot-azure-devops"
+    assert "--hosting azure-devops" in shown and "docs/agents/azure-devops.md" in shown
     assert "GITHUB_PERSONAL_ACCESS_TOKEN" not in (home / ".zshrc").read_text()
     assert not (home / ".agents").exists() and not (home / ".codex").exists()
     expected = (

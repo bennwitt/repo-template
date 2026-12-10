@@ -71,6 +71,14 @@ Document the end-to-end update process for keeping the standards machine checkou
 
 ## Unreleased
 
+- Added Azure Repos hosting to `new`, `check` and `update`. Copilot/Azure machines default
+  to a Python/uv baseline with Azure Pipelines test publishing, scheduled dependency review,
+  a native PR template, a pre-commit hook and a first-PR guide. Existing repositories can
+  migrate in place with `--hosting azure-devops`. The manifest records the host.
+- Installed the repo-template skill for Copilot and linked selected repository skills from
+  the organization's standards distribution into Copilot's workspace skill directory. Azure hosting also supports
+  packs-only and personal adoption for repositories that need only skills.
+
 - Machine setup now asks whether to install Claude/Codex with GitHub or Copilot with
   Azure DevOps. Copilot machines can use an internal mirror or a distributed standards
   folder and get personal skills plus read-only Azure DevOps and Microsoft Learn connections.

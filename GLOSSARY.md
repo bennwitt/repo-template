@@ -12,6 +12,12 @@ The client and hosting combination selected by machine setup. `claude-codex-gith
 Claude Code and Codex globals. `copilot-azure-devops` installs personal Copilot skills and
 MCP servers for Azure DevOps work. Repository adoption profiles govern project files.
 
+**Repository host**:
+The service that hosts the project's Git repository. For full Python/uv adoption,
+`--hosting github` selects the GitHub baseline (manifest profile `python-uv`).
+`--hosting azure-devops` selects Azure Repos, Azure Pipelines and Copilot
+(manifest profile `azure-devops`). The recorded selection follows the repository to each machine.
+
 **Standards repository**:
 This Git repository: the CLI, the project baseline, and the portable globals it links into each
 machine.
@@ -43,7 +49,7 @@ records (those are in `~/.repo-template/globals-state.json`).
 _Avoid_: lock, state file
 
 **Profile**:
-What a manifest says repo-template manages: `python-uv` (the full project baseline),
+What a manifest says repo-template manages: `python-uv` (full GitHub baseline), `azure-devops` (full Azure Repos baseline),
 `packs-only` (selected packs, individual skills and pack MCP servers) or `personal` (the same, for one person). It is
 recorded on adoption, and later runs follow it.
 

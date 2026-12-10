@@ -33,6 +33,57 @@ tool result. The Azure DevOps endpoint requires an Entra-backed Azure DevOps Ser
 organization. The organization name is supplied with each tool call. The catalog also
 installs the Microsoft Learn documentation server. [Azure DevOps remote MCP](https://learn.microsoft.com/en-us/azure/devops/mcp-server/remote-mcp-server) · [Copilot MCP configuration](https://code.visualstudio.com/docs/agents/reference/mcp-configuration)
 
+### Adopt a populated Azure Repos folder
+
+With repo-template 0.9.0 or later, the saved Copilot machine profile selects the Azure baseline
+for new projects. Use `--hosting azure-devops` to migrate a project scaffolded by 0.8.
+The catalog's `azure-devops` pack selects skills. The hosting option selects CI, hooks and PR
+files. A machine that already has the earlier Copilot setup can refresh the personal
+`repo-template` skill by running `repo-template globals` from its updated standards checkout.
+
+For example, let `~/Desktop/work` contain several projects and let `context-layer`
+contain existing source material. Keep the parent as a plain directory. Put shared
+conventions and a list of the child repositories in its `AGENTS.md`. When starting
+Copilot from a child, reference the parent guide explicitly for cross-repository work.
+Adopt only the child. Run the preview and read it before applying.
+
+```bash
+cd ~/Desktop/work
+repo-template check ./context-layer --hosting azure-devops --pack retrieval
+repo-template update ./context-layer --hosting azure-devops --pack retrieval --no-input
+repo-template check ./context-layer
+```
+
+The retrieval pack adds search and evaluation skills for a context layer. To choose a
+different focus, inspect `repo-template globals --list packs --repo ./context-layer`.
+The full Azure profile links selected domain skills under `.github/skills/` from the
+standards distribution. The generated ignore rules keep machine-specific links local.
+The manifest shares the selection so teammates can restore it with `repo-template update .`.
+Use the machine's read-only MCP servers or select reviewed shared servers with
+`--copilot-mcp` on the preview and update.
+
+For an existing non-Python project that only needs domain skills, use
+`repo-template check . --hosting azure-devops --packs-only --pack retrieval`, then apply
+the same options with `update`. The team shares the manifest. For personal use in a team
+checkout, substitute `--personal`. The private manifest lives in `.git/`.
+Both use Copilot's local skill links and the machine's configured MCP servers.
+
+A preview with work to do exits 1. An update that reports preserved files exits 2.
+For a hand-written pipeline or PR template, run `repo-template update ./context-layer` in a
+terminal, compare the differences, then merge, keep yours, or take the baseline for each.
+On migration, review any leftover GitHub files separately. The Azure baseline sets
+`core.hooksPath` to `.azuredevops/hooks` when it can switch safely. If the previous hooks
+were customized, review them and integrate their checks before changing the hook path.
+Existing project guides are seeds and may still describe GitHub. Point them at
+`docs/agents/azure-devops.md` in the child.
+
+If the child was a plain folder, initialize Git once inside it with `git init -b main`,
+then rerun the child's update to configure hooks. Existing checkouts can go straight to
+`git status --short`. Review and stage the intended paths individually. Leave
+`gartner/` in place and unstaged until the team decides how to handle its source material.
+For the first push, pipeline registration, required PR build, work item and review, follow the
+[Azure first-PR guide](src/repo_template/azure_assets/workflow.md).
+
 ### For developers using GitHub Copilot in VS Code
 
 If the team has enabled Copilot, clone the repository and open its root in VS Code.

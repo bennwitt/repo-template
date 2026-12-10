@@ -908,6 +908,8 @@ fi
 say "Done"
 if [ "$status" != 0 ]; then warn "some steps reported problems (above); fix them, then run this again"; fi
 if copilot_machine; then
+  note "For an existing project, preview in place: repo-template check /path/to/project --hosting azure-devops"
+  note "After update, follow docs/agents/azure-devops.md in the project to connect its pipeline and PR policy."
   note "Open your Azure Repos checkout in Copilot. Sign in to Azure DevOps with Microsoft Entra ID and read a work item by organization, project and ID."
   exit "$status"
 fi

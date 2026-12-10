@@ -34,6 +34,7 @@ def package_name(project_name: str) -> str:
 
 
 MCP_KEYS = ("mcp_servers", "mcp_kept")  # the pack MCP records: what was written, what was kept
+AZURE_DEVOPS = "azure-devops"
 PACKS_ONLY = "packs-only"  # the profile of a repository that takes only skill packs
 PERSONAL = "personal"  # skill packs for one person, in a repository that otherwise doesn't change
 PERSONAL_NAME = "repo-template.json"  # a personal manifest: in the checkout's .git folder
@@ -182,7 +183,7 @@ def _write(path: Path, content: str, executable: bool) -> None:
         path.chmod(path.stat().st_mode | 0o111)
 
 
-def _recorded_hash(manifest: dict[str, Any], relative_path: str) -> str | None:
+def recorded_hash(manifest: dict[str, Any], relative_path: str) -> str | None:
     files = manifest.get("files", {})
     if not isinstance(files, dict):
         return None
@@ -255,7 +256,7 @@ def _apply_file(
         # The project took the file over and then deleted it: that is its decision too.
         result.unchanged.append(spec.relative_path)
         return
-    recorded = _recorded_hash(manifest, spec.relative_path)
+    recorded = recorded_hash(manifest, spec.relative_path)
     policy = "seed" if owned else spec.policy
     decision = POLICIES[policy].decide(existing, spec.content, recorded)
     if decision.outcome is Outcome.PRESERVE and existing is not None:
@@ -310,6 +311,7 @@ def _build_manifest(
     mcp: Mapping[str, Mapping[str, str]] | None = None,
     skills: Sequence[str] = (),
     copilot: Copilot | None = None,
+    azure_devops: bool = False,
 ) -> dict[str, Any]:
     records: dict[str, dict[str, Any]] = {}
     for spec in specs:
@@ -329,7 +331,7 @@ def _build_manifest(
     manifest: dict[str, Any] = {
         "schema": 1,
         "template_version": __version__,
-        "profile": "python-uv",
+        "profile": AZURE_DEVOPS if azure_devops else "python-uv",
         "project": {
             "name": context.project_name,
             "package": context.package_name,
@@ -412,6 +414,8 @@ def new_project(
     copilot: Copilot | None = None,
     mcp_document: dict[str, Any] | None = None,
     mcp: Mapping[str, Mapping[str, str]] | None = None,
+    azure_devops: bool = False,
+    linked_skills: Sequence[str] = (),
 ) -> Result:
     target = target.resolve()
     if target.exists() and any(target.iterdir()):
@@ -419,7 +423,10 @@ def new_project(
     target.mkdir(parents=True, exist_ok=True)
     project = normalize_project_name(name)
     context = ProjectContext(project, package_name(project), description, python_version)
-    specs = project_files(context, copilot=copilot is not None)
+    copilot = copilot or (Copilot() if azure_devops else None)
+    specs = project_files(
+        context, copilot=copilot is not None, azure_devops=azure_devops, linked_skills=linked_skills
+    )
     result = Result(target)
     for spec in specs:
         _apply_file(target, spec, {}, result, check=False, baseline={})
@@ -429,7 +436,16 @@ def new_project(
         )
     _write_manifest(
         target,
-        _build_manifest(target, context, specs, packs, mcp=mcp, skills=skills, copilot=copilot),
+        _build_manifest(
+            target,
+            context,
+            specs,
+            packs,
+            mcp=mcp,
+            skills=skills,
+            copilot=copilot,
+            azure_devops=azure_devops,
+        ),
     )
     result.created.append(MANIFEST_NAME)
     return result
@@ -497,7 +513,7 @@ def _carried(
     return {key: manifest[key] for key in MCP_KEYS if isinstance(manifest.get(key), dict)}
 
 
-PROFILES = ("python-uv", PACKS_ONLY, PERSONAL)
+PROFILES = ("python-uv", AZURE_DEVOPS, PACKS_ONLY, PERSONAL)
 
 
 def preflight(
@@ -560,7 +576,7 @@ def preflight(
             f"{shared} adopts this repository for everyone; personal adoption is for a "
             f"repository you don't manage, so update it without --personal"
         )
-    if packs_only and profile == "python-uv":
+    if packs_only and profile in ("python-uv", AZURE_DEVOPS):
         raise ValueError(f"{shared} has the Python/uv baseline; update it without --packs-only")
     if packs_only and profile == PERSONAL:
         raise ValueError(f"{found} adopts this repository for you alone; drop --packs-only")
@@ -584,6 +600,7 @@ def update_packs_only(
     remove_skills: Sequence[str] = (),
     mcp: Mapping[str, Mapping[str, str]] | None = None,
     profile: str = PACKS_ONLY,
+    hosting: str | None = None,
 ) -> Result:
     """A repository that takes only skill packs, and their MCP servers, from repo-template: its
     manifest records those and nothing else, and no baseline file is written. `profile`
@@ -601,6 +618,8 @@ def update_packs_only(
         "template_version": __version__,
         "profile": profile,
     }
+    if (hosting or manifest.get("hosting")) == AZURE_DEVOPS:
+        proposed["hosting"] = AZURE_DEVOPS
     selection = Selection.from_manifest(manifest).change(
         add_packs, add_skills, remove_packs, remove_skills
     )
@@ -628,6 +647,8 @@ def update_project(
     remove_packs: Sequence[str] = (),
     remove_skills: Sequence[str] = (),
     mcp: Mapping[str, Mapping[str, str]] | None = None,
+    azure_devops: bool | None = None,
+    linked_skills: Sequence[str] = (),
 ) -> Result:
     """`mcp` holds the pack MCP records to keep (mcp_servers, mcp_kept); None carries the
     manifest's forward."""
@@ -642,9 +663,15 @@ def update_project(
         add_packs, add_skills, remove_packs, remove_skills
     )
     context = _context_from_manifest(root, manifest)
-    copilot = copilot or Copilot.select(manifest)
+    if azure_devops is None:
+        azure_devops = manifest.get("profile") == AZURE_DEVOPS
+    copilot = copilot or Copilot.select(manifest, enable=azure_devops)
     specs = project_files(
-        context, package=_uses_package_layout(root, context), copilot=copilot is not None
+        context,
+        package=_uses_package_layout(root, context),
+        copilot=copilot is not None,
+        azure_devops=azure_devops,
+        linked_skills=linked_skills,
     )
     baseline = {spec.relative_path: spec for spec in specs}
     result = Result(root)
@@ -661,5 +688,6 @@ def update_project(
         _carried(manifest, mcp),
         skills=selection.skills,
         copilot=copilot,
+        azure_devops=azure_devops,
     )
     return _finish_manifest(root, manifest, proposed, result, check=check)

@@ -15,10 +15,20 @@ section 1).
 
 ## Choose the path first
 
+For a multi-repository workspace, keep shared guidance in the parent and target the
+named child repository. For a populated child, preview and adopt it in place using
+`check` and `update`. Leave existing documents and their staging decisions with the user.
+When asked for a full Azure Repos baseline, including in a folder that has no Python files
+yet, use `--hosting azure-devops` on both commands. This also migrates a 0.8 GitHub scaffold.
+The Azure DevOps pack selects skills independently of the host. Add relevant domain packs
+to the same preview and update, for example `--pack retrieval` for a search-focused context
+layer. Resolve conflicts with the usual preserved-file workflow. The generated
+`docs/agents/azure-devops.md` covers pipeline registration and required PR build validation.
+
 Read the profile: `grep -h '"profile"' <repo>/.repo-template.json <repo>/.git/repo-template.json 2>/dev/null`
 
 - `personal`: follow **A team's repository**.
-- `python-uv` or `packs-only`: follow **Bring a repository to standard**. Every run follows the
+- `python-uv`, `azure-devops` or `packs-only`: follow **Bring a repository to standard**. Every run follows the
   recorded profile, so pass no adoption flag.
 - No manifest: find out whose repository it is before anything runs
   (`git -C <repo> log --format='%an' | sort | uniq -c | sort -rn | head`).
@@ -144,7 +154,7 @@ then delete that file.
 Run `bash setup-machine.sh` and choose `copilot-azure-devops`. Use an organization-distributed
 standards folder or set `REPO_TEMPLATE_URL` to the internal mirror. Preview machine changes with
 `repo-template globals --machine-profile copilot-azure-devops --check`. Setup installs the
-azure-devops pack, review, debugging and TDD skills in Copilot's personal skills directory
+azure-devops pack, repo-template, review, debugging and TDD skills in Copilot's personal skills directory
 and the read-only Azure DevOps and Microsoft Learn servers. Open the Azure Repos checkout
 directly. Supply the organization when reading a work item and complete Entra sign-in in Copilot.
 

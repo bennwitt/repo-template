@@ -1,0 +1,46 @@
+# Azure Repos runs PR validation through a target branch build-validation policy.
+trigger:
+  branches:
+    include:
+      - main
+
+schedules:
+  - cron: '0 8 * * 1'
+    displayName: Weekly dependency review (UTC)
+    branches:
+      include:
+        - main
+    always: true
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+  - checkout: self
+    persistCredentials: false
+  - task: UsePythonVersion@0
+    inputs:
+      versionSpec: '__PYTHON_VERSION__'
+  - bash: |
+      set -eu
+      python -m pip install --disable-pip-version-check uv==0.13.13
+      uv sync --locked --dev
+    displayName: Install locked development environment
+  - bash: |
+      set -eu
+      uv run --locked ruff check .
+      uv run --locked ruff format --check .
+      uv run --locked mypy src
+    displayName: Lint, formatting and type checks
+  - bash: uv run --locked pytest --junitxml=test-results/pytest.xml
+    displayName: Run tests
+  - task: PublishTestResults@2
+    condition: succeededOrFailed()
+    inputs:
+      testResultsFormat: JUnit
+      testResultsFiles: test-results/pytest.xml
+      testRunTitle: Python tests
+      failTaskOnFailedTests: true
+  - bash: uv lock --upgrade --dry-run
+    displayName: Report available dependency updates
+    condition: and(succeeded(), eq(variables['Build.Reason'], 'Schedule'))

@@ -275,6 +275,7 @@ def test_copilot_machine_preview_apply_and_preserve(
         "azure-repos-review",
         "azure-pipelines-triage",
         "copilot-workspace",
+        "repo-template",
         "code-review",
         "diagnosing-bugs",
         "tdd",
