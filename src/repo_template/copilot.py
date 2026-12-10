@@ -94,9 +94,16 @@ def starter_files() -> list[TemplateFile]:
     return files
 
 
-def check_destinations(root: Path) -> None:
+def check_destinations(root: Path, *, azure_devops: bool = False) -> None:
     """Keep shared files inside this checkout even if a team links its skills elsewhere."""
     names = [spec.relative_path for spec in starter_files()] + [".vscode/extensions.json"]
+    if azure_devops:
+        names += [
+            "azure-pipelines.yml",
+            ".azuredevops/pull_request_template.md",
+            ".azuredevops/hooks/pre-commit",
+            "docs/agents/azure-devops.md",
+        ]
     for name in names:
         dest = root / name
         for path in (dest, *dest.parents):

@@ -197,9 +197,11 @@ class ExcludePlan:
     proposed: str
     damaged: bool  # not written: repo-template's markers are broken, or the file is shared
     why: str = DAMAGED
+    start: str = EXCLUDE_START
+    label: str = EXCLUDE_LABEL
 
 
-def plan_exclude(root: Path, patterns: list[str]) -> ExcludePlan:
+def plan_exclude(root: Path, patterns: list[str], *, copilot: bool = False) -> ExcludePlan:
     """The exclude file with repo-template's block listing `patterns` (none: no block). Raises
     ValueError, before anything is written, for a file that can't be read."""
     path = root / EXCLUDE_FILE
@@ -210,13 +212,17 @@ def plan_exclude(root: Path, patterns: list[str]) -> ExcludePlan:
     git = (root / ".git").resolve()
     if git not in path.resolve().parents:  # through a link to a file or folder elsewhere
         return ExcludePlan(path, existing, existing, damaged=True, why=OUTSIDE)
-    if not marked_block_intact(existing, EXCLUDE_START, EXCLUDE_END):
+    start, end, label = EXCLUDE_START, EXCLUDE_END, EXCLUDE_LABEL
+    if copilot:
+        start, end = "# >>> repo-template Copilot skills", "# <<< repo-template Copilot skills"
+        label = f"{EXCLUDE_FILE} (Copilot skills)"
+    if not marked_block_intact(existing, start, end):
         return ExcludePlan(path, existing, existing, damaged=True)
     if patterns:
-        proposed = merge_marked_block(existing, "\n".join(patterns), EXCLUDE_START, EXCLUDE_END)
+        proposed = merge_marked_block(existing, "\n".join(patterns), start, end)
     else:
-        proposed = remove_marked_block(existing, EXCLUDE_START, EXCLUDE_END)
-    return ExcludePlan(path, existing, proposed, damaged=False)
+        proposed = remove_marked_block(existing, start, end)
+    return ExcludePlan(path, existing, proposed, damaged=False, start=start, label=label)
 
 
 def apply_exclude(plan: ExcludePlan, result: Result, *, check: bool) -> None:
@@ -224,13 +230,13 @@ def apply_exclude(plan: ExcludePlan, result: Result, *, check: bool) -> None:
         result.preserved.append(f"{EXCLUDE_FILE} ({plan.why})")
         return
     if plan.proposed == plan.existing:
-        if EXCLUDE_START in plan.existing:
-            result.unchanged.append(EXCLUDE_LABEL)
+        if plan.start in plan.existing:
+            result.unchanged.append(plan.label)
         return
-    if EXCLUDE_START not in plan.proposed:
-        result.removed.append(EXCLUDE_LABEL)
+    if plan.start not in plan.proposed:
+        result.removed.append(plan.label)
     else:
-        (result.updated if EXCLUDE_START in plan.existing else result.created).append(EXCLUDE_LABEL)
+        (result.updated if plan.start in plan.existing else result.created).append(plan.label)
     if check:
         return
     target = plan.path.resolve()  # through a link within .git, to the file it names

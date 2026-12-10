@@ -33,7 +33,11 @@ Machine setup records either `claude-codex-github` or `copilot-azure-devops` in
 `~/.repo-template/machine-profile`. Copilot setup accepts an organization-supplied standards
 folder or an explicit internal mirror. Its globals link personal skills and merge read-only
 servers into Copilot's native `mcp-config.json`. Azure Repos application checkouts need no
-repository adoption for this machine setup.
+repository adoption for this machine setup. A full project created or adopted with
+`--hosting azure-devops` gets Azure Pipelines, native PR guidance, Copilot skills and local
+checks. New full repositories default to the saved machine profile. Subsequent runs follow
+the repository manifest. Exercise host changes against temporary repositories, including
+older GitHub baselines and existing Azure pipeline or PR files.
 
 For Claude/Codex, `setup-machine.sh` (macOS and Linux) clones or pulls the standards
 repository (only a clean `main`), installs the CLI with `uv tool install --editable`, previews

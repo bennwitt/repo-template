@@ -27,7 +27,14 @@ from repo_template.mcp import MCP_SERVERS_NAME, load_mcp_servers
 from repo_template.model import Result
 from repo_template.pins import HttpRegistry, Registry, check_pins
 from repo_template.plugins import reconcile
-from repo_template.repository import AGENTS_DIR, SUBPROCESS, create_repository, update_repository
+from repo_template.repository import (
+    AGENTS_DIR,
+    SUBPROCESS,
+    azure_baseline,
+    create_repository,
+    project_catalog,
+    update_repository,
+)
 from repo_template.resolve import TerminalPrompt, resolve_conflicts, visible
 from repo_template.scaffold import manifest_version, normalize_project_name, read_manifest
 from repo_template.selection import Selection
@@ -98,7 +105,7 @@ def _parser() -> argparse.ArgumentParser:
         action="append",
         default=[],
         metavar="NAME",
-        help="link a skill pack from ~/.agents/skill-packs.json into the repository",
+        help="link a skill pack from the standards catalog into the repository",
     )
 
     update = subparsers.add_parser("update", help="add missing standards safely")
@@ -171,6 +178,12 @@ def _parser() -> argparse.ArgumentParser:
     )
 
     for command in (create, update, check):
+        command.add_argument(
+            "--hosting",
+            choices=("github", "azure-devops"),
+            help="select the repository host (default: recorded host, then machine profile)",
+        )
+
         command.add_argument(
             "--add-copilot",
             action="store_true",
@@ -361,6 +374,7 @@ def _new(args: argparse.Namespace) -> int:
         lock=not args.no_lock,
         packs=args.pack,
         skills=args.skill,
+        hosting=args.hosting,
         add_copilot=args.add_copilot,
         copilot_mcp=args.copilot_mcp,
     )
@@ -380,10 +394,14 @@ def _pick(args: argparse.Namespace) -> bool:
         )
     if not args.path.is_dir():
         raise ValueError(f"repository directory does not exist: {args.path}")
-    before = Selection.from_manifest(read_manifest(args.path.resolve()))
+    manifest = read_manifest(args.path.resolve())
+    before = Selection.from_manifest(manifest)
     initial = before.change(args.pack, args.skill, args.remove_pack, args.remove_skill)
     try:
-        chosen = catalog_view.choose(AGENTS_DIR, initial)
+        azure = azure_baseline(manifest, args.hosting, Path.home())
+        chosen = catalog_view.choose(
+            project_catalog(azure) if azure else AGENTS_DIR, initial, copilot_only=azure
+        )
         if chosen is None:
             print("Selection cancelled; nothing changed.")
             return False
@@ -404,6 +422,7 @@ def _pick(args: argparse.Namespace) -> bool:
             remove_skills=args.remove_skill,
             packs_only=args.packs_only,
             personal=args.personal,
+            hosting=args.hosting,
             add_copilot=args.add_copilot,
             copilot_mcp=args.copilot_mcp,
             remove_copilot_mcp=args.remove_copilot_mcp,
@@ -435,6 +454,7 @@ def _update(args: argparse.Namespace) -> int:
         remove_skills=args.remove_skill,
         packs_only=args.packs_only,
         personal=args.personal,
+        hosting=args.hosting,
         add_copilot=args.add_copilot,
         copilot_mcp=args.copilot_mcp,
         remove_copilot_mcp=args.remove_copilot_mcp,
@@ -485,6 +505,7 @@ def _check(args: argparse.Namespace) -> int:
             remove_skills=args.remove_skill,
             packs_only=args.packs_only,
             personal=args.personal,
+            hosting=args.hosting,
             add_copilot=args.add_copilot,
             copilot_mcp=args.copilot_mcp,
             remove_copilot_mcp=args.remove_copilot_mcp,
@@ -505,6 +526,7 @@ def _check(args: argparse.Namespace) -> int:
                 remove_skills=args.remove_skill,
                 packs_only=args.packs_only,
                 personal=args.personal,
+                hosting=args.hosting,
                 add_copilot=args.add_copilot,
                 copilot_mcp=args.copilot_mcp,
                 remove_copilot_mcp=args.remove_copilot_mcp,
@@ -724,14 +746,25 @@ def _globals(args: argparse.Namespace) -> int:
     if args.list:
         selection = Selection()
         copilot = None
+        manifest = {}
         if args.repo is not None:
             if not args.repo.is_dir():
                 raise ValueError(f"repository directory does not exist: {args.repo}")
             manifest = read_manifest(args.repo.resolve())
             selection = Selection.from_manifest(manifest)
             copilot = Copilot.select(manifest)
+        azure = (
+            azure_baseline(manifest, None, Path.home())
+            if manifest and args.machine_profile is None
+            else machine_profile(Path.home(), args.machine_profile) == "copilot-azure-devops"
+        )
         catalog_view.show_catalog(
-            root / ".agents", args.list, selection, json_output=args.json, copilot=copilot
+            root / ".agents",
+            args.list,
+            selection,
+            json_output=args.json,
+            copilot=copilot,
+            copilot_only=azure,
         )
         return 0
     if args.upstream:
@@ -790,8 +823,8 @@ def main(argv: list[str] | None = None) -> int:
             args.plugin or args.remove_plugin or args.allow_write_mcp or args.revoke_write_mcp
         ) and (args.list or args.upstream or args.upgrade):
             parser.error("plugin and write activation options need globals or globals --check")
-        if args.machine_profile and (args.list or args.upstream or args.upgrade):
-            parser.error("--machine-profile works with globals or globals --check")
+        if args.machine_profile and (args.upstream or args.upgrade):
+            parser.error("--machine-profile works with globals, globals --list or globals --check")
         if args.repo is not None and not args.list:
             parser.error("--repo works only with --list")
         if args.json and not (args.list or args.upstream or args.upgrade):

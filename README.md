@@ -191,12 +191,30 @@ workflow to install. The choice is saved for later setup runs and `repo-template
 | Machine profile | What setup installs |
 | --- | --- |
 | `claude-codex-github` | Claude Code and Codex skills, client settings and the existing GitHub integrations. This is the default for a first unattended run. |
-| `copilot-azure-devops` | Personal Copilot skills for Azure Boards, Azure Repos PR review, Azure Pipelines triage, Copilot configuration, code review, debugging and TDD. Copilot gets read-only Azure DevOps and Microsoft Learn MCP tools. |
+| `copilot-azure-devops` | Personal Copilot skills for Azure Boards, Azure Repos PR review, Azure Pipelines triage, Copilot configuration, repository setup, code review, debugging and TDD. Copilot gets read-only Azure DevOps and Microsoft Learn MCP tools. |
 
 For a Copilot-only machine, run the script from an organization-supplied copy of the
 standards, or set `REPO_TEMPLATE_URL` to your internal standards mirror. Open your Azure
 Repos checkout directly after setup. The skills and servers are personal to the machine.
 For noninteractive installation and verification, see the [machine guide](HOW_TO_UPDATE_MACHINE_AND_ITS_REPOS.md#copilot-only-machines-with-azure-devops).
+
+### Create or adopt an Azure Repos project
+
+On a Copilot/Azure machine, `repo-template new my-project` selects the Azure Python/uv
+baseline automatically. To adopt a populated project or migrate a repository created with
+0.8, preview `repo-template check ./my-project --hosting azure-devops`, then apply the same
+selection with `repo-template update ./my-project --hosting azure-devops`. The manifest
+remembers the host on other machines. An existing GitHub project keeps its recorded host.
+
+Preview the Copilot catalog from either machine with
+`repo-template globals --list --machine-profile copilot-azure-devops`.
+
+The Azure baseline includes pytest, Ruff, mypy, a local pre-commit hook, Azure Pipelines
+with published test results and scheduled dependency review, an Azure Repos PR template,
+and Copilot project instructions and skills. After the first push, register the pipeline
+and enable required build validation on the target branch. See the
+[Mac and existing-folder walkthrough](HOW_TO_UPDATE_MACHINE_AND_ITS_REPOS.md#adopt-a-populated-azure-repos-folder)
+and the [Azure first-PR guide](src/repo_template/azure_assets/workflow.md).
 
 ### GitHub Copilot in VS Code
 

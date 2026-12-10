@@ -511,6 +511,7 @@ def sync_project_packs(
     owned_paths: set[Path] | None = None,
     recheck: bool = False,
     skills: Sequence[str] = (),
+    copilot_only: bool = False,
 ) -> None:
     """Link each skill of the repository's packs into <root>/.claude/skills, for Claude Code, and
     <root>/.agents/skills, for Codex. A new link is made only where Git would ignore it
@@ -559,13 +560,17 @@ def sync_project_packs(
     real_root, catalog = root.resolve(), agents_dir.resolve()
     supplied_skills = {
         client: supplied(agents_dir, Path.home(), client, "skills")
-        for client in ("claude", "codex")
+        for client in (() if copilot_only else ("claude", "codex"))
     }
-    if (root / ".claude/skills").resolve() == (root / ".agents/skills").resolve():
+    if (
+        not copilot_only
+        and (root / ".claude/skills").resolve() == (root / ".agents/skills").resolve()
+    ):
         common = supplied_skills["claude"] & supplied_skills["codex"]
         supplied_skills = {"claude": common, "codex": common}
     seen: set[Path] = set()
-    for relative in (".claude/skills", ".agents/skills"):
+    folders = (".github/skills",) if copilot_only else (".claude/skills", ".agents/skills")
+    for relative in folders:
         target_dir = root / relative
         if _blocked(target_dir, root) is None:
             real = target_dir.resolve()
@@ -590,11 +595,12 @@ def sync_project_packs(
                         f"linked there)"
                     )
                 continue
-        desired = {
-            name: path
-            for name, path in sorted(wanted.items())
-            if name not in supplied_skills["claude" if relative.startswith(".claude") else "codex"]
-        }
+        duplicates = (
+            set()
+            if copilot_only
+            else supplied_skills["claude" if relative.startswith(".claude") else "codex"]
+        )
+        desired = {name: path for name, path in sorted(wanted.items()) if name not in duplicates}
         for name in set(wanted) - set(desired):
             path = target_dir / name
             if path.exists() and (
@@ -904,6 +910,7 @@ def _sync_global_gitignore(home: Path, result: Result, *, check: bool, stamp: st
             result.errors.append(f"cannot write {path}: {exc.strerror or exc}")
 
 
+COPILOT_GLOBAL_SKILLS = ("repo-template", "code-review", "diagnosing-bugs", "tdd")
 MACHINE_PROFILES = ("claude-codex-github", "copilot-azure-devops")
 
 
@@ -922,7 +929,7 @@ def _sync_copilot(root: Path, home: Path, *, check: bool) -> Result:
     if not pack:
         raise ValueError("the standards catalog needs the azure-devops pack")
     targets = {}
-    for name in [*pack, "code-review", "diagnosing-bugs", "tdd"]:
+    for name in (*pack, *COPILOT_GLOBAL_SKILLS):
         if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", name):
             raise ValueError(f"invalid skill name in the Copilot catalog: {name!r}")
         source = skill_folder(root, name)

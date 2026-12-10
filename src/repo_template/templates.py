@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import json
+from collections.abc import Sequence
+from pathlib import Path
 from textwrap import dedent
 
 from repo_template.copilot import starter_files
@@ -169,7 +171,12 @@ writing-shape are experimental; their availability is not a recommendation to us
 
 
 def project_files(
-    context: ProjectContext, *, package: bool = True, copilot: bool = False
+    context: ProjectContext,
+    *,
+    package: bool = True,
+    copilot: bool = False,
+    azure_devops: bool = False,
+    linked_skills: Sequence[str] = (),
 ) -> list[TemplateFile]:
     """Return the complete, rendered Python/uv baseline.
 
@@ -177,6 +184,7 @@ def project_files(
     package scaffold, its smoke test and the mypy table that names the package are left out.
     """
     files: list[TemplateFile] = []
+    azure_assets = Path(__file__).with_name("azure_assets")
 
     def add(
         path: str,
@@ -244,7 +252,11 @@ def project_files(
         Copy `.env.example` to `.env` for local configuration. Never commit `.env`.
         """
         + (
-            "\n        [Using GitHub Copilot in VS Code](docs/agents/copilot.md)" if copilot else ""
+            "\n        [Azure DevOps developer workflow](docs/agents/azure-devops.md)"
+            if azure_devops
+            else "\n        [Using GitHub Copilot in VS Code](docs/agents/copilot.md)"
+            if copilot
+            else ""
         ),
         policy="seed",
     )
@@ -330,11 +342,19 @@ def project_files(
         - Never commit secrets, `.env`, personal agent state, or credentials.
         """.replace("__CODE_PATH__", "`src/__PACKAGE_NAME__/`" if package else "`src/`"),
         policy="seed",
-        legacy_path="CLAUDE.md",
+        legacy_path=None if azure_devops else "CLAUDE.md",
         legacy_hint="move its guide into AGENTS.md, then make CLAUDE.md just @AGENTS.md",
     )
-    add("docs/agents/workflow.md", WORKFLOW_GUIDE, policy="seed")
-    add("CLAUDE.md", "@AGENTS.md")
+    if azure_devops:
+        add("docs/agents/azure-devops.md", (azure_assets / "workflow.md").read_text())
+        add(
+            "docs/agents/workflow.md",
+            "See [Azure DevOps developer workflow](azure-devops.md).",
+            policy="seed",
+        )
+    else:
+        add("docs/agents/workflow.md", WORKFLOW_GUIDE, policy="seed")
+        add("CLAUDE.md", "@AGENTS.md")
     add(".python-version", "__PYTHON_VERSION__")
     add(
         ".editorconfig",
@@ -409,7 +429,11 @@ def project_files(
         # Editors and operating systems
         .idea/
         .DS_Store
-        """,
+        """
+        + "".join(
+            f"\n        /.github/skills/{name}\n        !/.github/skills/{name}/"
+            for name in sorted(set(linked_skills))
+        ),
         policy="gitignore",
     )
     add(
@@ -424,10 +448,10 @@ def project_files(
     recommendations = [
         "ms-python.python",
         "charliermarsh.ruff",
-        "openai.chatgpt",
-        "anthropic.claude-code",
     ]
-    if copilot:
+    if not azure_devops:
+        recommendations.extend(["openai.chatgpt", "anthropic.claude-code"])
+    if copilot or azure_devops:
         recommendations.append("GitHub.copilot-chat")
         files.extend(starter_files())
     add(
@@ -493,6 +517,78 @@ def project_files(
         """,
         policy="json_merge",
     )
+    add(
+        ".azuredevops/hooks/pre-commit" if azure_devops else ".githooks/pre-commit",
+        r"""
+        #!/usr/bin/env sh
+        set -eu
+
+        secret_pattern='BEGIN ([A-Z0-9]+ )*PRIVATE KEY|(AKIA|ASIA)[0-9A-Z]{16}'
+        secret_pattern="${secret_pattern}|sk-(proj|svcacct|admin|ant)-[A-Za-z0-9_-]{40,}"
+        secret_pattern="${secret_pattern}|sk-[A-Za-z0-9]{32,}|hf_[A-Za-z0-9]{30,}"
+        secret_pattern="${secret_pattern}|LLM[|][0-9]{6,}[|][A-Za-z0-9_-]{16,}"
+        # Only the lines being added (removing a key doesn't stop the commit), marked '>' so a
+        # line starting with '++' isn't taken for a file header, whatever the user's diff
+        # settings (colour, external diff tools, textconv), and in any encoding (LC_ALL=C -a).
+        added=$(git diff --cached --binary -U0 --no-color --no-ext-diff --no-textconv \
+          --output-indicator-new='>' | LC_ALL=C grep -a '^>' || true)
+        if printf '%s\n' "$added" | LC_ALL=C grep -aEq "$secret_pattern"; then
+          echo "Possible secret in staged changes; commit stopped." >&2
+          exit 1
+        fi
+
+        # Git points hooks at this commit's index (and, in a worktree, its repository); tests
+        # that run git in a temporary folder would write there, so the checks run without them
+        unset $(git rev-parse --local-env-vars)
+        uv lock --check
+        uv run ruff check .
+        uv run ruff format --check .
+        uv run mypy src
+        uv run pytest
+        """,
+        executable=True,
+    )
+    add(
+        "docs/adr/README.md",
+        """
+        # Architecture decision records
+
+        Add numbered records such as `0001-use-postgresql.md` with:
+
+        - Context
+        - Decision
+        - Consequences
+        - Status
+        """,
+        policy="seed",
+    )
+    if package:
+        add(
+            f"src/{context.package_name}/__init__.py",
+            '"""__PROJECT_NAME__ package."""\n\n__version__ = "0.1.0"',
+            policy="seed",
+        )
+        add(f"src/{context.package_name}/py.typed", "")
+        add(
+            "tests/test_smoke.py",
+            """
+            from importlib.metadata import version
+
+            import __PACKAGE_NAME__
+
+
+            def test_version_matches_package_metadata() -> None:
+                assert __PACKAGE_NAME__.__version__ == version("__PROJECT_NAME__")
+            """,
+            policy="seed",
+        )
+    if azure_devops:
+        add("azure-pipelines.yml", (azure_assets / "azure-pipelines.yml").read_text())
+        add(
+            ".azuredevops/pull_request_template.md",
+            (azure_assets / "pull_request_template.md").read_text(),
+        )
+        return files
     add(
         ".github/workflows/ci.yml",
         """
@@ -646,37 +742,6 @@ def project_files(
               label: Alternatives considered
         """,
         policy="seed",
-    )
-    add(
-        ".githooks/pre-commit",
-        r"""
-        #!/usr/bin/env sh
-        set -eu
-
-        secret_pattern='BEGIN ([A-Z0-9]+ )*PRIVATE KEY|(AKIA|ASIA)[0-9A-Z]{16}'
-        secret_pattern="${secret_pattern}|sk-(proj|svcacct|admin|ant)-[A-Za-z0-9_-]{40,}"
-        secret_pattern="${secret_pattern}|sk-[A-Za-z0-9]{32,}|hf_[A-Za-z0-9]{30,}"
-        secret_pattern="${secret_pattern}|LLM[|][0-9]{6,}[|][A-Za-z0-9_-]{16,}"
-        # Only the lines being added (removing a key doesn't stop the commit), marked '>' so a
-        # line starting with '++' isn't taken for a file header, whatever the user's diff
-        # settings (colour, external diff tools, textconv), and in any encoding (LC_ALL=C -a).
-        added=$(git diff --cached --binary -U0 --no-color --no-ext-diff --no-textconv \
-          --output-indicator-new='>' | LC_ALL=C grep -a '^>' || true)
-        if printf '%s\n' "$added" | LC_ALL=C grep -aEq "$secret_pattern"; then
-          echo "Possible secret in staged changes; commit stopped." >&2
-          exit 1
-        fi
-
-        # Git points hooks at this commit's index (and, in a worktree, its repository); tests
-        # that run git in a temporary folder would write there, so the checks run without them
-        unset $(git rev-parse --local-env-vars)
-        uv lock --check
-        uv run ruff check .
-        uv run ruff format --check .
-        uv run mypy src
-        uv run pytest
-        """,
-        executable=True,
     )
     add(
         ".githooks/pre-push",
@@ -838,38 +903,4 @@ def project_files(
         """,
     )
     add(".ai/.gitignore", "skill-receipts.jsonl")
-    add(
-        "docs/adr/README.md",
-        """
-        # Architecture decision records
-
-        Add numbered records such as `0001-use-postgresql.md` with:
-
-        - Context
-        - Decision
-        - Consequences
-        - Status
-        """,
-        policy="seed",
-    )
-    if package:
-        add(
-            f"src/{context.package_name}/__init__.py",
-            '"""__PROJECT_NAME__ package."""\n\n__version__ = "0.1.0"',
-            policy="seed",
-        )
-        add(f"src/{context.package_name}/py.typed", "")
-        add(
-            "tests/test_smoke.py",
-            """
-            from importlib.metadata import version
-
-            import __PACKAGE_NAME__
-
-
-            def test_version_matches_package_metadata() -> None:
-                assert __PACKAGE_NAME__.__version__ == version("__PROJECT_NAME__")
-            """,
-            policy="seed",
-        )
     return files

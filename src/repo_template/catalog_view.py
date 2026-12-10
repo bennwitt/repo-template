@@ -11,7 +11,7 @@ from repo_template.copilot import Copilot
 from repo_template.resolve import visible
 from repo_template.selection import Selection
 from repo_template.skillfile import read_fields
-from repo_template.standards import load_pack_exclusions, load_skill_packs
+from repo_template.standards import COPILOT_GLOBAL_SKILLS, load_pack_exclusions, load_skill_packs
 
 
 @dataclass(frozen=True)
@@ -30,7 +30,7 @@ class Entry:
         return f"{self.kind}:{self.name}"
 
 
-def entries(agents: Path) -> list[Entry]:
+def entries(agents: Path, *, copilot_only: bool = False) -> list[Entry]:
     definitions = load_skill_packs(agents)
     exclusions = load_pack_exclusions(agents)
     source = agents / "skill-packs.json"
@@ -47,7 +47,7 @@ def entries(agents: Path) -> list[Entry]:
                 name,
                 str(info.get("description", "")),
                 tuple(skills),
-                mcp=mcp,
+                mcp=() if copilot_only else mcp,
                 excludes=tuple(sorted(exclusions.get(name, ()))),
             )
         )
@@ -56,6 +56,8 @@ def entries(agents: Path) -> list[Entry]:
         if not directory.is_dir():
             continue
         for skill in sorted(directory.iterdir()):
+            if copilot_only and global_skill and skill.name not in COPILOT_GLOBAL_SKILLS:
+                continue
             path = skill / "SKILL.md"
             if not path.is_file() or skill.name == "synced":
                 continue
@@ -103,8 +105,13 @@ def show_catalog(
     *,
     json_output: bool,
     copilot: Copilot | None = None,
+    copilot_only: bool = False,
 ) -> None:
-    rows = [e for e in entries(agents) if mode == "all" or e.kind + "s" == mode]
+    rows = [
+        e
+        for e in entries(agents, copilot_only=copilot_only)
+        if mode == "all" or e.kind + "s" == mode
+    ]
     if json_output:
         document: dict[str, object] = {
             "catalog": str(agents),
@@ -135,8 +142,8 @@ def show_catalog(
         print(visible(f"    {detail(entry, selection)}"))
 
 
-def choose(agents: Path, initial: Selection) -> Selection | None:
-    rows = [e for e in entries(agents) if not e.global_skill]
+def choose(agents: Path, initial: Selection, *, copilot_only: bool = False) -> Selection | None:
+    rows = [e for e in entries(agents, copilot_only=copilot_only) if not e.global_skill]
     known = {e.key for e in rows}
     for kind, names in (("pack", initial.packs), ("skill", initial.skills)):
         rows.extend(

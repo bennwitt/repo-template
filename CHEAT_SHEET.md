@@ -10,6 +10,11 @@ For Copilot with Azure DevOps, refresh your organization's standards copy and ru
 `repo-template globals --check`, then `repo-template globals`. Reopen the Azure Repos checkout
 in Copilot. First-time machine selection is in the [machine guide](HOW_TO_UPDATE_MACHINE_AND_ITS_REPOS.md#copilot-only-machines-with-azure-devops).
 
+For a populated Azure project, run `repo-template check ./my-project --hosting azure-devops`,
+then `repo-template update ./my-project --hosting azure-devops`. Follow
+[the Azure walkthrough](HOW_TO_UPDATE_MACHINE_AND_ITS_REPOS.md#adopt-a-populated-azure-repos-folder)
+to enable the pipeline and required PR checks.
+
 For Claude/Codex with GitHub, start with a clean standards checkout (`git status --short` should print nothing).
 Stop and resolve any error before running the next command.
 

@@ -47,18 +47,28 @@ from repo_template.personal import (
     tracked_paths,
 )
 from repo_template.plugins import filter_servers
+from repo_template.policies import digest
 from repo_template.runner import SUBPROCESS, Completed, Runner, SubprocessRunner
 from repo_template.scaffold import (
+    AZURE_DEVOPS,
     PACKS_ONLY,
     PERSONAL,
     new_project,
     preflight,
+    recorded_hash,
     update_packs_only,
     update_project,
 )
 from repo_template.selection import Selection, require_compatible, require_skills
 from repo_template.settings import read_state
-from repo_template.standards import load_skill_packs, sync_project_packs, unknown_packs
+from repo_template.standards import (
+    find_standards_root,
+    installed_root,
+    load_skill_packs,
+    machine_profile,
+    sync_project_packs,
+    unknown_packs,
+)
 
 AGENTS_DIR = Path.home() / ".agents"
 HOOKS_PATH = ".githooks"
@@ -74,7 +84,15 @@ __all__ = [
 ]
 
 
-def _reconcile_hooks(root: Path, result: Result, runner: Runner, *, check: bool) -> None:
+def _reconcile_hooks(
+    root: Path,
+    result: Result,
+    runner: Runner,
+    *,
+    check: bool,
+    azure_devops: bool = False,
+    manifest: dict[str, Any] | None = None,
+) -> None:
     if not (root / ".git").exists():
         return
     if not runner.which("git"):
@@ -82,17 +100,46 @@ def _reconcile_hooks(root: Path, result: Result, runner: Runner, *, check: bool)
             result.errors.append("git is not installed; core.hooksPath was not configured")
         return
     current = runner.run(["git", "config", "--get", "core.hooksPath"], root)
-    if current.code == 0 and current.out.strip() == HOOKS_PATH:
+    wanted = ".azuredevops/hooks" if azure_devops else HOOKS_PATH
+    label = f"git config core.hooksPath {wanted}"
+    if current.code == 0 and current.out.strip() == wanted:
+        return
+    previous = current.out.strip()
+    if azure_devops and previous == HOOKS_PATH:
+        # Switch away from the legacy hook only when every installed hook belongs to
+        # the old baseline. A team may have added its own checks to that directory.
+        folder = root / HOOKS_PATH
+        if folder.is_symlink() or (
+            folder.exists()
+            and (
+                not folder.is_dir()
+                or any(
+                    hook.is_symlink()
+                    or not hook.is_file()
+                    or recorded_hash(manifest or {}, f"{HOOKS_PATH}/{hook.name}")
+                    != digest(hook.read_text(errors="replace"))
+                    for hook in folder.iterdir()
+                )
+            )
+        ):
+            result.preserved.append(
+                "core.hooksPath (.githooks contains project hooks; review before switching)"
+            )
+            return
+    if azure_devops and current.code == 0 and previous != HOOKS_PATH:
+        result.preserved.append(
+            f"core.hooksPath ({current.out.strip()}; use --no-hooks to keep it)"
+        )
         return
     bucket = result.updated if current.code == 0 else result.created
     if check:
-        bucket.append(HOOKS_LABEL)
+        bucket.append(label)
         return
-    done = runner.run(["git", "config", "core.hooksPath", HOOKS_PATH], root)
+    done = runner.run(["git", "config", "core.hooksPath", wanted], root)
     if done.code:
         result.errors.append(done.err.strip() or "could not configure Git hooks")
         return
-    bucket.append(HOOKS_LABEL)
+    bucket.append(label)
 
 
 def _reconcile_lock(root: Path, result: Result, runner: Runner, *, check: bool) -> None:
@@ -210,6 +257,32 @@ def _sync_codex(
     apply_codex_mcp(root, plan, result, check=check)
 
 
+def azure_baseline(manifest: dict[str, Any], hosting: str | None, home: Path) -> bool:
+    """Explicit host, then the repository's recorded choice, then first adoption's machine."""
+    if hosting is not None:
+        if hosting not in ("github", AZURE_DEVOPS):
+            raise ValueError(f"unknown repository host: {hosting}")
+        return hosting == AZURE_DEVOPS
+    if manifest:
+        return manifest.get("profile") == AZURE_DEVOPS or manifest.get("hosting") == AZURE_DEVOPS
+    return machine_profile(home) == "copilot-azure-devops"
+
+
+def project_catalog(azure_devops: bool) -> Path:
+    if azure_devops:
+        if os.environ.get("AI_DEV_STANDARDS"):
+            return find_standards_root() / ".agents"
+        if root := installed_root():
+            return root / ".agents"
+    return AGENTS_DIR
+
+
+def _linked_skills(selection: Selection, agents: Path) -> list[str]:
+    definitions = load_skill_packs(agents)
+    names = [name for pack in selection.packs for name in definitions.get(pack, ())]
+    return list(Selection().change(skills=[*names, *selection.skills]).skills)
+
+
 def create_repository(
     target: Path,
     *,
@@ -223,18 +296,22 @@ def create_repository(
     add_copilot: bool = False,
     copilot_mcp: Sequence[str] = (),
     runner: Runner = SUBPROCESS,
-    agents_dir: Path = AGENTS_DIR,
+    agents_dir: Path | None = None,
+    hosting: str | None = None,
     claude: ClaudeMcp | None = None,
     home: Path | None = None,
 ) -> Result:
     """Render the baseline into an empty directory, then initialize Git and the lockfile.
     `claude` and `home`: where a granted optional server goes (this machine's by default)."""
+    home = (home or Path.home()).expanduser().resolve()
+    azure = azure_baseline({}, hosting, home)
+    agents_dir = agents_dir or project_catalog(azure)
     _require_known_packs(packs, agents_dir)
     require_skills(skills, agents_dir)
     require_compatible(packs, skills, agents_dir)
-    home = (home or Path.home()).expanduser().resolve()
-    mcp = _mcp(target.resolve(), list(packs), agents_dir, {}, home=home)
-    copilot = Copilot.select({}, enable=add_copilot, add=copilot_mcp)
+    selection = Selection().change(packs, skills)
+    mcp = None if azure else _mcp(target.resolve(), list(packs), agents_dir, {}, home=home)
+    copilot = Copilot.select({}, enable=add_copilot or azure, add=copilot_mcp)
     plan = _plan_claude(target.resolve(), mcp, {}, copilot)
     result = new_project(
         target,
@@ -246,6 +323,8 @@ def create_repository(
         mcp=plan.manifest if plan else None,
         copilot=copilot,
         mcp_document=plan.claude if plan else None,
+        azure_devops=azure,
+        linked_skills=_linked_skills(selection, agents_dir) if azure else (),
     )
     if plan:
         # new_project wrote the planned document before recording its digest.
@@ -254,7 +333,13 @@ def create_repository(
     if mcp:
         result.errors.extend(mcp.errors)
     sync_project_packs(
-        result.root, packs, result, check=False, agents_dir=agents_dir, skills=skills
+        result.root,
+        packs,
+        result,
+        check=False,
+        agents_dir=agents_dir,
+        skills=skills,
+        copilot_only=azure,
     )
     if git:
         if not runner.which("git"):
@@ -264,7 +349,7 @@ def create_repository(
             if done.code:
                 result.errors.append(done.err.strip() or "git init failed")
             else:
-                _reconcile_hooks(result.root, result, runner, check=False)
+                _reconcile_hooks(result.root, result, runner, check=False, azure_devops=azure)
     # after git init: Claude Code keys a local-scope server by the checkout's Git root
     _sync_machine_servers(result.root, mcp, result, check=False, claude=claude, home=home)
     if lock:
@@ -345,7 +430,9 @@ def _sync_claude_local(
         result.errors.append(f"{exc}; delete it to reset (MCP servers were left alone)")
 
 
-def _links_under_tracked_folders(root: Path, index: Index, agents_dir: Path) -> list[Path]:
+def _links_under_tracked_folders(
+    root: Path, index: Index, agents_dir: Path, *, copilot: bool = False
+) -> list[Path]:
     """Links of this tool's at a path the repository tracks only around it (its files not checked
     out, or a submodule mounted above it): the repository's version isn't there, and the link
     stands in its way."""
@@ -353,7 +440,7 @@ def _links_under_tracked_folders(root: Path, index: Index, agents_dir: Path) -> 
     homes = {agents / "packs", agents / "skills"}
     found: list[Path] = []
     seen: set[Path] = set()  # .claude/skills may be a link to .agents/skills
-    for folder in (".claude/skills", ".agents/skills"):
+    for folder in (".github/skills",) if copilot else (".claude/skills", ".agents/skills"):
         directory = root / folder
         if not directory.is_dir():
             continue
@@ -467,6 +554,7 @@ def _update_personal(
         remove_packs=remove_packs,
         remove_skills=remove_skills,
         profile=PERSONAL,
+        hosting="github",
     )
     result.errors.extend(mcp.errors + probe.errors)
     stale = _links_under_tracked_folders(root, tracked, agents_dir)
@@ -494,6 +582,65 @@ def _update_personal(
     return result
 
 
+def _update_copilot_skills(
+    root: Path,
+    selection: Selection,
+    agents_dir: Path,
+    *,
+    check: bool,
+    personal: bool,
+    packs: Sequence[str],
+    skills: Sequence[str],
+    remove_packs: Sequence[str],
+    remove_skills: Sequence[str],
+) -> Result:
+    """A team or private manifest plus local Copilot links. Keep all personal links invisible
+    to Git and leave organization-managed Copilot servers in their machine scope."""
+    tracked = tracked_paths(root) if (root / ".git").exists() else None
+    if tracked and sparse(root):
+        raise ValueError(
+            f"{root} is a sparse checkout; local Copilot skills need a complete checkout"
+        )
+    sync = partial(
+        sync_project_packs,
+        root,
+        selection.packs,
+        agents_dir=agents_dir,
+        skills=selection.skills,
+        tracked=tracked,
+        copilot_only=True,
+    )
+    probe = Result(root)
+    exclude = None
+    ignored = None
+    if (root / ".git").is_dir():
+        links: set[Path] = set()
+        sync(result=Result(root), check=True, ignored=lambda paths: set(paths), owned_paths=links)
+        patterns = exclude_patterns(root, links, False, probe)
+        exclude = plan_exclude(root, patterns, copilot=True)
+        ignored = predicted_ignores(root, set() if exclude.damaged else listed_paths(patterns))
+    result = update_packs_only(
+        root,
+        check=check,
+        profile=PERSONAL if personal else PACKS_ONLY,
+        hosting=AZURE_DEVOPS,
+        add_packs=packs,
+        add_skills=skills,
+        remove_packs=remove_packs,
+        remove_skills=remove_skills,
+    )
+    result.errors.extend(probe.errors)
+    if tracked:
+        for link in _links_under_tracked_folders(root, tracked, agents_dir, copilot=True):
+            result.removed.append(link.relative_to(root).as_posix())
+            if not check:
+                link.unlink()
+    if exclude:
+        apply_exclude(exclude, result, check=check)
+    sync(result=result, check=check, ignored=ignored, recheck=True)
+    return result
+
+
 def update_repository(
     root: Path,
     *,
@@ -508,7 +655,8 @@ def update_repository(
     copilot_mcp: Sequence[str] = (),
     remove_copilot_mcp: Sequence[str] = (),
     runner: Runner = SUBPROCESS,
-    agents_dir: Path = AGENTS_DIR,
+    agents_dir: Path | None = None,
+    hosting: str | None = None,
     packs_only: bool = False,
     personal: bool = False,
     claude: ClaudeMcp | None = None,
@@ -522,23 +670,41 @@ def update_repository(
     for this user alone, changing nothing anyone else sees (see repo_template.personal);
     `claude` and `home` are where its Claude Code servers go, this machine's by default.
     """
-    _require_known_packs(packs, agents_dir)
-    require_skills(skills, agents_dir)
-    # every refusal before the first write (.mcp.json is written ahead of the manifest)
     manifest = preflight(
         root, packs_only=packs_only, personal=personal, add_packs=packs, add_skills=skills
     )
+    home = (home or Path.home()).expanduser().resolve()
+    azure = azure_baseline(manifest, hosting, home)
+    agents_dir = agents_dir or project_catalog(azure)
+    _require_known_packs(packs, agents_dir)
+    require_skills(skills, agents_dir)
+    personal = personal or manifest.get("profile") == PERSONAL
+    packs_only = packs_only or manifest.get("profile") == PACKS_ONLY
     copilot = Copilot.select(
-        manifest, enable=add_copilot, add=copilot_mcp, remove=remove_copilot_mcp
+        manifest,
+        enable=add_copilot or (azure and not (personal or packs_only)),
+        add=copilot_mcp,
+        remove=remove_copilot_mcp,
     )
     if copilot is not None:
-        if packs_only or personal or manifest.get("profile") in (PERSONAL, PACKS_ONLY):
+        if packs_only or personal:
             raise ValueError("--add-copilot requires the full Python/uv repository profile")
-        check_destinations(root.resolve())
+        check_destinations(root.resolve(), azure_devops=azure)
     selection = Selection.from_manifest(manifest).change(packs, skills, remove_packs, remove_skills)
     require_compatible(selection.packs, selection.skills, agents_dir)
-    if personal or manifest.get("profile") == PERSONAL:
-        home = (home or Path.home()).expanduser().resolve()
+    if azure and (packs_only or personal):
+        return _update_copilot_skills(
+            root.resolve(),
+            selection,
+            agents_dir,
+            check=check,
+            personal=personal,
+            packs=packs,
+            skills=skills,
+            remove_packs=remove_packs,
+            remove_skills=remove_skills,
+        )
+    if personal:
         return _update_personal(
             root.resolve(),
             manifest,
@@ -552,15 +718,19 @@ def update_repository(
             claude=claude,
             home=home,
         )
-    packs_only = packs_only or manifest.get("profile") == PACKS_ONLY
     wanted = selection.packs
     home = (home or Path.home()).expanduser().resolve()
-    mcp = _mcp(root.resolve(), wanted, agents_dir, manifest, home=home)
+    mcp = None if azure else _mcp(root.resolve(), wanted, agents_dir, manifest, home=home)
     plan = _plan_claude(root.resolve(), mcp, manifest, copilot)
     first = Result(root.resolve())
     if plan:  # .mcp.json first: the manifest written next records only what was written
         apply_project_mcp(root.resolve(), plan, first, check=check)
-    update = update_packs_only if packs_only else partial(update_project, copilot=copilot)
+    linked = _linked_skills(selection, agents_dir) if azure else []
+    update = (
+        partial(update_packs_only, hosting="github")
+        if packs_only
+        else partial(update_project, copilot=copilot, azure_devops=azure, linked_skills=linked)
+    )
     result = update(
         root,
         check=check,
@@ -575,13 +745,30 @@ def update_repository(
         result.errors.extend(mcp.errors)
     _sync_codex(result.root, mcp, result, check=check)
     _sync_machine_servers(result.root, mcp, result, check=check, claude=claude, home=home)
+    azure_git = azure and (result.root / ".git").exists()
+    planned_ignores = None
+    if azure_git and check and ".gitignore" in result.created + result.updated:
+        planned_ignores = predicted_ignores(
+            result.root, {f".github/skills/{name}" for name in linked}
+        )
     sync_project_packs(
-        result.root, wanted, result, check=check, agents_dir=agents_dir, skills=selection.skills
+        result.root,
+        wanted,
+        result,
+        check=check,
+        agents_dir=agents_dir,
+        skills=selection.skills,
+        copilot_only=azure,
+        ignored=planned_ignores,
+        tracked=tracked_paths(result.root) if azure_git else None,
+        recheck=azure,
     )
     if packs_only:
         return result
     if hooks:
-        _reconcile_hooks(result.root, result, runner, check=check)
+        _reconcile_hooks(
+            result.root, result, runner, check=check, azure_devops=azure, manifest=manifest
+        )
     if lock:
         _reconcile_lock(result.root, result, runner, check=check)
     return result
