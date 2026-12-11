@@ -15,8 +15,10 @@ agents (Claude Code, Codex, and Copilot) find what they need and do their best w
    implementation, code review, LangChain/LangGraph, evals and more. One command links them
    into Claude Code and Codex, or installs the Copilot selection for Azure DevOps.
 
-For everyday commands, use the [quick cheat sheet](CHEAT_SHEET.md). For first-time setup and
-detailed update steps, see [the machine and repository guide](HOW_TO_UPDATE_MACHINE_AND_ITS_REPOS.md).
+**Already set up?** Run `repo-template globals --list roles` to see the eight professional roles.
+The [everyday checklist](QUICK_LIST.md) walks through previewing two roles and adding their
+skills to a project. Use the [cheat sheet](CHEAT_SHEET.md) for command lookup or the
+[machine and repository guide](HOW_TO_UPDATE_MACHINE_AND_ITS_REPOS.md) for first-time setup.
 
 ## Why this exists
 
@@ -35,16 +37,20 @@ AI agents are only as good as the repository they land in and the workflows they
   `repo-template update` keeps bringing repositories forward, and because it records what it
   generated, it never overwrites a change you made.
 - **Skills drift between machines.** Hand-copying `~/.claude/skills` leaves every laptop slightly
-  different. Here the catalog is a Git repository: `git pull && repo-template globals` makes
-  machines identical, while credentials, history and caches stay local.
+  different. Updating the standards checkout and running `repo-template globals` refreshes
+  the catalog for the selected machine profile. Credentials, history and caches stay local.
 
 ## How it works
+
+A machine profile chooses client setup and hosting defaults. A professional role previews skills
+for a task on either machine profile. Project adoption records the packs and skills you choose.
 
 ```mermaid
 flowchart LR
   subgraph S["Standards repository (this repo)"]
     T["Project baseline<br/>src/repo_template/templates.py"]
     K["Skill catalog<br/>.agents/skills/ (global)<br/>.agents/packs/ (packs)"]
+    R["Professional roles<br/>.agents/professional-roles.json"]
     C["Portable settings<br/>.agents/claude-settings.json"]
   end
   T -- "repo-template new / update" --> P1["my-service/"]
@@ -53,6 +59,8 @@ flowchart LR
   C -- "repo-template globals (merge)" --> H2["~/.claude/settings.json"]
   H --> A["Claude Code and Codex,<br/>in every repository"]
   H2 --> A
+  K -- "Copilot machine setup" --> CP["Personal Copilot skills"]
+  R -- "repo-template globals --list roles" --> V["Read-only skill preview"]
 ```
 
 ### Who owns each generated file
@@ -533,8 +541,8 @@ repo-template globals --list --json                # machine-readable catalog
 repo-template update . --select                    # terminal picker, preview, then confirm
 ```
 
-Listing reads the local standards catalog and changes nothing. Update the machine with
-`globals` first so repository selections use that catalog through `~/.agents`.
+Listing reads the local standards catalog and changes nothing. Complete setup for your
+machine profile before applying project selections.
 The picker starts with existing choices. Toggle numbers or `pack:NAME` / `skill:NAME`, use
 `packs`, `skills`, `all` or `/search` to browse, then `done` to preview the complete update.
 `q`, EOF or Ctrl-C cancels before any writes; the final confirmation defaults to no.
@@ -558,14 +566,17 @@ skills still supplied by a selected pack. Project-owned files and links are pres
 For first adoption, add `--packs-only` or `--personal` to the picker or scripted update as
 appropriate. Later runs remember the profile. The picker previews baseline changes too for a
 full-baseline repository; it is not a skills-only update mode. `--select` needs a terminal and
-cannot be combined with `--no-input`. New manifests use version 0.6.0; older CLIs refuse them
-so they cannot silently discard individual selections.
+cannot be combined with `--no-input`. The manifest records the CLI version that wrote it. A CLI
+older than that recorded version asks you to update before it can write the project.
 
 ### Professional role recipes
 
 Browse the professional roles with `repo-template globals --list roles`. Combine them in one
 read-only preview with `repo-template globals --list roles --role ai-solutions-architect --role researcher`.
-Add `--repo .` to show existing explicit selections alongside those role contributions.
+The combined line beginning `skill:source-driven-development <-` shows that both roles
+supply that skill. Add `--repo .` from your project root to include its explicit selections.
+Saving a project choice uses the existing `--pack` or `--skill` flags. See the
+[worked walkthrough](HOW_TO_UPDATE_MACHINE_AND_ITS_REPOS.md#apply-a-professional-role-recipe).
 
 The opt-in `enterprise-architecture` pack groups `architecture-designer` and
 `source-driven-development` for workload decisions and SDK compatibility checks.

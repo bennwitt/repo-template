@@ -1,6 +1,7 @@
 # How to update a machine and its repositories
 
-Already set up? The [quick cheat sheet](CHEAT_SHEET.md) has the everyday commands.
+Already set up? Use the [everyday checklist](QUICK_LIST.md) for a first role preview and the
+[cheat sheet](CHEAT_SHEET.md) for command lookup.
 
 1. [Set up or update the machine](#1-set-up-or-update-the-machine): one script, on macOS or Linux.
 2. [Update or adopt a repository](#2-update-or-adopt-a-repository): one question decides what
@@ -390,11 +391,30 @@ and researcher roles would contribute to an adopted checkout, run this there:
 repo-template globals --list roles --role ai-solutions-architect --role researcher --repo .
 ```
 
-The preview reports the target clients and each skill’s sources. Roles contribute skills only.
+Look for `architecture-designer` from the architect role and `source-driven-development`
+from both roles. Any existing project choices have an explicit source label. This is a
+read-only preview on both machine profiles.
 
-Use existing pack and individual skill selections on the repository's recorded host.
-The [professional role guide](docs/professional-roles.md) shows the private and shared
-adoption choices for an Azure architecture review and how to verify the result.
+To use both skills in an **already adopted project**, select the catalog pack
+`enterprise-architecture`. It supplies exactly those two skills and has no MCP servers.
+
+```bash
+repo-template check . --pack enterprise-architecture
+```
+
+A preview that proposes changes exits with code 1. Read its output before proceeding.
+A full Python/uv adoption can include baseline updates. If the
+preview matches what you want, apply it and verify:
+
+```bash
+repo-template update . --pack enterprise-architecture
+repo-template check .
+```
+
+A clean final check prints `Standards are current.` Start a fresh agent session in the project
+if needed, then try: “Use architecture-designer to compare two designs for searching our
+document library. What evidence would help us choose?” For a first-time setup in someone
+else’s repository, use the [personal adoption example](docs/professional-roles.md#review-an-azure-document-search-proposal).
 
 ### Browse and select packs or individual skills
 
@@ -406,8 +426,8 @@ repo-template globals --list --json                # machine-readable catalog
 repo-template update . --select                    # terminal picker, preview, then confirm
 ```
 
-Listing reads the local standards catalog and changes nothing. Update the machine with
-`globals` first so repository selections use that catalog through `~/.agents`.
+Listing reads the local standards catalog and changes nothing. Complete setup for your
+machine profile before applying project selections.
 The picker starts with existing choices. Toggle numbers or `pack:NAME` / `skill:NAME`, use
 `packs`, `skills`, `all` or `/search` to browse, then `done` to preview the complete update.
 `q`, EOF or Ctrl-C cancels before any writes; the final confirmation defaults to no.
@@ -436,8 +456,8 @@ skills still supplied by a selected pack. Project-owned files and links are pres
 For first adoption, add `--packs-only` or `--personal` to the picker or scripted update as
 appropriate. Later runs remember the profile. The picker previews baseline changes too for a
 full-baseline repository; it is not a skills-only update mode. `--select` needs a terminal and
-cannot be combined with `--no-input`. New manifests use version 0.6.0; older CLIs refuse them
-so they cannot silently discard individual selections.
+cannot be combined with `--no-input`. The manifest records the CLI version that wrote it. A CLI
+older than that recorded version asks you to update before it can write the project.
 
 For Cloudflare's audit workflow, add `security` with `repo-template update <repo> --pack security`
 (repositories already using that pack get it on their next `update`). Invoke `/security-audit`

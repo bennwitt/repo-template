@@ -24,6 +24,7 @@ DOCS = [
     "CHANGELOG.md",
     ".agents/skills/repo-template/SKILL.md",
     "CHEAT_SHEET.md",
+    "QUICK_LIST.md",
     "docs/agents/workflow.md",
     "docs/skill-evaluation.md",
     "docs/professional-roles.md",

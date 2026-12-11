@@ -7,19 +7,21 @@ packs and individual skills you need from each row.
 
 ## Preview roles together
 
-From the development checkout, list the catalog or preview a combination:
+With the installed CLI, list the available roles or preview a combination from your project:
 
 ```bash
-uv run repo-template globals --standards-root . --list roles
-uv run repo-template globals --standards-root . --list roles --role ai-solutions-architect --role researcher
+repo-template globals --list roles
+repo-template globals --list roles --role ai-solutions-architect --role researcher
 ```
 
 The second command shows two distinct skills. The architect role supplies
 `architecture-designer` through the `enterprise-architecture` pack. Both roles supply
-`source-driven-development`, so its line lists both origins. Adding the same role twice
+`source-driven-development`. Its combined result line (`<-`) lists both origins. Adding the same role twice
 produces the same preview. Use `--repo <path>` to include the checkout’s explicitly selected
 packs and skills from its team or personal manifest. Add `--json` for the requested roles,
-target client names, catalog definitions and skill origins.
+target client names, catalog definitions and skill origins. When developing repo-template
+itself, run `uv run repo-template globals --standards-root . --list roles` from the root of the
+standards checkout to inspect the version under development.
 
 The preview reads the local catalog and describes the current definitions. Run it for a
 different combination to see what would remain. Both profiles support the portable skills.
