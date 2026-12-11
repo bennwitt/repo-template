@@ -127,6 +127,13 @@
       "review-feedback"
     ]
   },
+  "enterprise-architecture": {
+    "description": "Architecture decisions and version-sensitive SDK reviews using workload constraints, alternatives and primary sources.",
+    "skills": [
+      "architecture-designer",
+      "source-driven-development"
+    ]
+  },
   "fastapi": {
     "description": "FastAPI services for agents: tests, lifespan, auth, CORS, Open WebUI tool servers, and an OpenAI-compatible chat endpoint in front of a graph.",
     "skills": [

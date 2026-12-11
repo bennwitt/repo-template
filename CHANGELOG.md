@@ -71,6 +71,14 @@ Document the end-to-end update process for keeping the standards machine checkou
 
 ## Unreleased
 
+- Added a read-only professional role catalog and a preview that explains overlapping skills
+  across roles and existing project selections. Use `repo-template globals --list roles`.
+
+- Added worked exercises for process discovery, stakeholder updates and assistant pilot release decisions to the professional role guide.
+
+- Added the opt-in `enterprise-architecture` pack for design and SDK decisions. Documented
+  an Azure review worksheet and composable role recipes for both machine profiles.
+
 - Added Azure Repos hosting to `new`, `check` and `update`. Copilot/Azure machines default
   to a Python/uv baseline with Azure Pipelines test publishing, scheduled dependency review,
   a native PR template, a pre-commit hook and a first-PR guide. Existing repositories can

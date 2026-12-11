@@ -55,6 +55,7 @@ blob-report/
 /.agents/*
 !/.agents/.skill-lock.json
 !/.agents/skill-packs.json
+!/.agents/professional-roles.json
 !/.agents/mcp-servers.json
 !/.agents/mcp-development.json
 !/.agents/machine-tools.json

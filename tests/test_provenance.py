@@ -947,3 +947,17 @@ def test_additional_sources_need_license_integrity_and_appear_in_notices(tmp_pat
     assert "skills/second" in notices and "adapted" in notices
     license_file.write_text("Changed license")
     assert any("isn't the upstream text" in error for error in _errors(root))
+
+
+def test_catalog_integrity_reports_invalid_role_members_alongside_skill_drift(
+    tmp_path: Path,
+) -> None:
+    root = _catalog(tmp_path / "c", {"SKILL.md": SKILL})
+    (root / ".agents/professional-roles.json").write_text(
+        '{"analyst": {"description": "Review a brief", "individual_skills": ["s"]}}'
+    )
+    (root / ".agents/skills/s/SKILL.md").write_text(SKILL + "Drift\n")
+    problems, unsafe = integrity(root, skill_names(root))
+    assert any("role:analyst" in issue and "global skill" in issue for issue in problems)
+    assert any("s: differs from" in issue for issue in problems)
+    assert "s" in unsafe

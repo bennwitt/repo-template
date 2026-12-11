@@ -36,7 +36,13 @@ from repo_template.repository import (
     update_repository,
 )
 from repo_template.resolve import TerminalPrompt, resolve_conflicts, visible
-from repo_template.scaffold import manifest_version, normalize_project_name, read_manifest
+from repo_template.roles import show_roles
+from repo_template.scaffold import (
+    manifest_version,
+    normalize_project_name,
+    preflight,
+    read_manifest,
+)
 from repo_template.selection import Selection
 from repo_template.standards import (
     MACHINE_PROFILES,
@@ -250,8 +256,15 @@ def _parser() -> argparse.ArgumentParser:
         "--list",
         nargs="?",
         const="all",
-        choices=("all", "packs", "skills"),
+        choices=("all", "packs", "skills", "roles"),
         help="list the local catalog without changing the machine",
+    )
+    globals_parser.add_argument(
+        "--role",
+        action="append",
+        default=[],
+        metavar="ID",
+        help="with --list roles: preview a professional role; repeat to compose roles",
     )
     globals_parser.add_argument("--json", action="store_true", help="emit machine-readable output")
     globals_parser.add_argument(
@@ -745,25 +758,35 @@ def _globals(args: argparse.Namespace) -> int:
     root = find_standards_root(args.standards_root)
     if args.list:
         selection = Selection()
-        copilot = None
         manifest = {}
         if args.repo is not None:
             if not args.repo.is_dir():
                 raise ValueError(f"repository directory does not exist: {args.repo}")
-            manifest = read_manifest(args.repo.resolve())
+            if args.list == "roles":
+                manifest = preflight(args.repo, packs_only=False, add_packs=())
+            else:
+                manifest = read_manifest(args.repo.resolve())
             selection = Selection.from_manifest(manifest)
-            copilot = Copilot.select(manifest)
         azure = (
             azure_baseline(manifest, None, Path.home())
             if manifest and args.machine_profile is None
             else machine_profile(Path.home(), args.machine_profile) == "copilot-azure-devops"
         )
+        if args.list == "roles":
+            show_roles(
+                root / ".agents",
+                args.role,
+                selection,
+                json_output=args.json,
+                profile="copilot-azure-devops" if azure else "claude-codex-github",
+            )
+            return 0
         catalog_view.show_catalog(
             root / ".agents",
             args.list,
             selection,
             json_output=args.json,
-            copilot=copilot,
+            copilot=Copilot.select(manifest) if args.repo is not None else None,
             copilot_only=azure,
         )
         return 0
@@ -825,6 +848,8 @@ def main(argv: list[str] | None = None) -> int:
             parser.error("plugin and write activation options need globals or globals --check")
         if args.machine_profile and (args.upstream or args.upgrade):
             parser.error("--machine-profile works with globals, globals --list or globals --check")
+        if args.role and args.list != "roles":
+            parser.error("--role works only with --list roles")
         if args.repo is not None and not args.list:
             parser.error("--repo works only with --list")
         if args.json and not (args.list or args.upstream or args.upgrade):

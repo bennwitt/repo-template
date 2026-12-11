@@ -381,6 +381,21 @@ Avoid recursively formatting `.agents` or `.claude` links: these resolve into th
 `globals --upstream` reports development-package drift; review and test it rather than running an
 application-wide SDK upgrade. Inspector 2.12 needs Node >=22.19; the fixture uses Node 22.22.0.
 
+### Apply a professional role recipe
+
+List the available roles with `repo-template globals --list roles`. To see what the architect
+and researcher roles would contribute to an adopted checkout, run this there:
+
+```bash
+repo-template globals --list roles --role ai-solutions-architect --role researcher --repo .
+```
+
+The preview reports the target clients and each skill’s sources. Roles contribute skills only.
+
+Use existing pack and individual skill selections on the repository's recorded host.
+The [professional role guide](docs/professional-roles.md) shows the private and shared
+adoption choices for an Azure architecture review and how to verify the result.
+
 ### Browse and select packs or individual skills
 
 ```bash

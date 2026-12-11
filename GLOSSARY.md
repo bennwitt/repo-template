@@ -12,6 +12,11 @@ The client and hosting combination selected by machine setup. `claude-codex-gith
 Claude Code and Codex globals. `copilot-azure-devops` installs personal Copilot skills and
 MCP servers for Azure DevOps work. Repository adoption profiles govern project files.
 
+**Professional role profile**:
+An optional combination of catalog packs and individual skills for a professional outcome.
+The read-only role preview expands those references into project skills and reports every
+origin. A professional role grants no permission to access a service.
+
 **Repository host**:
 The service that hosts the project's Git repository. For full Python/uv adoption,
 `--hosting github` selects the GitHub baseline (manifest profile `python-uv`).
