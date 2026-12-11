@@ -26,14 +26,26 @@ DOCS = [
     "CHEAT_SHEET.md",
     "docs/agents/workflow.md",
     "docs/skill-evaluation.md",
+    "docs/professional-roles.md",
+    "docs/adr/0001-professional-role-selection.md",
+    "docs/evaluations/azure-architecture-review.md",
+    "docs/evaluations/process-discovery.md",
+    "docs/evaluations/stakeholder-updates.md",
+    "docs/evaluations/assistant-pilot-readiness.md",
+    "docs/plans/ai-solutions-architect-capability-expansion-plan.md",
+    "docs/plans/professional-workbench-inventory.md",
     "docs/evaluations/addy.md",
     "docs/evaluations/pocock.md",
     "docs/evaluations/behavior.md",
     "docs/evaluations/superpowers.md",
     "docs/evaluations/github.md",
 ]
-# Historical evaluations and the changelog retain the versions/commands they inspected.
-CURRENT = [doc for doc in DOCS if doc != "CHANGELOG.md" and not doc.startswith("docs/evaluations/")]
+# Evaluations, dated plans and the changelog retain the versions/commands they inspected.
+CURRENT = [
+    doc
+    for doc in DOCS
+    if doc != "CHANGELOG.md" and not doc.startswith(("docs/evaluations/", "docs/plans/"))
+]
 SCRIPT = ROOT / "setup-machine.sh"
 FLAG = re.compile(r"(?<![\w-])--[a-z][a-z-]*")
 LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")

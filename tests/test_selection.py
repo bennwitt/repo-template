@@ -434,3 +434,272 @@ def test_catalog_terminal_text_escapes_controls_but_json_retains_data(
     catalog_view.show_catalog(catalog, "skills", Selection(), json_output=True)
     listing = json.loads(capsys.readouterr().out)
     assert next(e for e in listing["entries"] if e["name"] == "one")["description"] == description
+
+
+@pytest.mark.parametrize(
+    ("machine", "folders"),
+    [
+        ("claude-codex-github", [".claude/skills", ".agents/skills"]),
+        ("copilot-azure-devops", [".github/skills"]),
+    ],
+)
+def test_personal_architecture_recipe_is_private_and_offline(
+    tmp_path, monkeypatch, machine, folders
+):
+    root = repo(tmp_path / "project")
+    (root / ".gitignore").unlink()
+    home = tmp_path / "home"
+    marker = home / ".repo-template/machine-profile"
+    marker.parent.mkdir(parents=True)
+    marker.write_text(machine)
+    monkeypatch.setenv("HOME", str(home))
+    agents = Path(__file__).resolve().parents[1] / ".agents"
+    options = dict(agents_dir=agents, home=home)
+    status = git(root, "status", "--porcelain")
+    before = snapshot(root)
+    recipe = dict(personal=True, packs=["enterprise-architecture"], skills=["hybrid-search"])
+    preview = update_repository(root, check=True, **recipe, **options)
+    assert preview.created and snapshot(root) == before
+    applied = update_repository(root, **recipe, **options)
+    assert not applied.errors and not applied.preserved
+    for folder in folders:
+        for name in ("architecture-designer", "source-driven-development", "hybrid-search"):
+            assert (root / folder / name / "SKILL.md").samefile(
+                agents / "packs" / name / "SKILL.md"
+            )
+    assert git(root, "status", "--porcelain") == status
+    assert not (root / ".mcp.json").exists()
+    assert not (root / ".codex/config.toml").exists()
+    assert not update_repository(root, check=True, **options).needs_attention
+
+
+def test_browse_professional_roles_in_selected_catalog(
+    catalog: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    (catalog / "skill-sources.json").write_text("{}")
+    (catalog / "professional-roles.json").write_text(
+        json.dumps({"analyst": {"description": "Investigate intake", "skill_packs": ["tools"]}})
+    )
+    assert cli.main(["globals", "--list", "roles", "--standards-root", str(catalog.parent)]) == 0
+    assert "role:analyst" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("machine", ["claude-codex-github", "copilot-azure-devops"])
+def test_role_preview_combines_sources_without_changing_home_or_checkout(
+    catalog: Path, tmp_path: Path, capsys: pytest.CaptureFixture[str], machine: str
+) -> None:
+    (catalog / "skill-sources.json").write_text("{}")
+    (catalog / "professional-roles.json").write_text(
+        json.dumps(
+            {
+                "builder": {"description": "Build", "skill_packs": ["tools"]},
+                "reviewer": {"description": "Review", "individual_skills": ["two"]},
+                "writer": {"description": "Write from notes"},
+            }
+        )
+    )
+    project = repo(tmp_path / "project")
+    (project / ".git/repo-template.json").write_text(
+        json.dumps(
+            {
+                "profile": "personal",
+                "skill_packs": ["shared"],
+                "individual_skills": ["one"],
+            }
+        )
+    )
+    cmd = [
+        "globals",
+        "--list",
+        "roles",
+        "--json",
+        "--standards-root",
+        str(catalog.parent),
+        "--machine-profile",
+        machine,
+        "--repo",
+        str(project),
+    ]
+    before = snapshot(tmp_path)
+    assert cli.main([*cmd, "--role", "reviewer", "--role", "builder", "--role", "builder"]) == 0
+    result = json.loads(capsys.readouterr().out)
+    assert result["profile"] == machine
+    assert result["requested_roles"] == ["builder", "reviewer"]
+    assert result["skills"] == {
+        "one": ["explicit skill:one", "role:builder / pack:tools"],
+        "two": ["explicit pack:shared", "role:builder / pack:tools", "role:reviewer"],
+    }
+    assert cli.main([*cmd, "--role", "writer"]) == 0
+    assert json.loads(capsys.readouterr().out)["skills"] == {
+        "one": ["explicit skill:one"],
+        "two": ["explicit pack:shared"],
+    }
+    assert snapshot(tmp_path) == before
+
+
+@pytest.mark.parametrize(
+    ("raw", "error"),
+    [
+        ('{"writer":{"description":"One"},"writer":{"description":"Two"}}', "duplicate"),
+        ('{"writer":{"description":"Draft","roles":["other"]}}', "roles"),
+        ('{"writer":{"description":"Draft","individual_skills":["core"]}}', "global skill"),
+        ('{"writer":{"description":"Draft","skill_packs":["absent"]}}', "absent"),
+        ('{"writer":{"description":"Draft","individual_skills":"one"}}', "list"),
+        ('{"writer":[]}', "writer"),
+        ("[]", "object"),
+    ],
+)
+def test_browsing_roles_validates_the_whole_catalog(
+    catalog: Path, capsys: pytest.CaptureFixture[str], raw: str, error: str
+) -> None:
+    (catalog / "skill-sources.json").write_text("{}")
+    (catalog / "professional-roles.json").write_text(raw)
+    assert cli.main(["globals", "--list", "roles", "--standards-root", str(catalog.parent)]) == 1
+    assert error in capsys.readouterr().err
+
+
+def test_role_conflict_names_both_sources_and_reloads_changed_members(
+    catalog: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    (catalog / "skill-sources.json").write_text("{}")
+    (catalog / "skill-packs.json").write_text(
+        json.dumps(
+            {
+                "left": {"skills": ["one"], "excludes": ["right"]},
+                "right": {"skills": ["two"]},
+            }
+        )
+    )
+    path = catalog / "professional-roles.json"
+    definitions = {
+        "owner": {"description": "Owner", "skill_packs": ["left"]},
+        "editor": {"description": "Editor", "individual_skills": ["two"]},
+    }
+    path.write_text(json.dumps(definitions))
+    args = [
+        "globals",
+        "--list",
+        "roles",
+        "--role",
+        "owner",
+        "--role",
+        "editor",
+        "--json",
+        "--standards-root",
+        str(catalog.parent),
+    ]
+    assert cli.main(args) == 1
+    error = capsys.readouterr().err
+    assert all(s in error for s in ["left", "right", "role:owner", "role:editor"])
+    definitions["editor"]["individual_skills"] = ["one"]
+    path.write_text(json.dumps(definitions))
+    assert cli.main(args) == 0
+    assert json.loads(capsys.readouterr().out)["skills"] == {
+        "one": ["role:editor", "role:owner / pack:left"]
+    }
+
+
+def test_role_selector_requires_read_only_mode(catalog: Path) -> None:
+    before = snapshot(catalog.parent)
+    with pytest.raises(SystemExit) as rejected:
+        cli.main(["globals", "--standards-root", str(catalog.parent), "--role", "builder"])
+    assert rejected.value.code == 2
+    assert snapshot(catalog.parent) == before
+
+
+def test_shipped_roles_compose_against_the_real_catalog(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    home = tmp_path / "home"
+    home.mkdir()
+    monkeypatch.setenv("HOME", str(home))
+    root = Path(__file__).resolve().parents[1]
+    args = ["globals", "--list", "roles", "--standards-root", str(root), "--json"]
+    assert cli.main(args) == 0
+    catalog = json.loads(capsys.readouterr().out)
+    assert set(catalog["roles"]) == {
+        "ai-engineer",
+        "ai-solutions-architect",
+        "business-analyst",
+        "continuous-learning",
+        "professional-productivity",
+        "researcher",
+        "software-engineer",
+        "technical-leader",
+    }
+    assert catalog["requested_roles"] == [] and catalog["skills"] == {}
+    assert cli.main([*args, "--role", "researcher", "--role", "ai-solutions-architect"]) == 0
+    assert json.loads(capsys.readouterr().out)["skills"] == {
+        "architecture-designer": ["role:ai-solutions-architect / pack:enterprise-architecture"],
+        "source-driven-development": [
+            "role:ai-solutions-architect / pack:enterprise-architecture",
+            "role:researcher",
+        ],
+    }
+    assert cli.main([*args, "--role", "unavailable"]) == 1
+    assert "unknown professional role 'unavailable'" in capsys.readouterr().err
+    assert list(home.iterdir()) == []
+
+
+def test_role_preview_detects_exclusions_through_shared_pack_members(
+    catalog: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    (catalog / "skill-sources.json").write_text("{}")
+    (catalog / "skill-packs.json").write_text(
+        json.dumps(
+            {
+                "left": {"skills": ["one"], "excludes": ["right"]},
+                "right": {"skills": ["two"]},
+                "bridge": {"skills": ["two"]},
+            }
+        )
+    )
+    (catalog / "professional-roles.json").write_text(
+        json.dumps(
+            {
+                "analyst": {"description": "Analyze", "skill_packs": ["left"]},
+                "builder": {"description": "Build", "skill_packs": ["bridge"]},
+            }
+        )
+    )
+    args = [
+        "globals",
+        "--standards-root",
+        str(catalog.parent),
+        "--list",
+        "roles",
+        "--role",
+        "analyst",
+        "--role",
+        "builder",
+    ]
+    assert cli.main(args) == 1
+    error = capsys.readouterr().err
+    assert all(name in error for name in ["role:analyst", "role:builder", "left", "bridge", "two"])
+
+
+def test_role_preview_refuses_ambiguous_repo_adoption(
+    catalog: Path, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    project = repo(tmp_path / "project")
+    (catalog / "skill-sources.json").write_text("{}")
+    (catalog / "professional-roles.json").write_text("{}")
+    (project / ".git/repo-template.json").write_text('{"profile": "personal"}')
+    (project / ".repo-template.json").write_text('{"profile": "packs-only"}')
+    before = snapshot(project)
+    assert (
+        cli.main(
+            [
+                "globals",
+                "--standards-root",
+                str(catalog.parent),
+                "--list",
+                "roles",
+                "--repo",
+                str(project),
+            ]
+        )
+        == 1
+    )
+    assert "adopts this repository for everyone" in capsys.readouterr().err
+    assert snapshot(project) == before

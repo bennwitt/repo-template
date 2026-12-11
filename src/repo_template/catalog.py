@@ -489,6 +489,16 @@ def integrity(
         for skill in pack.get("skills", [])
         if isinstance(skill, str)
     }
+    # Older standards catalogs predate professional roles.
+    from repo_template.roles import ROLE_CATALOG, load_roles
+    from repo_template.standards import load_skill_packs
+
+    agents = root / ".agents"
+    if (agents / ROLE_CATALOG).exists():
+        try:
+            load_roles(agents, load_skill_packs(agents))
+        except (OSError, ValueError) as exc:
+            problems.add(None, str(exc))
     for name, why in placement(root, names, in_packs):
         problems.add(name, why)
     for name in names:

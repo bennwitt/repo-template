@@ -1,0 +1,33 @@
+{
+  "software-engineer": {
+    "description": "Build and verify a software change.",
+    "skill_packs": ["delivery"]
+  },
+  "ai-engineer": {
+    "description": "Design an agent workflow and evaluate its behavior.",
+    "skill_packs": ["agent-patterns"],
+    "individual_skills": ["skill-evaluation"]
+  },
+  "ai-solutions-architect": {
+    "description": "Review an architecture decision and its implementation evidence.",
+    "skill_packs": ["enterprise-architecture"]
+  },
+  "researcher": {
+    "description": "Check a technical claim against its versioned sources.",
+    "individual_skills": ["source-driven-development"]
+  },
+  "technical-leader": {
+    "description": "Review findings and decide whether a release is ready.",
+    "individual_skills": ["review-feedback", "shipping-and-launch"]
+  },
+  "business-analyst": {
+    "description": "Discover requirements and define acceptance criteria.",
+    "individual_skills": ["feature-forge"]
+  },
+  "professional-productivity": {
+    "description": "Draft decisions, commitments and open questions from supplied notes."
+  },
+  "continuous-learning": {
+    "description": "Practice a selected topic with a worked example and a held-out question."
+  }
+}

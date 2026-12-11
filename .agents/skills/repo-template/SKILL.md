@@ -264,6 +264,20 @@ extraction, entity resolution, `graph-rag` for retrieval design and its equal-bu
 evaluation); `taxonomy` for designing a controlled vocabulary or classifying content against
 one; `neo4j` when the graph lives in Neo4j.
 
+## Professional role recipes
+
+Browse the eight recipes with `repo-template globals --list roles`. Preview overlapping
+role skills and their origins with `repo-template globals --list roles --role ai-solutions-architect --role researcher`.
+Add `--repo .` to include the checkout's explicit packs and skills. For an empty role, use the
+supplied-input exercise from the role guide. This preview is read-only.
+
+Select the `enterprise-architecture` pack for architecture decisions and version-sensitive SDK
+checks. It groups the existing `architecture-designer` and `source-driven-development` skills.
+For a workload decision alone, use `--skill architecture-designer`. Add `--skill hybrid-search`
+when retrieval design is in scope. Preview with `check`, apply the same selectors with `update`,
+then check again. Use personal adoption for private choices in a team checkout. The standards
+repository's `docs/professional-roles.md` contains the Azure review worksheet and client mapping.
+
 ## New repositories
 
 `repo-template new <name> --parent <dir> --description "<one line>"`, plus `--pack <name>` for
