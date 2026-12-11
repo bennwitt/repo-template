@@ -74,11 +74,13 @@ Revise and re-run on fresh items. Done when the disagreements that remain are ab
 
 Publish the scheme as data, versioned with the code that reads it. SKOS is the standard encoding and maps one to one onto the fields above; the mapping, a worked example, and the integrity rules are in [references/skos.md](references/skos.md).
 
+From the skill directory, run the bundled [document types example](references/document-types.ttl). uv installs RDFLib in the script environment on first use. Replace the example path with the path to your own Turtle file when ready.
+
 ```bash
-uv run scripts/skos_check.py taxonomy.ttl
+uv run scripts/skos_check.py references/document-types.ttl
 ```
 
-The script reports missing or duplicate preferred labels, labels claimed by two concepts, broken or cyclic broader links, orphans, and concepts outside any scheme. Errors exit 1, so it can gate a merge.
+The example prints `3 concepts, 0 errors, 0 warnings`. The script reports missing or duplicate preferred labels, labels claimed by two concepts, broken or cyclic broader links, orphans, and concepts outside any scheme. Errors exit 1, so it can gate a merge.
 
 A JSON or YAML file is a fine working format for a small flat list. Keep the same fields and keep identifiers separate from labels.
 

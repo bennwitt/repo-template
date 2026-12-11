@@ -24,6 +24,7 @@ dev = [
     "pytest-cov>=7.0",
     "hypothesis==6.168.3",
     "shellcheck-py==0.11.0.1",
+    "rdflib>=7",
 ]
 
 [tool.pytest.ini_options]

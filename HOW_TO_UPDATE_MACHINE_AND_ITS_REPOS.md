@@ -367,6 +367,14 @@ requires manual comparison and merge; `--upgrade` never overwrites local adaptat
 skills and reasons are recorded in `.agents/skill-sources.json`; revisit them deliberately when
 requirements change. No machine setup or deployment is implied by a readiness review.
 
+### Verify the taxonomy checker
+
+After updating the standards checkout, run the [bundled taxonomy example](README.md#try-the-taxonomy-checker)
+from its root. In a project that has selected `taxonomy-design`, you can also run
+`uv run scripts/skos_check.py references/document-types.ttl` from the installed skill directory.
+uv fetches the script's RDFLib dependency on first use. The sample should print
+`3 concepts, 0 errors, 0 warnings`.
+
 ### MCP development updates
 
 Follow the [MCP development baseline](README.md#mcp-development-baseline) and its locked fixtures.

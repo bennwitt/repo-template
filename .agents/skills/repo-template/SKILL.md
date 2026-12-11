@@ -262,7 +262,9 @@ path) and `the-fool` stress-tests it.
 `knowledge-graph` is for building a graph from documents and retrieving over it (schema,
 extraction, entity resolution, `graph-rag` for retrieval design and its equal-budget
 evaluation); `taxonomy` for designing a controlled vocabulary or classifying content against
-one; `neo4j` when the graph lives in Neo4j.
+one; `neo4j` when the graph lives in Neo4j. To verify a selected `taxonomy-design` skill, run
+`uv run scripts/skos_check.py references/document-types.ttl` from its directory.
+The bundled example should report three concepts and zero issues.
 
 ## Professional role recipes
 

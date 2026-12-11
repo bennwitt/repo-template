@@ -71,6 +71,9 @@ Document the end-to-end update process for keeping the standards machine checkou
 
 ## Unreleased
 
+- The development install now includes RDFLib and always tests the taxonomy checker.
+  The `taxonomy-design` skill ships a runnable document-type example.
+
 - Added a read-only professional role catalog and a preview that explains overlapping skills
   across roles and existing project selections. Use `repo-template globals --list roles`.
 

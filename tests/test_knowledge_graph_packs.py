@@ -7,8 +7,6 @@ import subprocess
 import sys
 from pathlib import Path
 
-import pytest
-
 from repo_template.model import Result
 from repo_template.standards import load_skill_packs, sync_project_packs
 
@@ -25,6 +23,7 @@ LOCAL = {
         "scripts/retrieval_ablation.py",
     ),
     "taxonomy-design": (
+        "references/document-types.ttl",
         "references/skos.md",
         "references/induction.md",
         "references/governance.md",
@@ -187,27 +186,22 @@ def test_label_scoring_counts_confusions_and_missing_predictions(tmp_path: Path)
     assert report["gold_none"] == 1 and report["predicted_none"] == 0
 
 
-def test_the_skos_example_in_the_reference_is_valid_turtle_the_checker_accepts() -> None:
-    rdflib = pytest.importorskip("rdflib")
-    import importlib.util
-    import re
+def test_skos_checker_accepts_the_example_and_reports_errors(tmp_path: Path) -> None:
+    script = "taxonomy-design/scripts/skos_check.py"
+    example = PACKS / "taxonomy-design/references/document-types.ttl"
+    valid = run(script, str(example))
+    assert valid.returncode == 0, valid.stderr
+    assert valid.stdout.strip() == "3 concepts, 0 errors, 0 warnings"
 
-    spec = importlib.util.spec_from_file_location(
-        "skos_check", PACKS / "taxonomy-design/scripts/skos_check.py"
-    )
-    assert spec and spec.loader
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    reference = (PACKS / "taxonomy-design/references/skos.md").read_text()
-    turtle = re.search(r"```turtle\n(@prefix skos.*?)```", reference, re.S)
-    assert turtle
-    graph = rdflib.Graph().parse(data=turtle.group(1), format="turtle")
-    assert module.check(graph) == []
-    broken = turtle.group(1) + (
-        'ex:c-0200 a skos:Concept ; skos:inScheme ex: ; skos:prefLabel "RFP responses"@en ;'
+    broken = tmp_path / "broken.ttl"
+    broken.write_text(
+        example.read_text()
+        + 'ex:c-0200 a skos:Concept ; skos:inScheme ex: ; skos:prefLabel "RFP responses"@en ;'
         ' skos:definition "x"@en ; skos:broader ex:c-0300 .\n'
         'ex:c-0300 a skos:Concept ; skos:inScheme ex: ; skos:prefLabel "Loop"@en ;'
         ' skos:definition "x"@en ; skos:broader ex:c-0200 .\n'
     )
-    rules = {i["rule"] for i in module.check(rdflib.Graph().parse(data=broken, format="turtle"))}
+    invalid = run(script, str(broken), "--json")
+    assert invalid.returncode == 1, invalid.stderr
+    rules = {issue["rule"] for issue in json.loads(invalid.stdout)["issues"]}
     assert {"duplicate-prefLabel", "broader-cycle"} <= rules

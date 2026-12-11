@@ -22,37 +22,7 @@ SKOS (Simple Knowledge Organization System, a W3C Recommendation since 2009) des
 
 ## Example
 
-```turtle
-@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
-@prefix dct:  <http://purl.org/dc/terms/> .
-@prefix owl:  <http://www.w3.org/2002/07/owl#> .
-@prefix ex:   <https://example.org/taxonomy/doc-type/> .
-
-ex: a skos:ConceptScheme ;
-    skos:prefLabel "Document types"@en ;
-    owl:versionInfo "2.1.0" ;
-    skos:hasTopConcept ex:c-0100 .
-
-ex:c-0100 a skos:Concept ;
-    skos:inScheme ex: ; skos:topConceptOf ex: ;
-    skos:prefLabel "Proposals"@en ;
-    skos:definition "Documents offering services to a named prospect in response to a request."@en .
-
-ex:c-0110 a skos:Concept ;
-    skos:inScheme ex: ; skos:broader ex:c-0100 ;
-    skos:prefLabel "RFP responses"@en ;
-    skos:altLabel "Bid responses"@en, "Tender responses"@en ;
-    skos:hiddenLabel "RFP reponses"@en ;
-    skos:definition "Proposals answering a formal request for proposal, section by section."@en ;
-    skos:scopeNote "Excludes unsolicited pitches; file those under Capability statements."@en .
-
-ex:c-0090 a skos:Concept ;
-    skos:inScheme ex: ;
-    skos:prefLabel "Bids"@en ;
-    owl:deprecated true ;
-    dct:isReplacedBy ex:c-0110 ;
-    skos:historyNote "Merged into RFP responses in 2.0.0."@en .
-```
+[Document types](document-types.ttl) is a complete Turtle file. It shows a top concept, a narrower concept with alternate labels, and a deprecated concept with a replacement.
 
 ## Integrity conditions worth enforcing
 

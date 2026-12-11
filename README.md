@@ -779,6 +779,17 @@ skills). `taxonomy` is for controlled vocabularies: `taxonomy-design` to build a
 `neo4j` holds Neo4j's own skills for Cypher, modeling, Graph Data Science, vector indexes and
 GraphRAG; no server comes with it.
 
+### Try the taxonomy checker
+
+From the root of this standards checkout, run the bundled example with the locked RDFLib dependency:
+
+```bash
+uv run --locked python .agents/packs/taxonomy-design/scripts/skos_check.py .agents/packs/taxonomy-design/references/document-types.ttl
+```
+
+Expect `3 concepts, 0 errors, 0 warnings`. Replace the final path with your own taxonomy
+in Turtle format (`.ttl`) and add `--json` for a machine-readable report.
+
 ### MCP servers: global and per pack
 
 GitHub is a global server for Claude Code and Codex, using
