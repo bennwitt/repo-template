@@ -86,10 +86,11 @@ repository's temporary-folder and machine-change rules below when exercising the
 - A change users can see goes into `CHANGELOG.md` (Unreleased) and into every document that
   shows it: `README.md`, `HOW_TO_UPDATE_MACHINE_AND_ITS_REPOS.md`, the `repo-template` skill, and
   `GLOSSARY.md` for a new term.
+  Keep the README focused on choosing a task. Put detailed steps in the linked guide.
 - Every skill is recorded and licensed: vendored ones in the lock (and byte-identical to it,
   except the frontmatter fields an override changes), local ones in
   `.agents/skill-sources.json`. Run `repo-template globals --standards-root .` after catalog
-  changes; it records overrides and, once the catalog is clean, regenerates the README catalog
+  changes; it records overrides and, once the catalog is clean, regenerates `SKILL_CATALOG.md`
   and notices.
 
 ## Safety invariants

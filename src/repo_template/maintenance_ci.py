@@ -18,7 +18,7 @@ from typing import Any
 BRANCH = "automation/catalog-maintenance"
 CHECKS = {"quality", "python-mcp", "typescript-mcp", "langchain-mcp", "legacy-langchain"}
 GENERATED = {
-    "README.md",
+    "SKILL_CATALOG.md",
     "CHANGELOG.md",
     "THIRD_PARTY_NOTICES.md",
     ".agents/.skill-lock.json",

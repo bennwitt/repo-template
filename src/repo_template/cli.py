@@ -10,6 +10,7 @@ from functools import partial
 from pathlib import Path
 
 from repo_template import __version__, catalog_view
+from repo_template.catalog import catalog_document
 from repo_template.copilot import SERVERS as COPILOT_SERVERS
 from repo_template.copilot import Copilot
 from repo_template.development import check_development
@@ -749,7 +750,8 @@ def _upgrade(root: Path, args: argparse.Namespace) -> int:
         if outcome.result.errors:
             print("Fix the errors above before committing.")
         print("Review with `git status` and `git diff`, then commit:")
-        print("  git add .agents README.md THIRD_PARTY_NOTICES.md CHANGELOG.md .claude/skills")
+        document = catalog_document(root).name
+        print(f"  git add .agents {document} THIRD_PARTY_NOTICES.md CHANGELOG.md .claude/skills")
         print(f"  git commit -m 'Upgrade skills: {', '.join(outcome.changed)}'")
     return outcome.exit_code
 

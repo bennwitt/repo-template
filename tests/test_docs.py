@@ -18,6 +18,13 @@ ROOT = Path(__file__).resolve().parents[1]
 GUIDE = "HOW_TO_UPDATE_MACHINE_AND_ITS_REPOS.md"
 DOCS = [
     "README.md",
+    "SKILL_CATALOG.md",
+    "docs/contributing.md",
+    "docs/engineering-workflows.md",
+    "docs/machine-settings.md",
+    "docs/mcp-servers.md",
+    "docs/project-baseline.md",
+    "docs/skill-packs.md",
     GUIDE,
     "AGENTS.md",
     "GLOSSARY.md",
@@ -208,7 +215,7 @@ def test_the_ignore_entries_the_docs_list_are_the_ones_globals_writes() -> None:
                 listed = set(re.findall(r"`(\.[\w-]+/)`", paragraph))
                 assert listed == written, f"{doc}: {sorted(listed)} in {paragraph[:80]!r}"
                 found += 1
-    assert found >= 2  # the README's global linking, and the guide's Appendix A
+    assert found >= 2  # the machine settings reference and the operator guide
 
 
 @pytest.mark.parametrize("doc", DOCS)

@@ -113,10 +113,10 @@ update also previews and applies baseline changes. Global skills are installed b
 Agents: review relevant skills before substantial implementation or when capabilities are
 missing. Use explicit selections with `check`, then the matching `update --no-input`, then
 `check .`; see the [agent workflow](docs/agents/workflow.md#equip-the-project-with-relevant-skills).
-For older repositories, merge the [AGENTS instruction](README.md#engineering-workflow) and guide
+For older repositories, merge the [AGENTS instruction](docs/engineering-workflows.md#equip-an-existing-project) and guide
 section manually; existing seed files are preserved.
 
-Available packs: [catalog](README.md#catalog-every-skill-where-it-applies-and-where-it-comes-from).
+Available packs: [catalog](SKILL_CATALOG.md#packs).
 In an adopted repository:
 
 ```bash
@@ -197,7 +197,7 @@ repo-template globals --check              # validate the resulting catalog and 
 Targeted alternatives: `repo-template globals --upgrade tdd wizard` for named skills,
 or `repo-template globals --upgrade mcp:shadcn` for an MCP server pin.
 After merging, other machines use **Update this machine** above.
-[Full upgrade workflow](README.md#add-update-or-remove-a-skill).
+[Full upgrade workflow](docs/contributing.md#add-update-or-remove-a-skill).
 
 ## Setup, help and quick fixes
 

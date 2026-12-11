@@ -35,6 +35,7 @@ from types import FrameType, TracebackType
 from typing import TYPE_CHECKING, Any, Protocol
 
 from repo_template.catalog import (
+    CATALOG_NAME,
     LICENSE_FILE,
     LICENSES_DIR,
     LOCK_NAME,
@@ -1018,7 +1019,14 @@ class Upgrade:
 UPGRADE_CHOICES: Options = (("a", "apply"), ("s", "skip"), ("q", "quit"))
 VIEW_CHOICE = ("v", "view the whole diff")
 REMOVE_CHOICES: Options = (("r", "remove it"), ("k", "keep it for now"), ("q", "quit"))
-DIRTY_PATHS = (".agents", ".claude/skills", "README.md", "CHANGELOG.md", "THIRD_PARTY_NOTICES.md")
+DIRTY_PATHS = (
+    ".agents",
+    ".claude/skills",
+    "README.md",
+    CATALOG_NAME,
+    "CHANGELOG.md",
+    "THIRD_PARTY_NOTICES.md",
+)
 RECORD_FILES = (LOCK_NAME, SOURCES_NAME, OVERRIDES_NAME, PACKS_NAME)
 
 
@@ -1601,8 +1609,7 @@ def upgrade(
         ).decode()
         if dirty.strip():
             raise ValueError(
-                "commit or stash the changes to .agents, .claude/skills, README.md, "
-                "CHANGELOG.md and THIRD_PARTY_NOTICES.md first, so the upgrade can be reviewed "
+                "commit or stash the following changes first, so the upgrade can be reviewed "
                 "on its own:\n" + clean(dirty.strip())
             )
         try:
