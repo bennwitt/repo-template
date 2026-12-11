@@ -58,6 +58,8 @@ def test_publication_rejects_executable_or_privilege_changes(path):
 
 
 def test_catalog_documentation_is_publishable():
+    assert allowed_path("SKILL_CATALOG.md")
+    assert not allowed_path("README.md")
     assert allowed_path(".agents/packs/langchain-fundamentals/SKILL.md")
     assert allowed_path(".agents/skill-sources.json")
 

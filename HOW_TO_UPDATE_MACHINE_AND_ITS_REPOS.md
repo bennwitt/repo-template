@@ -95,7 +95,7 @@ Maintainers can use `repo-template new my-project --add-copilot` for a new Pytho
 repository. For an existing full repository, run `repo-template check . --add-copilot`,
 review the preview, then run `repo-template update . --add-copilot`. Verify with
 `repo-template check .` and commit the team files. Future updates use the recorded choice.
-The [README](README.md#github-copilot-in-vs-code) explains optional MCP server selection.
+The [Copilot project guide](docs/project-baseline.md#github-copilot-in-vs-code) explains optional MCP server selection.
 
 ## 1. Set up or update the machine
 
@@ -163,8 +163,9 @@ To do these steps by hand instead, see [Appendix A](#appendix-a-setting-up-a-mac
 
 The script offers each of these, at the versions `.agents/machine-tools.json` pins: each the
 newest release at least one day old, except `typescript-language-server` 5.3 and TypeScript 6,
-held back on purpose (6 needs Node 22.22, and TypeScript 7 has no `tsserver`; see the README's
-Per-machine tools). The commands below are for installing one by hand; `--before` (the day
+held back on purpose (6 needs Node 22.22, and TypeScript 7 has no `tsserver`). See the
+[per-machine tool notes](docs/machine-settings.md#per-machine-tools). The commands below
+are for installing one by hand; `--before` (the day
 after the newest pin in the command was published) keeps each package's dependencies to
 releases that old too.
 
@@ -334,7 +335,7 @@ git log --format='%an' | sort | uniq -c | sort -rn | head
 | yours, Python with uv | the full baseline | the baseline files, `.repo-template.json`, `.mcp.json` if a pack has servers |
 | yours, another stack (TypeScript, say) | packs only | `.repo-template.json`, `.mcp.json` if a pack has servers |
 
-Pick packs from the [pack table](README.md#catalog-every-skill-where-it-applies-and-where-it-comes-from).
+Pick packs from the [pack table](SKILL_CATALOG.md#packs).
 `dev-workflows` overlaps skills every machine already has (code review, debugging, tests,
 architecture, requirements): add it only where you want both. It also includes the standalone
 Ponytail skill: invoke `/ponytail full` for the smallest complete implementation, `lite` to
@@ -356,7 +357,7 @@ a capability is missing. The guide covers catalog discovery, current selections,
 additions, `check`, `update --no-input` and verification. The terminal picker is for humans.
 Existing AGENTS and workflow files are preserved even if they still contain older generated
 text. To equip an established repository, manually merge the guide's **Equip the project with
-relevant skills** section and the [AGENTS instruction in the README](README.md#engineering-workflow).
+relevant skills** section and the [AGENTS instruction](docs/engineering-workflows.md#equip-an-existing-project).
 Retain project conventions and the recorded adoption profile. Packs-only and personal adoption
 leave project docs alone; use the global `repo-template` skill for personal selection. `setup-matt-pocock-skills` configures tracker/triage/domain choices only when needed;
 it does not install skills, require a remote for local work, or replace the CLAUDE import stub.
@@ -369,7 +370,7 @@ requirements change. No machine setup or deployment is implied by a readiness re
 
 ### Verify the taxonomy checker
 
-After updating the standards checkout, run the [bundled taxonomy example](README.md#try-the-taxonomy-checker)
+After updating the standards checkout, run the [bundled taxonomy example](docs/skill-packs.md#try-the-taxonomy-checker)
 from its root. In a project that has selected `taxonomy-design`, you can also run
 `uv run scripts/skos_check.py references/document-types.ttl` from the installed skill directory.
 uv fetches the script's RDFLib dependency on first use. The sample should print
@@ -377,7 +378,7 @@ uv fetches the script's RDFLib dependency on first use. The sample should print
 
 ### MCP development updates
 
-Follow the [MCP development baseline](README.md#mcp-development-baseline) and its locked fixtures.
+Follow the [MCP development baseline](docs/mcp-servers.md#mcp-development-baseline) and its locked fixtures.
 The machine catalog supplies current guidance; project lockfiles still choose application SDKs.
 After updating a clean standards checkout and reconciling globals, run the installed CLI's
 `check` and `update --no-input` against a clean repository branch/worktree, then repeat `check`.
@@ -471,7 +472,7 @@ For Cloudflare's audit workflow, add `security` with `repo-template update <repo
 (repositories already using that pack get it on their next `update`). Invoke `/security-audit`
 explicitly and state the scope, `quick`, `standard`, or `deep` profile, and an agent-invocation
 budget. Full audits require Node.js and subagents; executing target code also requires the
-[sandbox controls described in the README](README.md#engineering-workflow). The skill does not
+[sandbox controls for security audits](docs/engineering-workflows.md#optional-workflows). The skill does not
 install a sandbox. Missing controls leave execution-dependent findings as `needs_validation`.
 Reports default to `~/security-audit-skill/<repo-name>/run-<N>` outside the target repository.
 

@@ -492,9 +492,13 @@ def _documents(root: Path, readme: str) -> tuple[Path, Path]:
     return root / "README.md", root / "THIRD_PARTY_NOTICES.md"
 
 
-def test_documents_are_written_then_current(tmp_path: Path) -> None:
+@pytest.mark.parametrize("filename", ["README.md", "SKILL_CATALOG.md"])
+def test_documents_are_written_then_current(tmp_path: Path, filename: str) -> None:
     root = _catalog(tmp_path / "c", {"SKILL.md": SKILL})
     readme, notices = _documents(root, f"# R\n\n{README_START}\n{README_END}\n\nAfter.\n")
+    if filename != "README.md":
+        readme = readme.rename(root / filename)
+        (root / "README.md").write_text("Start here.\n")
     packs = load_skill_packs(root / ".agents")
 
     first = Result(root)
@@ -508,6 +512,8 @@ def test_documents_are_written_then_current(tmp_path: Path) -> None:
     assert "| `p` | Pipes \\| and newlines | `s` |" in text
     assert f"https://github.com/o/r/tree/{COMMIT}/s" in text and text.endswith("After.\n")
     assert LICENSE.strip() in notices.read_text()
+    if filename != "README.md":
+        assert (root / "README.md").read_text() == "Start here.\n"
 
 
 @pytest.mark.parametrize(

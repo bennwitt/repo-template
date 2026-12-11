@@ -1148,7 +1148,9 @@ def test_targets_that_cant_be_vendored_are_refused(
         _run(root, github, specs, interactive=True)
 
 
-@pytest.mark.parametrize("dirty", ["README.md", "CHANGELOG.md", ".claude/skills/stray"])
+@pytest.mark.parametrize(
+    "dirty", ["README.md", "SKILL_CATALOG.md", "CHANGELOG.md", ".claude/skills/stray"]
+)
 def test_upgrade_refuses_changes_it_would_mix_with_its_own(tmp_path: Path, dirty: str) -> None:
     github = FakeGitHub()
     root = _catalog(tmp_path, github, V1)

@@ -353,6 +353,9 @@ entry again); `update` maintains the rest.
 
 ## Maintain the catalog or select a native provider
 
+Open `SKILL_CATALOG.md` in the standards checkout to look up a pack, skill, source or MCP server.
+See `docs/contributing.md` when updating catalog records.
+
 For upstream freshness, automatic admission, plugin selection/removal, optional write-capable
 MCP activation, or manual maintenance workflow activation, read the standards repository's
 `docs/maintenance.md`. Updates are ad hoc; start inspection or application only when requested.
