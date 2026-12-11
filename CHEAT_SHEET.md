@@ -1,8 +1,8 @@
 # repo-template quick commands
 
 **Usual order: update the machine, then update each adopted repository.**
-Replace example paths and pack names with yours. Full walkthrough:
-[machine and repository setup](HOW_TO_UPDATE_MACHINE_AND_ITS_REPOS.md).
+For a short path through role preview and project setup, use the [everyday checklist](QUICK_LIST.md).
+The [machine and repository guide](HOW_TO_UPDATE_MACHINE_AND_ITS_REPOS.md) covers first-time setup.
 
 ## Update this machine
 
@@ -77,6 +77,23 @@ repo-template update . --personal --pack typescript
 
 Finish with `repo-template check .`. Personal adoption requires the main, non-sparse checkout;
 it does not support linked worktrees or repositories already adopted for the team.
+
+## Preview professional roles
+
+Run from your project with the installed CLI. To explore without a project, omit `--repo .`.
+
+```bash
+repo-template globals --list roles
+repo-template globals --list roles --role ai-solutions-architect --role researcher --repo .
+```
+
+The lines containing `<-` show the combined skills, one line per skill with all its sources.
+Add `--json` for scripts.
+The preview leaves your project and machine as they are. To equip an adopted project with
+the two skills in this example, preview `repo-template check . --pack enterprise-architecture`,
+apply with `repo-template update . --pack enterprise-architecture`, then run `repo-template check .`.
+Use the [role guide](docs/professional-roles.md#starting-points-by-role-and-client) to pick
+a different role or find an exercise you can try with supplied notes.
 
 ## Add or remove skill packs
 
@@ -238,44 +255,3 @@ workflow seed guidance must be merged into an existing project's guide where rel
 machine's secret setup before launching either client. A repository `.env` is not loaded by
 clients automatically; see [authentication](HOW_TO_UPDATE_MACHINE_AND_ITS_REPOS.md#github-mcp-authentication).
 `gh auth` remains separate and handles requested writes. Check the client MCP panel after restart.
-
-
-
-
-**1. Update the machine** — start with a clean checkout:
-
-```bash
-cd ~/aiDevStandards
-git status --short
-git switch main
-git pull --ff-only
-repo-template globals --check
-repo-template globals
-```
-
-Restart Claude Code and Codex afterward.
-
-**2. Update each already-adopted repository:**
-
-```bash
-cd /path/to/repo
-repo-template check .
-repo-template update .
-repo-template check .
-```
-
-Existing profiles, packs and individual selections are remembered. For tracked standards changes, use a clean branch and review/commit the diff. Personal adoptions need no commit.
-
-**Optional: choose additional packs or skills:**
-
-```bash
-repo-template update . --select
-```
-
-You can preview several repositories together:
-
-```bash
-repo-template check /path/to/repo-a /path/to/repo-b
-```
-
-Updating the machine refreshes shared skills; repository updates reconcile their selections and configuration.

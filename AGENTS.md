@@ -56,6 +56,7 @@ set up and changes nothing.
 - Type-check: `uv run mypy src`
 - Self-check: `uv run repo-template check .` prints "Standards are current."
 - Catalog listing, read-only: `uv run repo-template globals --list --standards-root .`
+- Professional role preview, read-only: `uv run repo-template globals --standards-root . --list roles --role ai-solutions-architect --role researcher`
 - Catalog validation, read-only: `uv run repo-template globals --check --standards-root .`
 
 ## Agent workflows
