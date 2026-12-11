@@ -71,7 +71,7 @@ Document the end-to-end update process for keeping the standards machine checkou
 
 ## Unreleased
 
-- The README now links to task-specific guides. The generated tables for packs, skills and MCP servers live in [the skill catalog](SKILL_CATALOG.md).
+- The README introduces repo-template through a document-search project, a terminal demo and two worked examples, then links to task-specific guides. The generated tables for packs, skills and MCP servers live in [the skill catalog](SKILL_CATALOG.md).
 
 - The development install now includes RDFLib and always tests the taxonomy checker.
   The `taxonomy-design` skill ships a runnable document-type example.

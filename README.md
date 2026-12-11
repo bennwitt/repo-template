@@ -1,22 +1,68 @@
 # repo-template
 
-Use repo-template to start a Python/uv project with pytest, Ruff, mypy and CI, or to bring an
-existing repository up to the same standard. You can also add agent skills to a project in any
-language, including a personal selection in a team checkout. The CLI previews changes and flags
-edited files for review.
+**repo-template gives a team one place to maintain the checks its code must pass and the workflows its AI assistants use.** Use the CLI to start a tested Python project, bring an existing repository up to standard, or equip your assistant for a specific job in a project of any language.
+
+## Why it exists
+
+Imagine joining a team building a document-search service. The tests run on a colleague’s laptop, the review checklist lives in a chat thread, and your coding assistant has no idea why the team chose this design. Copying the last project gives you a starting point. Six months later, when the team improves a check, someone has to find and update every copy.
+
+With repo-template, the team maintains one versioned set of defaults. A new Python/uv repository gets working tests, continuous integration (CI), and a place to record decisions. In an existing project, you can preview what has changed since adoption and decide how to handle local edits. The same standards checkout also supplies **skills**, written workflows your AI assistant can follow for tasks such as reviewing a design or checking a technical claim.
+
+## Who uses it
+
+| When you’re… | What you can do |
+| --- | --- |
+| A developer starting the document-search service | Create a repository with pytest, Ruff, type checks and CI. Run the first test before writing application code. |
+| An architect or researcher reviewing the proposed design | Combine the architect and researcher roles to find relevant skills. Give your assistant the proposal and the SDK version, then ask for a decision note that distinguishes verified behavior from assumptions. |
+| A contributor working in another team’s repository | Add skills to your own checkout with personal adoption. You can review the design using your assistant while the team keeps its existing tools and tracked files. |
+| A technical lead preparing a stakeholder update | Give your assistant the last milestone, the latest test results and the decisions people actually made. Use the stakeholder-update exercise to turn those notes into a brief for the project sponsor. |
+| A maintainer responsible for several repositories | Change a default once in the standards repository. Preview each project’s update and review any files the project has customized. |
+
+## From a design question to a working checkout
+
+Suppose you’re the architect in that review. Your **machine profile** chooses your clients and default host. A **professional role** previews skills for the task on either machine profile. You choose which skills to add, individually or as a **pack**. Here the architect and researcher roles share a skill for checking technical claims against sources. The enterprise architecture pack supplies it alongside a design-review skill.
+
+![Terminal demo. A personal installation adds architecture-designer and source-driven-development to a Claude Code and Codex checkout. The final check reports that standards are current.](docs/images/personal-architecture-demo.png)
+
+In this run, Git status was clean before and after. The two skills were available in the contributor’s checkout, and teammates had nothing new to commit.
 
 ## Start here
 
-**New machine?** Follow the [machine setup guide](HOW_TO_UPDATE_MACHINE_AND_ITS_REPOS.md#1-set-up-or-update-the-machine) for Claude Code and Codex with GitHub, or the [Copilot setup guide](HOW_TO_UPDATE_MACHINE_AND_ITS_REPOS.md#copilot-only-machines-with-azure-devops) for Azure DevOps. The machine profile chooses your clients and default repository host.
+**New to repo-template?** On macOS or Linux, choose the [Claude Code and Codex setup for GitHub](HOW_TO_UPDATE_MACHINE_AND_ITS_REPOS.md#1-set-up-or-update-the-machine) or the [Copilot setup for Azure DevOps](HOW_TO_UPDATE_MACHINE_AND_ITS_REPOS.md#copilot-only-machines-with-azure-devops). Once the CLI is installed, choose the example that fits your work.
 
-**Already set up?** From a project directory, try a read-only preview of the skills available to an architect and a researcher.
+### Start a new service
+
+From the directory where you keep projects, create a repository and run its smoke test.
+
+```bash
+repo-template new document-search
+cd document-search
+uv run pytest
+```
+
+The generated project starts with one passing test. Open its `AGENTS.md` to see the commands your team and coding assistant can use for the next change.
+
+### Review a design in an existing team project
+
+From the root of a Git checkout that has **not yet adopted repo-template**, preview the two roles and the proposed personal installation. Both commands are read-only.
 
 ```bash
 repo-template globals --list roles --role ai-solutions-architect --role researcher --repo .
+repo-template check . --personal --pack enterprise-architecture
 ```
 
-The output shows which role supplies each skill and which selections the project already has.
-The [everyday checklist](QUICK_LIST.md) walks through choosing a pack, previewing the change and verifying the result. Professional roles work on either machine profile.
+Look for `skill:source-driven-development` in the first result. The arrow lists both roles that supply it. If you want the proposed changes, apply the pack and verify the result.
+
+```bash
+repo-template update . --personal --pack enterprise-architecture
+repo-template check .
+```
+
+A successful final check prints `Standards are current.` For a project that already uses repo-template, follow the [everyday checklist](QUICK_LIST.md) to add skills under its recorded setup.
+
+Then open your assistant in the project, supply your proposal, and ask a concrete question.
+
+> Review our document-search proposal against the attached requirements and SDK version. Which claims can you verify? Compare the proposed design with one alternative, and name one test that would change your recommendation.
 
 ## Work with a repository
 
