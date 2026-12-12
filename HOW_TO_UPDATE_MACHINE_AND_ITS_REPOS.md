@@ -533,6 +533,28 @@ Later runs need no flag: `repo-template update .`
 
 ## Troubleshooting
 
+### Vendored skill files reported as untracked
+
+An inherited `GIT_INDEX_FILE`, `GIT_DIR` or `GIT_WORK_TREE` can make older versions
+of globals inspect another checkout's index. Current versions clear that context for
+catalog validation. To diagnose a Mac installation, run these read-only commands in a
+fresh terminal from the standards folder.
+
+```bash
+repo-template --version
+git status --short -- .agents/packs/microsoft-foundry
+git diff -- .agents/packs/microsoft-foundry/SKILL.md
+git ls-files -- .agents/packs/microsoft-foundry/scripts/check-and-setup-dependencies.sh
+repo-template globals --check --standards-root "$PWD"
+```
+
+The version output identifies the installed checkout. The tracked-file query should print
+the script's path. If the error persists in a fresh terminal, compare the installed checkout
+with the folder being checked and inspect the reported local changes before replacing files.
+When an organization supplies a copy, it must preserve the standards repository's Git metadata
+for vendored integrity checks. Keep a backup of local additions while restoring a complete
+checkout from the organization's source.
+
 | You see | Do |
 | --- | --- |
 | `newer than this repo-template` | pull the standards repository: `git -C "$(dirname "$(readlink ~/.agents)")" pull --ff-only`, then run it again |

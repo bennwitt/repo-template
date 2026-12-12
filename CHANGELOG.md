@@ -71,6 +71,9 @@ Document the end-to-end update process for keeping the standards machine checkou
 
 ## Unreleased
 
+- Fixed catalog validation reading an inherited Git index or repository context.
+  Running globals from a hook or agent now checks the standards checkout correctly.
+
 - The README introduces repo-template through a document-search project, a terminal demo and two worked examples, then links to task-specific guides. The generated tables for packs, skills and MCP servers live in [the skill catalog](SKILL_CATALOG.md).
 
 - The development install now includes RDFLib and always tests the taxonomy checker.

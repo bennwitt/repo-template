@@ -123,6 +123,29 @@ def test_a_skill_matching_its_lock_is_clean(tmp_path: Path) -> None:
     assert _errors(root) == []
 
 
+@pytest.mark.parametrize("context", ["index", "repository"])
+def test_catalog_uses_its_own_git_context(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, context: str
+) -> None:
+    root = _catalog(tmp_path / "standards", {"SKILL.md": SKILL, "scripts/run.sh": "echo ok\n"})
+    other = tmp_path / "application"
+    _init(other)
+    _git(other, "read-tree", "--empty")
+    if context == "index":
+        monkeypatch.setenv("GIT_INDEX_FILE", str(other / ".git/index"))
+    else:
+        monkeypatch.setenv("GIT_DIR", str(other / ".git"))
+        monkeypatch.setenv("GIT_WORK_TREE", str(root))
+    before = (other / ".git/index").read_bytes()
+
+    assert _errors(root) == []
+    (root / ".agents/skills/s/unexpected.md").write_text("local addition\n")
+    assert any("untracked unexpected.md" in error for error in _errors(root))
+    (root / ".agents/skills/s/scripts/run.sh").write_text("echo changed\n")
+    assert any("differs from o/r as vendored" in error for error in _errors(root))
+    assert (other / ".git/index").read_bytes() == before
+
+
 def test_a_locally_reformatted_file_is_drift(tmp_path: Path) -> None:
     """eval-engineering had five scripts reformatted before its first commit, unnoticed."""
     root = _catalog(

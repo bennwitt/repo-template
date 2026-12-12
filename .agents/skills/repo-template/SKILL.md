@@ -398,3 +398,13 @@ uses a local Python search script: resolve it from the selected skill directory,
 assuming a Claude plugin root. See docs/evaluations/ux.md in the standards checkout for pinned
 sources, admission findings, runtime details and verification limits. Restart the agent session
 if the newly selected skills do not appear.
+
+## Catalog integrity errors
+
+When globals reports vendored files as untracked, check the installed path with
+`repo-template --version` and inspect Git status in that standards checkout. Retry
+`repo-template globals --check --standards-root "$PWD"` in a fresh terminal. Older versions
+could inherit another repository's Git index from a hook or agent. Current validation clears
+that context. If errors persist, compare tracked files and the supplied distribution's Git
+metadata before changing the catalog. Preserve local additions for review and use the
+machine guide's vendored-skill troubleshooting steps.
