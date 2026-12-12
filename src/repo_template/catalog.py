@@ -207,7 +207,11 @@ def folder_tree(files: dict[str, tuple[str, str]]) -> str:
 
 
 def _git(root: Path, *args: str) -> bytes:
-    done = subprocess.run(["git", "-C", str(root), *args], capture_output=True, check=False)
+    from repo_template.standards import git_env
+
+    done = subprocess.run(
+        ["git", "-C", str(root), *args], capture_output=True, check=False, env=git_env()
+    )
     if done.returncode:
         raise ValueError(f"git {args[0]} failed in {root}: {done.stderr.decode().strip()}")
     return done.stdout
