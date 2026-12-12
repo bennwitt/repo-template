@@ -555,6 +555,14 @@ When an organization supplies a copy, it must preserve the standards repository'
 for vendored integrity checks. Keep a backup of local additions while restoring a complete
 checkout from the organization's source.
 
+If validation reports the same skill in both `.agents/skills` and `.agents/packs`,
+inspect `.agents/.skill-lock.json` for a local change too. A duplicate installation
+can replace the lock entry while the provenance record still identifies the vendored
+version. Back up the duplicate folder and current lock file, move the duplicate outside
+the catalog, and restore only that skill's lock entry from the known-good standards
+revision. Run globals again to reconcile its generated provenance comment and validate
+the retained skill folder.
+
 | You see | Do |
 | --- | --- |
 | `newer than this repo-template` | pull the standards repository: `git -C "$(dirname "$(readlink ~/.agents)")" pull --ff-only`, then run it again |
