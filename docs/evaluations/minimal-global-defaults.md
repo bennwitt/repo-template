@@ -81,9 +81,10 @@ keeps a switch changed there.
 
 ## What did not change
 
-- **Global MCP servers.** `github` and `huggingface` are still installed on every machine, and
-  `microsoft-learn` for Codex. In Claude Code they cost a few tool names each; their cost in
-  Codex was not measured. The GitHub server stays because `github-workflow` depends on it.
+- **MCP servers, at first.** This change left `github`, `huggingface` and (for Codex)
+  `microsoft-learn` installed on every machine. A follow-up made all three optional: a
+  Claude Code or Codex machine now gets no MCP server until it runs
+  `repo-template globals --allow-mcp NAME`.
 - **`remember`.** Its session-start hook adds its saved history to each session. That grows
   with use and is the default to watch next.
 - **Outside the portable settings.** Client-bundled skills, skills and plugins synced from a

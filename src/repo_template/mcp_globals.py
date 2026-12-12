@@ -517,7 +517,9 @@ def sync_copilot_mcp(
     entries = data.setdefault("mcpServers", {})
     wanted = {}
     for name, server in catalog.items():
-        if "copilot" not in server.clients or server.scope != "global" or server.opt_in:
+        # optIn is the Claude/Codex machine grant; these reviewed read-only servers are what
+        # the Copilot profile is, so a Copilot machine gets them without one
+        if "copilot" not in server.clients or server.scope != "global":
             continue
         reviewed = COPILOT_SERVERS.get(name)
         if not reviewed or server.url != reviewed["url"] or server.access != "read" or server.deny:

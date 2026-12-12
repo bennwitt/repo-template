@@ -136,7 +136,8 @@
       "url": "https://api.githubcopilot.com/mcp/readonly",
       "bearerTokenEnv": "GITHUB_PERSONAL_ACCESS_TOKEN",
       "source": "https://github.com/github/github-mcp-server/blob/main/docs/remote-server.md",
-      "why": "GitHub-hosted read-only repository, issue and pull-request tools for both clients. Authentication references a machine-owned GITHUB_PERSONAL_ACCESS_TOKEN; no token value is stored. Replaces the Claude GitHub plugin. The endpoint filters tools; use a least-privilege read-only token as well."
+      "why": "Optional: GitHub-hosted read-only repository, issue and pull-request tools for both clients, on a machine that activates it (globals --allow-mcp github). Authentication references a machine-owned GITHUB_PERSONAL_ACCESS_TOKEN; no token value is stored. Replaces the Claude GitHub plugin. The endpoint filters tools; use a least-privilege read-only token as well.",
+      "optIn": true
     },
     "gradio-docs": {
       "scope": "pack",
@@ -155,7 +156,8 @@
         ]
       },
       "source": "https://huggingface.co/settings/mcp",
-      "why": "Finds and inspects models, datasets and Spaces on the Hub, anonymously (read-only)."
+      "why": "Optional: finds and inspects models, datasets and Spaces on the Hub, anonymously (read-only), on a machine that activates it (globals --allow-mcp huggingface).",
+      "optIn": true
     },
     "microsoft-learn": {
       "scope": "global",
@@ -165,7 +167,8 @@
       ],
       "url": "https://learn.microsoft.com/api/mcp",
       "source": "https://learn.microsoft.com/training/support/mcp",
-      "why": "Microsoft and Azure documentation for Codex and Copilot. In Claude Code, enable the microsoft-docs plugin on a machine that needs it."
+      "why": "Microsoft and Azure documentation. Installed on Copilot machines; optional for Codex (globals --allow-mcp microsoft-learn). In Claude Code, turn on the microsoft-docs plugin on a machine that needs it.",
+      "optIn": true
     },
     "playwright": {
       "scope": "pack",

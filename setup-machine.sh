@@ -485,9 +485,9 @@ for name, tool in sorted(pins.items()):
     fi
   fi
   if [ -n "${GITHUB_PERSONAL_ACCESS_TOKEN:-}" ]; then
-    ok "GITHUB_PERSONAL_ACCESS_TOKEN is set (the global GitHub MCP)"
+    ok "GITHUB_PERSONAL_ACCESS_TOKEN is set (the optional GitHub MCP server)"
   else
-    note "GITHUB_PERSONAL_ACCESS_TOKEN isn't set: the global GitHub MCP won't connect (optional)"
+    note "GITHUB_PERSONAL_ACCESS_TOKEN isn't set: the optional GitHub MCP server needs it once you activate it"
   fi
   note "the MCP servers: run 'claude mcp list' (it starts each one, so it isn't run here)"
   if [ "$problems" = 0 ]; then
@@ -896,12 +896,12 @@ print((day + timedelta(days=1)).isoformat() + "T00:00:00Z", pin["package"] + "==
       optional "Fetching $package" uvx --quiet --exclude-newer "$cutoff" --from "$package" azmcp --version
     fi
   fi
-  if [ "$os" = mac ] && confirm "Store a GitHub token in the Keychain for the global GitHub MCP in Claude Code and Codex?" n; then
+  if [ "$os" = mac ] && confirm "Store a GitHub token in the Keychain for the optional GitHub MCP server in Claude Code and Codex?" n; then
     note "Create a fine-grained, read-only token on github.com (Settings > Developer settings), then paste it when asked"
     optional "Storing the token" security add-generic-password -U -a "$USER" -s github-pat -w
     write_profile # now with the line that reads the token
   elif [ "$os" = linux ]; then
-    note "GitHub MCP: export GITHUB_PERSONAL_ACCESS_TOKEN from a file only you can read (chmod 600), sourced by your shell profile; never in a repository"
+    note "Optional GitHub MCP server: export GITHUB_PERSONAL_ACCESS_TOKEN from a file only you can read (chmod 600), sourced by your shell profile; never in a repository"
   fi
 fi
 
@@ -914,6 +914,6 @@ if copilot_machine; then
   exit "$status"
 fi
 note "Open a new terminal, then restart Claude Code and Codex"
-note "Check the MCP servers: claude mcp list   (huggingface connected; github too once its token is set)"
+note "No MCP server is installed by default. To activate one here: repo-template globals --allow-mcp github   (or huggingface, microsoft-learn)"
 note "Your repositories: section 2 of $dir/HOW_TO_UPDATE_MACHINE_AND_ITS_REPOS.md"
 exit "$status"

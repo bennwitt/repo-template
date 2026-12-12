@@ -4,8 +4,8 @@
 
 **Objective.** Cut what every session loads by default: global skills and default-on plugins.
 
-**Git state.** Branch `feat/minimal-global-defaults`, from `main` at `cc1c93e`, pushed to
-`origin` with a pull request open against `main`. Not merged. The untracked
+**Git state.** Merged to `main` as pull request 103 (`9342c14`). The follow-up below is on
+branch `feat/no-default-mcp-servers`, from that merge, with its own pull request. The untracked
 `docs/plans/ai-solutions-architect-handoff.md` predates this work and is left alone.
 
 **Changes.**
@@ -21,7 +21,14 @@
   `github-workflow` skills name the packs. Measurements:
   `docs/evaluations/minimal-global-defaults.md`.
 
-**Checks (current, 2026-12-12).** 1,293 tests pass; `ruff check`, `ruff format --check` and
+**Follow-up: no MCP server by default.** `github`, `huggingface` and `microsoft-learn` are
+`"optIn": true`, so a Claude/Codex machine installs none until `globals --allow-mcp NAME`
+(`--revoke-mcp` removes; the `-write-` flag names still work). Copilot machines keep Azure
+DevOps and Microsoft Learn: `sync_copilot_mcp` no longer skips an opt-in server. The catalog
+table labels these servers "optional, per machine". `setup-machine.sh` messages, the guides
+and both global skills are updated.
+
+**Checks (current, 2026-12-12).** 1,295 tests pass with the follow-up (1,293 before it); `ruff check`, `ruff format --check` and
 `mypy src` clean; `globals --check` against a temporary home reports no catalog errors.
 `repo-template check .` here reports one pending item, `git config core.hooksPath .githooks`:
 this checkout's local Git config, unset before this work and not changed by it.
@@ -32,12 +39,15 @@ session start: 33,638 tokens with the old defaults reproduced, about 27,300 with
 
 **Next steps.**
 
-1. Merge the pull request, then `git -C ~/aiDevStandards switch main && git pull --ff-only`.
+1. Done: pull request 103 merged, and `~/aiDevStandards` is on `main` at the merge.
 2. Start new Claude Code and Codex sessions to pick up the smaller lists.
 3. Add packs where a repository used a former global skill (`--pack python` for `uv` and
    `ruff`). `check` on the workspace's adopted repositories shows pending baseline updates
    that predate this work; each is its owner's to apply.
-4. Unknown: the cost of the global MCP servers in Codex was not measured.
+4. After the follow-up merges, `repo-template globals` on this machine removes the `github`,
+   `huggingface` and `microsoft-learn` entries it installed. Activate any you still want.
+5. `z0ey-bot` (25 packs), `sys1-hub` (18) and `kg-ledger` (5) select far more than the
+   defaults cost; their selections are being evaluated separately.
 
 ---
 

@@ -74,15 +74,20 @@ the initial optional provider mappings deliberately carry no reproducibility cla
 installation approval. Already installed native plugins can be explicitly selected for verified
 asset reconciliation. Missing skills/MCP definitions retain their managed fallback.
 
-Optional standalone integrations are activated independently:
+Optional standalone integrations are activated independently, each on one machine. No MCP
+server is installed without one of these grants:
 
 ```bash
-repo-template globals --check --allow-write-mcp langsmith
-repo-template globals --allow-write-mcp langsmith
-repo-template globals --allow-write-mcp azure-write
-repo-template globals --revoke-write-mcp azure-write
-repo-template globals --allow-write-mcp playwright-unsafe
+repo-template globals --check --allow-mcp github   # read-only; also huggingface, microsoft-learn
+repo-template globals --allow-mcp github
+repo-template globals --revoke-mcp github
+repo-template globals --check --allow-mcp langsmith   # write-capable
+repo-template globals --allow-mcp azure-write
+repo-template globals --revoke-mcp azure-write
+repo-template globals --allow-mcp playwright-unsafe
 ```
+
+`--allow-write-mcp` and `--revoke-write-mcp` are the same flags under their earlier names.
 
 `playwright-unsafe` is an optional pack server: the grant lets `update` add it to repositories
 with the playwright pack, on this machine only (Claude Code's local scope and the ignored Codex

@@ -150,7 +150,9 @@ Upstream skill revisions don't wait; they are reviewed and scanned instead.
 
 **MCP catalog**:
 `.agents/mcp-servers.json`: each MCP server once, with what it runs, its pin, its denied tools
-and why. A global server is installed on every machine; a pack server comes with a pack.
+and why. A global server is installed by `globals`: on every Copilot machine that lists it,
+and on a Claude Code or Codex machine only once activated there (`globals --allow-mcp NAME`).
+A pack server comes with a pack.
 
 **Repository server**:
 An MCP server this repository holds in `servers/NAME`, a uv project pinned by its own lockfile,

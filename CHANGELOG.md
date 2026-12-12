@@ -71,6 +71,15 @@ Document the end-to-end update process for keeping the standards machine checkou
 
 ## Unreleased
 
+- **No MCP server by default.** `globals` no longer installs `github` and `huggingface` on
+  every Claude Code and Codex machine, or `microsoft-learn` for Codex. Each is now optional
+  and read-only as before: activate one on a machine with
+  `repo-template globals --allow-mcp NAME`, and remove it with `--revoke-mcp NAME`. The next
+  `repo-template globals` removes the three from a machine that had them, unless the entry
+  was changed there. Copilot machines keep Azure DevOps and Microsoft Learn.
+  `--allow-write-mcp` and `--revoke-write-mcp` still work as the earlier names of the flags.
+  The `github-workflow` skill uses `gh` when no GitHub server is connected.
+
 - **Minimal global defaults.** `globals` now installs five global skills instead of 51:
   `repo-template`, `code-review`, `diagnosing-bugs`, `tdd` and `github-workflow`. The other 46
   stay in the catalog as pack skills: nine new packs (`planning`, `implementation`,

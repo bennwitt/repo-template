@@ -56,7 +56,7 @@ checkout of this repository, name it: `repo-template globals --standards-root .`
 ## Per-machine tools
 
 The portable settings turn on plugins that need tools on each machine (language servers, the
-Playwright CLI, `az` and `azd`, a GitHub token for the global GitHub MCP), and some skills drive
+Playwright CLI, `az` and `azd`, a GitHub token for the optional GitHub MCP server), and some skills drive
 CLIs. `.agents/machine-tools.json` pins each one once, to its newest final release at least one
 day old (a short supply-chain cooldown); `below` keeps one under a major version the machines
 can't run yet, a `pinException` says why a release inside its cooldown is pinned, and `azd`'s
@@ -75,7 +75,7 @@ install the current release.
 - `typescript-language-server` 6 needs Node 22.22 or later; 5.3 is the newest that runs on Node
   20, which is past its end of life. TypeScript 7 is the native compiler and has no `tsserver`,
   so the language server needs TypeScript 6.
-- The global GitHub MCP server needs
+- The optional GitHub MCP server (`repo-template globals --allow-mcp github`) needs
   `GITHUB_PERSONAL_ACCESS_TOKEN` in the environment the client starts in. The token
   never goes in this repository.
 - The Azure skills run `az` and `azd`, and the MCP server signs in through `az login`

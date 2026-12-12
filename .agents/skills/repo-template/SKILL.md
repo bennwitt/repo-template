@@ -343,9 +343,15 @@ Local adaptations record every attributed input through `derivedFrom` and `addit
 upstream changes to any of them require a manual reviewed merge. See the standards repository's
 `docs/evaluations/superpowers.md` for the complete decision matrix.
 
-## Global GitHub MCP
+## Optional machine MCP servers
 
-`globals` installs GitHub's hosted read-only endpoint for Claude Code and Codex. Authentication
+`globals` installs no MCP server by default. Three read-only servers are activated per machine,
+on the user's request: `repo-template globals --allow-mcp github` (also `huggingface`, and
+`microsoft-learn` for Codex); `--revoke-mcp NAME` removes one. Preview with `--check`, and
+restart the client afterwards. A machine that had them from an earlier release loses them at
+its next `globals`. When a task needs GitHub reads and the server isn't connected, use `gh`.
+
+The GitHub server is GitHub's hosted read-only endpoint for Claude Code and Codex. Authentication
 references `GITHUB_PERSONAL_ACCESS_TOKEN` from the client process environment; repo-template never
 reads or stores its value. Choose the intended personal or work GitHub account and least-privilege
 read access on the machine, then restart the clients. `gh auth` and MCP authentication are separate.
@@ -386,7 +392,7 @@ is 24 hours; stale evidence warns without blocking offline repository operations
 automatic application with `--upgrade --auto --dry-run --catalog-only`.
 
 Vendored skills remain the default. Preview a client-qualified `--plugin CLIENT:ID` with
-`globals --check`; explicit write-capable integrations also need `--allow-write-mcp` on this
+`globals --check`; explicit write-capable integrations also need `--allow-mcp` on this
 machine. Reconcile affected repositories through normal `check`/`update` after provider changes.
 `playwright-unsafe` is such a grant for the playwright pack: grant it only on the user's explicit
 request, since its `browser_run_code_unsafe` runs code in the server's process; `update` then
