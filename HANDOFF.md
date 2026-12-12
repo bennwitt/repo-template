@@ -1,5 +1,35 @@
 # Handoff
 
+## Playwright MCP re-pinned to 0.0.87 (2026-12-12)
+
+**Objective.** Give repositories with the `playwright` pack the newest `@playwright/mcp`.
+
+**Git state.** Branch `chore/repin-playwright-mcp`, from `main` at `7069c63`, with its own
+pull request. Made in a separate worktree; the main checkout was not touched.
+
+**Changes.** `repo-template globals --upgrade mcp:playwright mcp:playwright-unsafe
+--catalog-only --no-input` moved both servers from `0.0.83` to `0.0.87` (published
+2026-12-10T23:05:19Z, past the one-day cooldown) in `.agents/mcp-servers.json`, and
+regenerated the catalog table and the Unreleased changelog line. A repository's rendered
+`npm_config_before` becomes `2026-12-11T00:00:00Z`. `tests/test_mcp.py` names the new version.
+
+**Review of the release.** npm metadata for `0.0.83` and `0.0.87`: same five maintainers, same
+`bin`, seven files, no install scripts; dependencies move from `playwright` and
+`playwright-core` `1.64.0-alpha-1790635538000` to `1.66.0-alpha-2026-12-10`. Started with the
+catalog's arguments and the new cutoff, `0.0.87` answered `initialize` over stdio and listed 72
+tools; `--isolated`, `--headless`, `--no-webmcp`, `--caps` and `--output-dir` are still
+accepted. The package source was not read line by line.
+
+**Checks (current, 2026-12-12).** `uv run pytest` passes; `ruff check`, `ruff format --check`
+and `mypy src` clean; `globals --check` against a temporary home reports no catalog errors.
+`repo-template check .` reports the same single pending item as below
+(`git config core.hooksPath .githooks`).
+
+**Next steps.** Run `repo-template update .` in each repository with the `playwright` pack to
+pick up the pin. One whose `.mcp.json` entry was changed by hand keeps that entry and is
+reported once; delete its name under `mcp_kept` in `.repo-template.json` to have it managed
+again. `@playwright/cli` stays at `0.1.22`; it is a separate pin.
+
 ## Minimal global defaults (2026-12-12)
 
 **Objective.** Cut what every session loads by default: global skills and default-on plugins.

@@ -175,7 +175,7 @@
       "command": "npx",
       "args": [
         "-y",
-        "@playwright/mcp@0.0.83",
+        "@playwright/mcp@0.0.87",
         "--isolated",
         "--headless",
         "--no-webmcp",
@@ -186,8 +186,8 @@
       "pin": {
         "registry": "npm",
         "package": "@playwright/mcp",
-        "version": "0.0.83",
-        "publishedAt": "2026-09-28T23:19:13Z"
+        "version": "0.0.87",
+        "publishedAt": "2026-12-10T23:05:19Z"
       },
       "deny": [
         "browser_run_code_unsafe"
@@ -205,7 +205,7 @@
       "command": "npx",
       "args": [
         "-y",
-        "@playwright/mcp@0.0.83",
+        "@playwright/mcp@0.0.87",
         "--isolated",
         "--headless",
         "--no-webmcp",
@@ -216,8 +216,8 @@
       "pin": {
         "registry": "npm",
         "package": "@playwright/mcp",
-        "version": "0.0.83",
-        "publishedAt": "2026-09-28T23:19:13Z"
+        "version": "0.0.87",
+        "publishedAt": "2026-12-10T23:05:19Z"
       },
       "allow": [
         "browser_run_code_unsafe"

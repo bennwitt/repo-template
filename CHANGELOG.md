@@ -396,6 +396,8 @@ Document the end-to-end update process for keeping the standards machine checkou
   `neo4j-vector-index-skill`, `ontology-building`, `pgvector-semantic-search`,
   `postgres-hybrid-text-search`, `promptfoo-evals`, `rag-evaluation`, `reranking`, `ui-ux-pro-max`,
   `vector-quantization`.
+- MCP servers re-pinned to their newest release at least 1 day old: `playwright`,
+  `playwright-unsafe`.
 
 ## 0.5.4 - 2026-10-14
 
