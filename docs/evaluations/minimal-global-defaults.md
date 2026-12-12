@@ -106,3 +106,31 @@ repo-template check .
 Selections a repository already recorded are unchanged. A workflow guide a repository already
 has is project-owned, so it still calls the moved skills global; the guide generated for a new
 repository names each skill's pack.
+
+## Validation
+
+- **Checks on the change:** 1,293 tests pass (`uv run pytest`), and `ruff check`,
+  `ruff format --check` and `mypy src` are clean. Two new tests in `tests/test_catalog.py`
+  name the five global skills and the three default plugins.
+- **Fresh machine install (2026-12-12):** a new clone at `~/aiDevStandards` on this change,
+  `uv tool install --editable`, then `repo-template globals --check` on a machine that had the
+  old defaults. The preview showed 7 plugin switches and 46 skill links to remove, and nothing
+  else. After `repo-template globals`, the check printed "Standards are current.",
+  `~/.claude/skills` held the five links, and the machine's own folders there were untouched.
+- **Measured session start:** `claude -p` with Haiku in an empty folder, counting the input
+  tokens of a one-word exchange. With the old defaults reproduced (the 46 former global skills
+  linked as project skills, the seven plugins switched on with `--settings`): 33,638 tokens.
+  With the new defaults: 27,254 and 27,333 tokens in two runs. That is about 6,300 tokens
+  saved, 19% of the starting prompt, in line with the file counts above. A new session listed
+  47 skills in place of about 100; 7 of them come from repo-template's defaults.
+- **Selecting a pack:** `repo-template new demo --pack python --skill research` on the fresh
+  install linked `uv`, `ruff` and `research` from `~/.agents/packs/`, and its workflow guide
+  names the packs.
+
+## The next thing to trim
+
+With the defaults at about 330 tokens, a repository's own selections are the larger cost. A
+repository that selects 25 packs lists about 120 skills, about 9,400 tokens in every session
+there and close to Codex's whole 40,000-character budget. Review a repository's selections
+with `repo-template globals --list --repo .` and drop packs its work no longer uses with
+`update --remove-pack NAME`.
