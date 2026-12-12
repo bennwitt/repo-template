@@ -11,8 +11,10 @@ status before changing branches; preserve staged and unrelated work.
 
 ## Choose tools and identity
 
-Use the connected GitHub MCP for reads when it exposes the needed capability. Discover its tools
-rather than assuming a tool name or treating a missing tool as missing data. repo-template's
+Use the GitHub MCP for reads when one is connected and exposes the needed capability. Discover
+its tools rather than assuming a tool name or treating a missing tool as missing data. No MCP
+server is connected by default: use `gh` for reads too, and offer
+`repo-template globals --allow-mcp github` only when the user wants the server. repo-template's
 managed endpoint is read-only. Use authenticated `gh` for task-authorized writes and capabilities
 absent from MCP; consult `gh <command> --help` for the installed version.
 

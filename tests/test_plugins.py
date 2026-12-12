@@ -241,6 +241,39 @@ def test_optional_mcp_needs_explicit_machine_grant_without_credentials(tmp_path,
     assert "langsmith" not in filter_servers(agents, tmp_path, servers)
 
 
+def test_a_claude_or_codex_machine_gets_no_mcp_server_without_a_grant(tmp_path):
+    """No MCP server is a machine default: each one waits for `globals --allow-mcp NAME`."""
+    from repo_template.maintenance import atomic_json
+    from repo_template.mcp import load_mcp_servers
+    from repo_template.plugins import filter_servers
+
+    agents = Path(__file__).resolve().parents[1] / ".agents"
+    servers = load_mcp_servers(agents)
+
+    def installed() -> dict[str, frozenset[str]]:
+        found = filter_servers(agents, tmp_path, servers)
+        return {name: s.clients for name, s in found.items() if s.scope == "global"}
+
+    assert installed() == {}
+    atomic_json(state_path(tmp_path), {"plugins": {}, "write_mcp": ["github", "microsoft-learn"]})
+    assert installed() == {
+        "github": frozenset({"claude", "codex"}),
+        "microsoft-learn": frozenset({"codex"}),
+    }
+    assert all(servers[name].access == "read" for name in ("github", "huggingface"))
+
+
+def test_an_optional_server_is_granted_by_either_flag_name():
+    from repo_template.cli import _parser
+
+    for allow, revoke in (
+        ("--allow-mcp", "--revoke-mcp"),
+        ("--allow-write-mcp", "--revoke-write-mcp"),
+    ):
+        args = _parser().parse_args(["globals", allow, "github", revoke, "huggingface"])
+        assert args.allow_write_mcp == ["github"] and args.revoke_write_mcp == ["huggingface"]
+
+
 def test_failed_post_install_admission_removes_new_plugin_and_keeps_diagnostics(
     tmp_path, monkeypatch
 ):

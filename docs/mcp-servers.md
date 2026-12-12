@@ -2,9 +2,25 @@
 
 Model Context Protocol (MCP) servers let an agent use tools from a service such as GitHub or Microsoft Learn. This page covers where repo-template configures each server, how project selection works, and which fixtures to run when developing one. See the [server catalog](../SKILL_CATALOG.md#mcp-servers) for the client and tools of each server.
 
-## MCP servers: global and per pack
+## MCP servers: none by default, optional per machine, and per pack
 
-GitHub is a global server for Claude Code and Codex, using
+A Claude Code or Codex machine gets no MCP server by default: a connected server adds its
+tools to every session in every repository. Three read-only servers wait for a machine to
+activate them, and each activation stays on that machine:
+
+```bash
+repo-template globals --allow-mcp github            # GitHub's hosted read-only endpoint
+repo-template globals --allow-mcp huggingface       # models, datasets and Spaces on the Hub
+repo-template globals --allow-mcp microsoft-learn   # Microsoft and Azure docs, for Codex
+repo-template globals --revoke-mcp huggingface      # take one out again
+```
+
+Restart the client afterwards. A machine that had these servers from an earlier release loses
+them at its next `repo-template globals`, unless it changed the entry by hand. In Claude Code,
+Microsoft Learn comes from the `microsoft-docs` plugin (`/plugin`). A Copilot machine keeps
+its two read-only servers, Azure DevOps and Microsoft Learn: they are what that profile is.
+
+The optional GitHub server uses
 `https://api.githubcopilot.com/mcp/readonly`. Both clients read `GITHUB_PERSONAL_ACCESS_TOKEN`
 from their process environment; the catalog stores only the variable name. `globals` disables
 the managed Claude GitHub plugin to avoid duplicates while preserving machine-owned overrides.
@@ -13,14 +29,16 @@ personal or work account too. Authentication is separate from `gh auth`; a repos
 is not loaded automatically. A clean standards check verifies configuration, not a live login.
 
 `github-workflow` is a global skill, alongside `code-review`. `github-issues`, `pr` and
-`github-actions-hardening` come with the `github` pack. They use available MCP reads and
-task-authorized `gh` writes.
+`github-actions-hardening` come with the `github` pack. They use MCP reads where the server is
+activated, and task-authorized `gh` otherwise.
 See [machine authentication](../HOW_TO_UPDATE_MACHINE_AND_ITS_REPOS.md#github-mcp-authentication).
 
 `.agents/mcp-servers.json` defines each MCP server once: what it runs (a pinned `npx`/`uvx`
 package, a server this repository holds, or a URL), for which clients, which of its tools are denied, and why it's here. A
-**global** server is installed on every machine by `globals`; a **pack** server comes with a
-pack (`"mcp": [...]` in `.agents/skill-packs.json`, optionally with extra `--flag` values).
+**global** server is installed by `globals`: on every machine of its clients, or, with
+`"optIn": true`, only on a Claude Code or Codex machine that activated it. A **pack** server
+comes with a pack (`"mcp": [...]` in `.agents/skill-packs.json`, optionally with extra `--flag`
+values).
 
 The catalog refuses what it can't vouch for:
 

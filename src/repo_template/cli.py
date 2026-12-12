@@ -277,13 +277,23 @@ def _parser() -> argparse.ArgumentParser:
     )
     globals_parser.add_argument("--remove-plugin", action="append", default=[], metavar="CLIENT:ID")
     globals_parser.add_argument(
+        "--allow-mcp",
         "--allow-write-mcp",
+        dest="allow_write_mcp",
         action="append",
         default=[],
         metavar="NAME",
-        help="activate an optional MCP server or write-capable plugin locally",
+        help="activate an optional MCP server or write-capable plugin on this machine",
     )
-    globals_parser.add_argument("--revoke-write-mcp", action="append", default=[], metavar="NAME")
+    globals_parser.add_argument(
+        "--revoke-mcp",
+        "--revoke-write-mcp",
+        dest="revoke_write_mcp",
+        action="append",
+        default=[],
+        metavar="NAME",
+        help="withdraw that activation",
+    )
     globals_parser.add_argument(
         "--source",
         action="append",

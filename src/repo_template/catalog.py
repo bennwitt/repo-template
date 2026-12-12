@@ -836,7 +836,7 @@ def _mcp_rows(root: Path) -> list[str]:
     ]
     for name, server in sorted(servers.items()):
         if server.scope == "global":
-            where = "global"
+            where = "optional, per machine" if server.opt_in else "global"
         else:
             where = ", ".join(f"pack `{pack}`" for pack in sorted(users.get(name, []))) or "unused"
         if server.url:

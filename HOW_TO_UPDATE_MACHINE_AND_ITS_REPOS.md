@@ -135,10 +135,12 @@ Use nvm or Homebrew for Node: with the nodejs.org installer, `npm install -g` ne
    - writes `AI_DEV_STANDARDS` into a marked block of your shell profile (on a Mac, once you
      store a GitHub token in the Keychain ([1.1](#11-optional-tools)), also a line that reads it);
    - shows what `repo-template globals` would change (links for the five global skills, Claude
-     Code settings, the global MCP servers, the Git ignore lines in the file your Git reads),
+     Code settings, any MCP server this machine activated, the Git ignore lines in the file
+     your Git reads),
      and applies it when you say yes. On a machine set up before the
      [minimal global defaults](docs/skill-packs.md#minimal-global-defaults), it also removes
-     the 46 former global skill links and turns seven plugins off;
+     the 46 former global skill links, turns seven plugins off and removes the MCP servers
+     that used to be installed everywhere;
    - offers each optional tool in [1.1](#11-optional-tools), with "no" as the default.
 
    - **Backups:** its block in your shell profile, and the settings, MCP and ignore files
@@ -153,7 +155,7 @@ Use nvm or Homebrew for Node: with the nodejs.org installer, `npm install -g` ne
 3. **Check it worked.** Open a new terminal, then:
    ```bash
    bash "$AI_DEV_STANDARDS/setup-machine.sh" --check   # each part: ok, or ! and what to do
-   claude mcp list                                    # huggingface: connected (github too, once its token is set)
+   claude mcp list                                    # none from repo-template until you activate one
    ```
    `--check` changes nothing and exits 1 while a `!` line is left (`--offline` skips asking
    GitHub whether the checkout is current). Restart Claude Code (and Codex) so they pick up the
@@ -176,7 +178,7 @@ releases that old too.
 | Language servers, Playwright CLI | the `typescript-lsp` and `pyright-lsp` plugins; the `playwright-cli` skill (`playwright` pack) | `npm install -g --ignore-scripts --before=2026-09-29T00:00:00Z typescript-language-server@5.3.0 typescript@6.0.3 pyright@1.1.414 @playwright/cli@0.1.22`, then `playwright-cli install-browser chromium` | the same |
 | Azure CLI (`az`) | the `azure` and `foundry` packs | `brew install azure-cli` | Microsoft's packages: [install the Azure CLI on Linux](https://learn.microsoft.com/cli/azure/install-azure-cli-linux) |
 | Azure Developer CLI (`azd`) 1.36.0 | the same packs | from [its release](https://github.com/Azure/azure-dev/releases): `azd-darwin-arm64.zip` (Apple silicon) or `azd-darwin-amd64.zip` | from the same release: `azd-linux-amd64.tar.gz` or `azd-linux-arm64.tar.gz` |
-| GitHub token | the global GitHub MCP | a fine-grained, read-only token in the Keychain (the script stores it and reads it from your profile) | a file only you can read, sourced by your profile (below) |
+| GitHub token | the optional GitHub MCP server | a fine-grained, read-only token in the Keychain (the script stores it and reads it from your profile) | a file only you can read, sourced by your profile (below) |
 | Codex CLI | Codex | `npm install -g --ignore-scripts --before=2026-10-16T00:00:00Z @openai/codex@0.163.0` | the same |
 | Stagehand `browse` CLI | the `stagehand` pack's `stagehand-browse` skill (Node 22.18 or later) | `npm install -g --ignore-scripts --before=2026-10-21T00:00:00Z browse@0.11.3` | the same |
 
@@ -225,8 +227,10 @@ releases that old too.
 
 ### GitHub MCP authentication
 
-`repo-template globals` configures GitHub globally for Claude Code and Codex and disables the
-managed duplicate Claude plugin. Its hosted `/mcp/readonly` endpoint exposes read tools only.
+No MCP server is installed by default. To connect GitHub on this machine, run
+`repo-template globals --allow-mcp github`: it configures the server for Claude Code and Codex
+and keeps the managed duplicate Claude plugin off. `--revoke-mcp github` takes it out again.
+Its hosted `/mcp/readonly` endpoint exposes read tools only.
 Use a fine-grained token with read access to the repositories needed for your chosen account;
 organization policy/SSO approval may also apply. The MCP token, `gh` account and Git SSH identity
 are separate. Never put a token value in the standards catalog or client configuration.
@@ -242,8 +246,8 @@ uv run --no-project --env-file /path/to/trusted/.env -- codex
 
 Restart clients after configuration/environment changes and check GitHub in their MCP panel.
 A successful read confirms authentication; `globals --check` alone confirms configuration.
-The global `github-workflow` and `github-issues` skills cover account context, PR/CI work and
-issue tracking. Requested writes use separately authorized `gh` access.
+The global `github-workflow` skill covers account context and PR/CI work, and `github-issues`
+(`github` pack) covers issue tracking. Requested writes use separately authorized `gh` access.
 
 ## 2. Update or adopt a repository
 
@@ -613,8 +617,8 @@ folder (`~/aiDevStandards`): macOS keeps the top of the disk read-only.
 5. **Apply the globals:** `repo-template globals --check` (what would change), then
    `repo-template globals`.
    - **What it does:** links `~/.agents` and the five global skills, merges the portable settings
-     into `~/.claude/settings.json`, installs the global MCP servers (Claude Code: `github`
-     and `huggingface`; Codex: those and `microsoft-learn`), and writes `.agents/`, `.claude/`,
+     into `~/.claude/settings.json`, installs the MCP servers this machine activated with
+     `--allow-mcp` (none by default), and writes `.agents/`, `.claude/`,
      `.codex/`, `.playwright-cli/` and `.playwright-mcp/` into the file Git reads for ignores
      (`core.excludesFile` when set, else `$XDG_CONFIG_HOME/git/ignore`, else
      `~/.config/git/ignore`).
@@ -649,8 +653,10 @@ Native plugins are optional and client-qualified, for example
 `repo-template globals --check --plugin codex:langchain-mcp@langchain-plugins`.
 Apply only after reviewing the provider; use `--remove-plugin` to restore managed fallback
 assets, then reconcile affected repositories with `check`/`update`. Customized content is kept.
-Optional write-capable services require `--allow-write-mcp langsmith` or `azure-write` on this
-machine; remove that grant with `--revoke-write-mcp`. Client authentication stays machine-owned.
+Every optional server is activated per machine with `--allow-mcp NAME`: the read-only
+`github`, `huggingface` and `microsoft-learn`, and the write-capable `langsmith` and
+`azure-write`. Remove that grant with `--revoke-mcp NAME` (`--allow-write-mcp` and
+`--revoke-write-mcp` are the same flags under their earlier names). Client authentication stays machine-owned.
 `--allow-write-mcp playwright-unsafe` is a pack server: after granting or revoking it, run
 `repo-template update .` in each repository with the playwright pack. It goes to Claude Code's
 local scope and the ignored `.codex/config.toml` only, and Claude Code asks before each

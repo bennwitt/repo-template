@@ -15,7 +15,8 @@ a repository whose tracked and visible files it never changes) and installs glob
 does not create GitHub repositories, commit or push, copy secrets, or overwrite conflicting
 project-owned files. The one generated file that writes to GitHub is the baseline's pre-push
 hook: after a push, a read-only `claude -p` fills in the pull request's description, which
-`gh pr edit` saves. `globals` also installs the global MCP servers, through
+`gh pr edit` saves. `globals` installs no MCP server on a Claude/Codex machine by default; it
+installs the optional ones that machine activated (`--allow-mcp NAME`), through
 `claude mcp add-json --scope user` and into `~/.codex/config.toml`, and `update` writes a
 repository's pack MCP servers (`.mcp.json`, and an ignored `.codex/config.toml`; for a personal
 repository Claude Code's local scope instead of `.mcp.json`, plus `.git/repo-template.json` and a
@@ -75,7 +76,8 @@ repository's temporary-folder and machine-change rules below when exercising the
 - Keep project-specific instructions in generated `AGENTS.md`; keep reusable workflows in catalog skills.
 - Keep the defaults minimal: a skill is global, and a plugin on by default, only when every
   session on every machine needs it. Everything else is a pack skill a repository selects.
-  `tests/test_catalog.py` names both sets.
+  `tests/test_catalog.py` names both sets. No MCP server is a Claude/Codex machine default
+  (`tests/test_plugins.py`): a new one is a pack server or `"optIn": true`.
 - Never copy Claude credentials, history, caches, or machine state into this repository.
 - Add tests for any change to rendering, update conflict handling, symlink behavior, personal
   adoption, `setup-machine.sh` (`tests/test_setup_machine.py`: stand-ins for `uv`,
@@ -107,9 +109,10 @@ repository's temporary-folder and machine-change rules below when exercising the
 - The generated pre-push hook always exits 0 and works in the background, so it can never block
   a push, and it writes only over a description nobody wrote: empty, the untouched template,
   the commit messages alone, or its own unedited one.
-- MCP servers default to read-only and contain no secret values. Optional write-capable servers
-+  require explicit machine-local activation. The default GitHub server may reference the machine-owned
-  `GITHUB_PERSONAL_ACCESS_TOKEN` at its fixed read-only endpoint. Definitions live in
+- MCP servers default to read-only and contain no secret values. No server is installed on a
+  Claude/Codex machine by default: every global server there, read-only or write-capable,
+  requires explicit machine-local activation. The optional GitHub server may reference the
+  machine-owned `GITHUB_PERSONAL_ACCESS_TOKEN` at its fixed read-only endpoint. Definitions live in
   `.agents/mcp-servers.json`, and each
   denied tool is denied in both clients. repo-template never writes approval settings
   (`enableAllProjectMcpServers`, `enabledMcpjsonServers`) or Codex `[projects]`, trust,
