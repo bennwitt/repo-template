@@ -1,4 +1,47 @@
-# Maintenance modernization handoff
+# Handoff
+
+## Minimal global defaults (2026-12-12)
+
+**Objective.** Cut what every session loads by default: global skills and default-on plugins.
+
+**Git state.** Branch `feat/minimal-global-defaults`, from `main` at `cc1c93e`, pushed to
+`origin` with a pull request open against `main`. Not merged. The untracked
+`docs/plans/ai-solutions-architect-handoff.md` predates this work and is left alone.
+
+**Changes.**
+
+- Global skills: 51 to 5 (`repo-template`, `code-review`, `diagnosing-bugs`, `tdd`,
+  `github-workflow`). The other 46 moved to `.agents/packs/` unchanged: nine new packs
+  (`planning`, `implementation`, `codebase-design`, `python`, `docker`, `github`,
+  `productivity`, `writing`, `skill-authoring`), plus `fastapi` and `security`.
+- Portable plugins: `pyright-lsp`, `typescript-lsp` and `remember` on; seven others off.
+- `HeadScanner` finds `skill-scanner` under `.agents/packs` or `.agents/skills`.
+- Two tests in `tests/test_catalog.py` fix both default sets.
+- Workflow guide template, guides, glossary, changelog and the `repo-template` and
+  `github-workflow` skills name the packs. Measurements:
+  `docs/evaluations/minimal-global-defaults.md`.
+
+**Checks (current, 2026-12-12).** 1,293 tests pass; `ruff check`, `ruff format --check` and
+`mypy src` clean; `globals --check` against a temporary home reports no catalog errors.
+`repo-template check .` here reports one pending item, `git config core.hooksPath .githooks`:
+this checkout's local Git config, unset before this work and not changed by it.
+
+**Machine state (tawagoto).** `~/aiDevStandards` is a fresh clone on the feature branch, with
+the command installed from it and `globals` applied: "Standards are current.". Measured
+session start: 33,638 tokens with the old defaults reproduced, about 27,300 with the new.
+
+**Next steps.**
+
+1. Merge the pull request, then `git -C ~/aiDevStandards switch main && git pull --ff-only`.
+2. Start new Claude Code and Codex sessions to pick up the smaller lists.
+3. Add packs where a repository used a former global skill (`--pack python` for `uv` and
+   `ruff`). `check` on the workspace's adopted repositories shows pending baseline updates
+   that predate this work; each is its owner's to apply.
+4. Unknown: the cost of the global MCP servers in Codex was not measured.
+
+---
+
+# Maintenance modernization handoff (earlier work)
 
 Implementation of `docs/plans/REPO_TEMPLATE_MODERNIZATION_PLAN.md` in `/ai/Moore/repo-template`.
 Changes are prepared for publication; Git history records the final commit and PR. The pre-existing

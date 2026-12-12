@@ -23,15 +23,19 @@ itself.
 | `azure` | Azure: prepare, validate and deploy with azd, diagnostics, resource lookup, Storage, App Insights, Entra app registration and azure-identity. | `appinsights-instrumentation`, `azure-deploy`, `azure-diagnostics`, `azure-identity-py`, `azure-identity-ts`, `azure-prepare`, `azure-resource-lookup`, `azure-storage`, `azure-validate`, `entra-app-registration` |
 | `azure-devops` | Copilot workflows for Azure Boards, Azure Repos pull requests and Azure Pipelines. | `azure-boards`, `azure-pipelines-triage`, `azure-repos-review`, `copilot-workspace` |
 | `cli` | Command-line tools: subcommands and flags, interactive prompts, progress output and shell completion. | `cli-developer` |
+| `codebase-design` | Understanding and reshaping a codebase: deep-module vocabulary, domain glossary and ADRs, architecture improvement, and specifications or migration plans for inherited code. | `codebase-design`, `domain-modeling`, `improve-codebase-architecture`, `legacy-modernizer`, `spec-miner` |
 | `databases` | PostgreSQL and SQL: writing and reviewing queries, schema and index design, execution plans and tuning, pgvector indexes and hybrid text search. | `database-optimizer`, `pgvector-semantic-search`, `postgres-hybrid-text-search`, `postgres-pro`, `sql-pro` |
 | `delivery` | Quality constraints, version-verified implementation and release readiness. Complements the core spec, plan, implementation, testing and review workflows; readiness does not deploy. | `constraint-driven-development`, `shipping-and-launch`, `source-driven-development` |
-| `dev-workflows` | Optional workflows for code review, debugging, tests, architecture and ADRs, requirements, secure full-stack features, behavior-preserving simplification, and deprecation or schema migration. They overlap global skills, so add the pack only where requested. Ponytail runs only when explicitly invoked. Includes evidence-based handling of incoming review feedback. | `architecture-designer`, `code-reviewer`, `code-simplification`, `debugging-wizard`, `deprecation-and-migration`, `feature-forge`, `fullstack-guardian`, `ponytail`, `review-feedback`, `test-master`, `the-fool` |
+| `dev-workflows` | Optional workflows for code review, debugging, tests, architecture and ADRs, requirements, secure full-stack features, behavior-preserving simplification, and deprecation or schema migration. They overlap the global review, debugging and TDD skills, so add the pack only where requested. Ponytail runs only when explicitly invoked. Includes evidence-based handling of incoming review feedback. | `architecture-designer`, `code-reviewer`, `code-simplification`, `debugging-wizard`, `deprecation-and-migration`, `feature-forge`, `fullstack-guardian`, `ponytail`, `review-feedback`, `test-master`, `the-fool` |
+| `docker` | Docker: Dockerfiles, Compose services, GPU model serving, and safeguards before commands that delete state. | `compose-gpu-serving`, `docker-build-strategies`, `docker-compose-patterns`, `docker-destructive-guardrails` |
 | `enterprise-architecture` | Architecture decisions and version-sensitive SDK reviews using workload constraints, alternatives and primary sources. | `architecture-designer`, `source-driven-development` |
-| `fastapi` | FastAPI services for agents: tests, lifespan, auth, CORS, Open WebUI tool servers, and an OpenAI-compatible chat endpoint in front of a graph. | `fastapi-expert`, `fastapi-services` |
+| `fastapi` | FastAPI services: the FastAPI team's current practices, tests, lifespan, auth, CORS, Open WebUI tool servers, and an OpenAI-compatible chat endpoint in front of a graph. | `fastapi`, `fastapi-expert`, `fastapi-services` |
 | `figma` | Figma for designers and developers: Figma's read-only MCP server, an optional write server for the canvas, and Moore's Figma space (Sandbox, Dev, Prod) and design-to-code workflow | `figma-implement-design`, `figma-workspace` |
 | `foundry` | Microsoft Foundry: agents, models, evaluation and the Foundry SDK, through the Azure MCP foundry tools. | `azure-ai`, `azure-ai-projects-ts`, `foundry-langchain`, `microsoft-foundry` |
+| `github` | GitHub beyond the global github-workflow skill: issues, pull request descriptions, GitHub Actions hardening, and Claude Code hooks that block destructive Git commands. | `git-guardrails-claude-code`, `github-actions-hardening`, `github-issues`, `pr` |
 | `golang` | Go services: goroutines and channels, interfaces and generics, gRPC or REST, testing and pprof. | `golang-pro` |
 | `gradio` | Building Gradio apps and calling Gradio apps through their API | `frontend-design`, `gradio`, `hf-gradio` |
+| `implementation` | Implementation workflows: build from a spec or its tickets, throwaway prototypes and property-based tests. Specs and tickets come from the planning pack. | `implement`, `implement-spec`, `property-based-testing`, `prototype` |
 | `knowledge-graph` | Knowledge graphs from text and retrieval over them: ontology design, evidence-anchored extraction, entity resolution, provenance, graph RAG design with an equal-budget evaluation, and the Microsoft GraphRAG and LightRAG tools. | `graph-rag`, `graphrag`, `kg-builder`, `knowledge-graph-extraction`, `lightrag`, `ontology-building` |
 | `langchain` | LangChain, LangGraph, Deep Agents and LangSmith (langchain-ai/langchain-skills) | `deep-agents-core`, `deep-agents-memory`, `deep-agents-orchestration`, `deepagents-python-quickstart`, `deepagents-typescript-quickstart`, `ecosystem-primer`, `langchain-dependencies`, `langchain-fundamentals`, `langchain-middleware`, `langchain-python-quickstart`, `langchain-rag`, `langchain-typescript-quickstart`, `langgraph-cli`, `langgraph-fundamentals`, `langgraph-human-in-the-loop`, `langgraph-persistence`, `langgraph-python-quickstart`, `langgraph-typescript-quickstart`, `managed-deep-agents` |
 | `librechat` | LibreChat as the chat front end: librechat.yaml, custom endpoints, MCP servers, agents and deployment; the @librechat/agents SDK and tool registries. | `librechat`, `librechat-agents`, `librechat-docs` |
@@ -42,12 +46,16 @@ itself.
 | `neo4j` | Neo4j, from its official skills: Cypher 25, graph data modeling, Graph Data Science algorithms, vector indexes, GraphRAG retrievers and document import. | `neo4j-cypher-skill`, `neo4j-document-import-skill`, `neo4j-gds-skill`, `neo4j-graphrag-skill`, `neo4j-modeling-skill`, `neo4j-vector-index-skill` |
 | `openwebui` | Open WebUI as the chat front end for your own agents: connections, Pipes, Tools, Filters, tool servers and deployment. | `frontend-design`, `openwebui` |
 | `performance` | Measured browser, service, database and memory performance: matched baselines, profiling, experiment records and honest source-only audits. Uses available tools; ships no MCP server. | `performance-optimization` |
+| `planning` | Planning before code: grilling a plan, research, specs, tickets, triage and a domain glossary, with the tracker setup those workflows read. | `ask-matt`, `domain-modeling`, `grill-me`, `grill-with-docs`, `grilling`, `research`, `setup-matt-pocock-skills`, `to-questionnaire`, `to-spec`, `to-tickets`, `triage`, `wait-what`, `wayfinder` |
 | `playwright` | Playwright, complete: drive a real browser through the Playwright MCP server (every optional capability) or the playwright-cli skill, and write, debug and read traces of end-to-end tests. | `playwright-best-practices`, `playwright-cli`, `playwright-expert`, `playwright-trace` |
 | `pragmatic-design` | Right-sized design for one use case: the 72% plan (appetite, one-way doors, boring technology, disposable data, a deliberately-skipped list and a hardening path), with a pre-mortem to stress-test it. | `seventy-two-percent-plan`, `the-fool` |
+| `productivity` | Session workflows: handoffs between sessions and agents, retrospectives, teaching, self-paced loops, and wizards for steps only a person can perform. | `claude-handoff`, `handoff`, `loop-me`, `retro`, `teach`, `wizard` |
 | `prompt-optimization` | Prompt evaluation and optimization: promptfoo evals, DSPy programs, metrics and GEPA, GEPA for any text artifact, and prompting reasoning versus instant models. | `dspy-evaluation-harness`, `dspy-fundamentals`, `dspy-gepa-optimizer`, `gepa-optimize-anything`, `prompt-engineer`, `promptfoo-evals`, `reasoning-model-prompting` |
+| `python` | Python tooling: uv for projects, dependencies and scripts, and Ruff for linting and formatting. | `ruff`, `uv` |
 | `react` | React and shadcn/ui front ends; with the langchain pack, LangGraph useStream chat UIs. | `frontend-design`, `react-expert`, `react-native-expert`, `shadcn`, `vercel-composition-patterns`, `vercel-react-best-practices`, `web-interface-guidelines` |
 | `retrieval` | Search and retrieval: BM25 and lexical tuning, semantic and hybrid search with rank fusion, reranking, ANN index selection and quantization, pgvector, and retrieval evaluation. | `ann-algorithms`, `bm25-tuning`, `evaluate-rag`, `hybrid-search`, `pgvector-semantic-search`, `postgres-hybrid-text-search`, `rag-architect`, `rag-evaluation`, `reranking`, `vector-quantization` |
-| `security` | Secure coding and security review: authentication and authorization, input validation, the OWASP Top 10, and audit reports with remediation. Cloudflare security-audit adds coverage tracking and independent finding verification; runs only when explicitly invoked. | `secure-code-guardian`, `security-audit`, `security-reviewer` |
+| `security` | Secure coding and security review: authentication and authorization, input validation, the OWASP Top 10, audit reports with remediation, and dependency supply-chain risk. Cloudflare security-audit adds coverage tracking and independent finding verification; runs only when explicitly invoked. | `secure-code-guardian`, `security-audit`, `security-reviewer`, `supply-chain-risk-auditor` |
+| `skill-authoring` | Writing and vetting agent skills: instructions for agents, a security scan before installing a skill, and discovery in the open skills ecosystem. | `find-skills`, `skill-scanner`, `writing-for-agents` |
 | `spring-boot` | Spring Boot 3 services: REST controllers, Spring Security 6, Spring Data JPA and WebFlux. | `spring-boot-engineer` |
 | `sre` | Reliability: SLOs, incidents, feature instrumentation, bounded metrics, logs, tracing, alert/runbook verification, and chaos experiments. | `chaos-engineer`, `monitoring-expert`, `observability-and-instrumentation`, `sre-engineer` |
 | `stagehand` | Stagehand browser automation, self-hosted on your own Chrome and model: Stagehand v4 code (act, extract, observe), this repository's stagehand MCP server, and the browse CLI. Excludes the playwright pack. | `stagehand`, `stagehand-browse` |
@@ -55,6 +63,7 @@ itself.
 | `typescript` | TypeScript repositories (deep-module boundaries, shoehorn test data) | `migrate-to-shoehorn`, `setup-ts-deep-modules`, `typescript-pro` |
 | `ux` | Framework-neutral UX and interface design: task flows, hierarchy, accessibility, visual direction, searchable patterns and rendered review. | `frontend-design`, `impeccable`, `ui-ux-pro-max`, `web-interface-guidelines` |
 | `vision` | Computer vision in Python: OpenCV, and Meta SAM 3 segmentation. | `opencv-python`, `sam3` |
+| `writing` | Writing: code and API documentation, documents for agents, and prose drafted through shape, beats and fragments. | `code-documenter`, `writing-beats`, `writing-for-agents`, `writing-fragments`, `writing-shape` |
 
 ## Skills
 
@@ -66,7 +75,7 @@ itself.
 | `api-designer` | pack `api` | [jeffallan/claude-skills](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/api-designer) | MIT |  |
 | `appinsights-instrumentation` | pack `azure` | [microsoft/azure-skills](https://github.com/microsoft/azure-skills/tree/5aa6e04819634ca4945ef57d6aa059eb4f5944e7/skills/appinsights-instrumentation) | MIT |  |
 | `architecture-designer` | pack `dev-workflows`, pack `enterprise-architecture` | [jeffallan/claude-skills](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/architecture-designer) | MIT |  |
-| `ask-matt` | global | [mattpocock/skills](https://github.com/mattpocock/skills/tree/49dd158d1076134a641b33efb035946536778336/skills/engineering/ask-matt) | MIT | runs only as `/ask-matt` |
+| `ask-matt` | pack `planning` | [mattpocock/skills](https://github.com/mattpocock/skills/tree/49dd158d1076134a641b33efb035946536778336/skills/engineering/ask-matt) | MIT | runs only as `/ask-matt` |
 | `atlassian-mcp` | pack `atlassian` | [jeffallan/claude-skills](https://github.com/jeffallan/claude-skills/tree/63a6720222acfe0311422568ed9e65262107c64d/skills/atlassian-mcp) | MIT |  |
 | `azure-ai` | pack `foundry` | [microsoft/azure-skills](https://github.com/microsoft/azure-skills/tree/5aa6e04819634ca4945ef57d6aa059eb4f5944e7/skills/azure-ai) | MIT |  |
 | `azure-ai-projects-ts` | pack `foundry` | [microsoft/skills](https://github.com/microsoft/skills/tree/fc164ba1d7a0c10377dbcc1c9ac07253b9329fdb/.github/plugins/azure-sdk-typescript/skills/azure-ai-projects-ts) | MIT |  |
@@ -83,15 +92,15 @@ itself.
 | `azure-validate` | pack `azure` | [microsoft/azure-skills](https://github.com/microsoft/azure-skills/tree/5aa6e04819634ca4945ef57d6aa059eb4f5944e7/skills/azure-validate) | MIT | description overridden |
 | `bm25-tuning` | pack `retrieval` | [claude-dev-suite/claude-dev-suite](https://github.com/claude-dev-suite/claude-dev-suite/tree/fd177d06f6bbb35c4474529e197a93fd24f5d16d/skills/retrieval/bm25-tuning) | MIT |  |
 | `chaos-engineer` | pack `sre` | [jeffallan/claude-skills](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/chaos-engineer) | MIT |  |
-| `claude-handoff` | global | [mattpocock/skills](https://github.com/mattpocock/skills/tree/49dd158d1076134a641b33efb035946536778336/skills/in-progress/claude-handoff) | MIT | runs only as `/claude-handoff` |
+| `claude-handoff` | pack `productivity` | [mattpocock/skills](https://github.com/mattpocock/skills/tree/49dd158d1076134a641b33efb035946536778336/skills/in-progress/claude-handoff) | MIT | runs only as `/claude-handoff` |
 | `cli-developer` | pack `cli` | [jeffallan/claude-skills](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/cli-developer) | MIT |  |
-| `code-documenter` | global | [jeffallan/claude-skills](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/code-documenter) | MIT |  |
+| `code-documenter` | pack `writing` | [jeffallan/claude-skills](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/code-documenter) | MIT |  |
 | `code-review` | global | this repository | MIT | derived from [mattpocock/skills](https://github.com/mattpocock/skills/tree/59db609eb1e18aaf59b63284d0e52255aff0c63c/skills/engineering/code-review) |
 | `code-reviewer` | pack `dev-workflows` | [jeffallan/claude-skills](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/code-reviewer) | MIT |  |
 | `code-simplification` | pack `dev-workflows` | this repository | MIT | derived from [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills/tree/aeac41d4d005999432bb7312f7ff06383a91d59d/skills/code-simplification) |
-| `codebase-design` | global | [mattpocock/skills](https://github.com/mattpocock/skills/tree/d80fa0f4ebe0c5714af0adf8670336065233ecc6/skills/engineering/codebase-design) | MIT |  |
+| `codebase-design` | pack `codebase-design` | [mattpocock/skills](https://github.com/mattpocock/skills/tree/d80fa0f4ebe0c5714af0adf8670336065233ecc6/skills/engineering/codebase-design) | MIT |  |
 | `complexity-analyzer` | pack `algorithms` | [a5c-ai/babysitter](https://github.com/a5c-ai/babysitter/tree/feb68abe397acc14f32b34984975c48fedba2b33/library/specializations/algorithms-optimization/skills/complexity-analyzer) | MIT |  |
-| `compose-gpu-serving` | global | this repository | MIT |  |
+| `compose-gpu-serving` | pack `docker` | this repository | MIT |  |
 | `constraint-driven-development` | pack `delivery` | this repository | MIT | derived from [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills/tree/aeac41d4d005999432bb7312f7ff06383a91d59d/skills/constraint-driven-development) |
 | `copilot-workspace` | pack `azure-devops` | this repository | MIT |  |
 | `data-structure-selector` | pack `algorithms` | [a5c-ai/babysitter](https://github.com/a5c-ai/babysitter/tree/feb68abe397acc14f32b34984975c48fedba2b33/library/specializations/algorithms-optimization/skills/data-structure-selector) | MIT | description overridden |
@@ -104,10 +113,10 @@ itself.
 | `deepagents-typescript-quickstart` | pack `langchain` | [langchain-ai/langchain-skills](https://github.com/langchain-ai/langchain-skills/tree/514d17f139972d4513c4c01c799881a381567159/config/skills/deepagents-typescript-quickstart) | MIT |  |
 | `deprecation-and-migration` | pack `dev-workflows` | this repository | MIT | derived from [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills/tree/aeac41d4d005999432bb7312f7ff06383a91d59d/skills/deprecation-and-migration) |
 | `diagnosing-bugs` | global | this repository | MIT | derived from [mattpocock/skills](https://github.com/mattpocock/skills/tree/49dd158d1076134a641b33efb035946536778336/skills/engineering/diagnosing-bugs); derived from [obra/superpowers](https://github.com/obra/superpowers/tree/22f0b463e7a5e579904dd6211a520321035526f7/skills/systematic-debugging/root-cause-tracing.md) |
-| `docker-build-strategies` | global | [docker/skills](https://github.com/docker/skills/tree/f79172733725e2fd236343ee7b963c446ed85d09/skills/docker-build-strategies) | Apache-2.0 | description overridden |
-| `docker-compose-patterns` | global | [docker/skills](https://github.com/docker/skills/tree/f79172733725e2fd236343ee7b963c446ed85d09/skills/docker-compose-patterns) | Apache-2.0 | description overridden |
-| `docker-destructive-guardrails` | global | [docker/skills](https://github.com/docker/skills/tree/f79172733725e2fd236343ee7b963c446ed85d09/skills/docker-destructive-guardrails) | Apache-2.0 | description overridden |
-| `domain-modeling` | global | [mattpocock/skills](https://github.com/mattpocock/skills/tree/d80fa0f4ebe0c5714af0adf8670336065233ecc6/skills/engineering/domain-modeling) | MIT |  |
+| `docker-build-strategies` | pack `docker` | [docker/skills](https://github.com/docker/skills/tree/f79172733725e2fd236343ee7b963c446ed85d09/skills/docker-build-strategies) | Apache-2.0 | description overridden |
+| `docker-compose-patterns` | pack `docker` | [docker/skills](https://github.com/docker/skills/tree/f79172733725e2fd236343ee7b963c446ed85d09/skills/docker-compose-patterns) | Apache-2.0 | description overridden |
+| `docker-destructive-guardrails` | pack `docker` | [docker/skills](https://github.com/docker/skills/tree/f79172733725e2fd236343ee7b963c446ed85d09/skills/docker-destructive-guardrails) | Apache-2.0 | description overridden |
+| `domain-modeling` | pack `codebase-design`, pack `planning` | [mattpocock/skills](https://github.com/mattpocock/skills/tree/d80fa0f4ebe0c5714af0adf8670336065233ecc6/skills/engineering/domain-modeling) | MIT |  |
 | `dspy-evaluation-harness` | pack `prompt-optimization` | [intertwine/dspy-agent-skills](https://github.com/intertwine/dspy-agent-skills/tree/623dca091e43c9c6485ffff066f60639354ec591/skills/dspy-evaluation-harness) | MIT |  |
 | `dspy-fundamentals` | pack `prompt-optimization` | [intertwine/dspy-agent-skills](https://github.com/intertwine/dspy-agent-skills/tree/623dca091e43c9c6485ffff066f60639354ec591/skills/dspy-fundamentals) | MIT |  |
 | `dspy-gepa-optimizer` | pack `prompt-optimization` | [intertwine/dspy-agent-skills](https://github.com/intertwine/dspy-agent-skills/tree/623dca091e43c9c6485ffff066f60639354ec591/skills/dspy-gepa-optimizer) | MIT |  |
@@ -115,40 +124,40 @@ itself.
 | `entra-app-registration` | pack `azure` | [microsoft/azure-skills](https://github.com/microsoft/azure-skills/tree/5aa6e04819634ca4945ef57d6aa059eb4f5944e7/skills/entra-app-registration) | MIT | description overridden |
 | `eval-engineering` | pack `agent-evals` | [langchain-ai/langchain-skills](https://github.com/langchain-ai/langchain-skills/tree/fc2010384ddb4f0ccc5317e25c82c246f7bc6bf7/config/skills/eval-engineering) | MIT |  |
 | `evaluate-rag` | pack `retrieval` | [ai-evals-course/evals-skills](https://github.com/ai-evals-course/evals-skills/tree/80d5f7b0127c7572ed9e9339937adbfd7240ffeb/skills/evaluate-rag) | Apache-2.0 |  |
-| `fastapi` | global | [fastapi/fastapi](https://github.com/fastapi/fastapi/tree/7a0a3f0b286c6c865cf4398ea0e957a87b8bffa4/fastapi/.agents/skills/fastapi) | MIT | description overridden |
+| `fastapi` | pack `fastapi` | [fastapi/fastapi](https://github.com/fastapi/fastapi/tree/7a0a3f0b286c6c865cf4398ea0e957a87b8bffa4/fastapi/.agents/skills/fastapi) | MIT | description overridden |
 | `fastapi-expert` | pack `fastapi` | [jeffallan/claude-skills](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/fastapi-expert) | MIT |  |
 | `fastapi-services` | pack `fastapi` | this repository | MIT |  |
 | `fastmcp-server` | pack `mcp` | [PrefectHQ/fastmcp](https://github.com/PrefectHQ/fastmcp/tree/901575873111515457755df6872d7b0ccdf9407b/skills/fastmcp-server) | Apache-2.0 |  |
 | `feature-forge` | pack `dev-workflows` | [jeffallan/claude-skills](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/feature-forge) | MIT |  |
 | `figma-implement-design` | pack `figma` | this repository | MIT |  |
 | `figma-workspace` | pack `figma` | this repository | MIT |  |
-| `find-skills` | global | [vercel-labs/skills](https://github.com/vercel-labs/skills/tree/773fb2c7bbf16781670a3520affc4abd0c6151ae/skills/find-skills) | MIT | description overridden |
+| `find-skills` | pack `skill-authoring` | [vercel-labs/skills](https://github.com/vercel-labs/skills/tree/773fb2c7bbf16781670a3520affc4abd0c6151ae/skills/find-skills) | MIT | description overridden |
 | `fine-tuning-expert` | pack `ml-engineering` | [jeffallan/claude-skills](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/fine-tuning-expert) | MIT |  |
 | `foundry-langchain` | pack `foundry` | this repository | MIT |  |
 | `frontend-design` | pack `gradio`, pack `openwebui`, pack `react`, pack `ux` | [anthropics/skills](https://github.com/anthropics/skills/tree/dbd4588f9e1033efb41dad4bef2f7947c8993d44/skills/frontend-design) | Apache-2.0 |  |
 | `fullstack-guardian` | pack `dev-workflows` | [jeffallan/claude-skills](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/fullstack-guardian) | MIT |  |
 | `gepa-optimize-anything` | pack `prompt-optimization` | [gepa-ai/gepa](https://github.com/gepa-ai/gepa/tree/ce5b0d6e3d6af6c6dbec6de2c54536bbb961d309/.claude/skills/gepa-optimize-anything) | MIT |  |
-| `git-guardrails-claude-code` | global | [mattpocock/skills](https://github.com/mattpocock/skills/tree/321658273cb1d20b76026717d027d505790106d4/skills/misc/git-guardrails-claude-code) | MIT |  |
-| `github-actions-hardening` | global | [github/awesome-copilot](https://github.com/github/awesome-copilot/tree/df566343b3a685e821f8ebe8ea70a2a8eb8b857b/skills/github-actions-hardening) | MIT | description overridden |
-| `github-issues` | global | this repository | MIT | derived from [github/awesome-copilot](https://github.com/github/awesome-copilot/tree/edbecfa9099c4addae1f500cca1ac067204b30fd/skills/github-issues) |
+| `git-guardrails-claude-code` | pack `github` | [mattpocock/skills](https://github.com/mattpocock/skills/tree/321658273cb1d20b76026717d027d505790106d4/skills/misc/git-guardrails-claude-code) | MIT |  |
+| `github-actions-hardening` | pack `github` | [github/awesome-copilot](https://github.com/github/awesome-copilot/tree/df566343b3a685e821f8ebe8ea70a2a8eb8b857b/skills/github-actions-hardening) | MIT | description overridden |
+| `github-issues` | pack `github` | this repository | MIT | derived from [github/awesome-copilot](https://github.com/github/awesome-copilot/tree/edbecfa9099c4addae1f500cca1ac067204b30fd/skills/github-issues) |
 | `github-workflow` | global | this repository | MIT |  |
 | `golang-pro` | pack `golang` | [jeffallan/claude-skills](https://github.com/jeffallan/claude-skills/tree/63a6720222acfe0311422568ed9e65262107c64d/skills/golang-pro) | MIT |  |
 | `gradio` | pack `gradio` | [gradio-app/gradio](https://github.com/gradio-app/gradio/tree/b79748e4801ad9a73c6839a637a68dcad9a366b3/.agents/skills/gradio) | Apache-2.0 |  |
 | `graph-rag` | pack `knowledge-graph` | this repository | MIT |  |
 | `graphql-architect` | pack `api` | [jeffallan/claude-skills](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/graphql-architect) | MIT |  |
 | `graphrag` | pack `knowledge-graph` | [TerminalSkills/skills](https://github.com/TerminalSkills/skills/tree/42289059901710441bfa8081c08c3a9f36b93f9c/skills/graphrag) | Apache-2.0 |  |
-| `grill-me` | global | [mattpocock/skills](https://github.com/mattpocock/skills/tree/fcf0071560d32913c9d4f820e0d7ca467c881619/skills/productivity/grill-me) | MIT | runs only as `/grill-me` |
-| `grill-with-docs` | global | [mattpocock/skills](https://github.com/mattpocock/skills/tree/447ca70872026d5b79d6073a546dac082117fed7/skills/engineering/grill-with-docs) | MIT | runs only as `/grill-with-docs` |
-| `grilling` | global | [mattpocock/skills](https://github.com/mattpocock/skills/tree/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d/skills/productivity/grilling) | MIT |  |
-| `handoff` | global | [mattpocock/skills](https://github.com/mattpocock/skills/tree/49dd158d1076134a641b33efb035946536778336/skills/productivity/handoff) | MIT | runs only as `/handoff` |
+| `grill-me` | pack `planning` | [mattpocock/skills](https://github.com/mattpocock/skills/tree/fcf0071560d32913c9d4f820e0d7ca467c881619/skills/productivity/grill-me) | MIT | runs only as `/grill-me` |
+| `grill-with-docs` | pack `planning` | [mattpocock/skills](https://github.com/mattpocock/skills/tree/447ca70872026d5b79d6073a546dac082117fed7/skills/engineering/grill-with-docs) | MIT | runs only as `/grill-with-docs` |
+| `grilling` | pack `planning` | [mattpocock/skills](https://github.com/mattpocock/skills/tree/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d/skills/productivity/grilling) | MIT |  |
+| `handoff` | pack `productivity` | [mattpocock/skills](https://github.com/mattpocock/skills/tree/49dd158d1076134a641b33efb035946536778336/skills/productivity/handoff) | MIT | runs only as `/handoff` |
 | `hf-gradio` | pack `gradio` | [gradio-app/gradio](https://github.com/gradio-app/gradio/tree/3cae4986c69fc851a4b18c340f7cbeb9dcdee410/.agents/skills/hf-gradio) | Apache-2.0 |  |
 | `hf-mem` | pack `local-inference` | [huggingface/skills](https://github.com/huggingface/skills/tree/c3ff942be3e07116b475253f0a8fc4f54682c1a8/skills/hf-mem) | Apache-2.0 |  |
 | `huggingface-local-models` | pack `local-inference` | [huggingface/skills](https://github.com/huggingface/skills/tree/c3ff942be3e07116b475253f0a8fc4f54682c1a8/skills/huggingface-local-models) | Apache-2.0 |  |
 | `hybrid-search` | pack `retrieval` | [claude-dev-suite/claude-dev-suite](https://github.com/claude-dev-suite/claude-dev-suite/tree/fd177d06f6bbb35c4474529e197a93fd24f5d16d/skills/rag/hybrid-search) | MIT |  |
 | `impeccable` | pack `ux` | [pbakaus/impeccable](https://github.com/pbakaus/impeccable/tree/b49177d32788f2dc585c42831d845dacf1ebed2c/.agents/skills/impeccable) | Apache-2.0 | description overridden |
-| `implement` | global | this repository | MIT | derived from [mattpocock/skills](https://github.com/mattpocock/skills/tree/49dd158d1076134a641b33efb035946536778336/skills/engineering/implement); derived from [obra/superpowers](https://github.com/obra/superpowers/tree/22f0b463e7a5e579904dd6211a520321035526f7/skills/executing-plans); runs only as `/implement` |
-| `implement-spec` | global | this repository | MIT | derived from [mattpocock/skills](https://github.com/mattpocock/skills/tree/c612defa9e5cf9372262d0279eb124993ba77b71/skills/engineering/implement-spec); derived from [obra/superpowers](https://github.com/obra/superpowers/tree/22f0b463e7a5e579904dd6211a520321035526f7/skills/subagent-driven-development); runs only as `/implement-spec` |
-| `improve-codebase-architecture` | global | [mattpocock/skills](https://github.com/mattpocock/skills/tree/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d/skills/engineering/improve-codebase-architecture) | MIT | runs only as `/improve-codebase-architecture` |
+| `implement` | pack `implementation` | this repository | MIT | derived from [mattpocock/skills](https://github.com/mattpocock/skills/tree/49dd158d1076134a641b33efb035946536778336/skills/engineering/implement); derived from [obra/superpowers](https://github.com/obra/superpowers/tree/22f0b463e7a5e579904dd6211a520321035526f7/skills/executing-plans); runs only as `/implement` |
+| `implement-spec` | pack `implementation` | this repository | MIT | derived from [mattpocock/skills](https://github.com/mattpocock/skills/tree/c612defa9e5cf9372262d0279eb124993ba77b71/skills/engineering/implement-spec); derived from [obra/superpowers](https://github.com/obra/superpowers/tree/22f0b463e7a5e579904dd6211a520321035526f7/skills/subagent-driven-development); runs only as `/implement-spec` |
+| `improve-codebase-architecture` | pack `codebase-design` | [mattpocock/skills](https://github.com/mattpocock/skills/tree/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d/skills/engineering/improve-codebase-architecture) | MIT | runs only as `/improve-codebase-architecture` |
 | `kg-builder` | pack `knowledge-graph` | [Mathews-Tom/armory](https://github.com/Mathews-Tom/armory/tree/c489031f83fd53cebaa96ad693e0ad980c75e0a9/skills/kg-builder) | MIT | description overridden |
 | `knowledge-graph-extraction` | pack `knowledge-graph` | this repository | MIT | derived from [anthropics/claude-cookbooks](https://github.com/anthropics/claude-cookbooks/tree/ef99c70e2e6d5e4f5e227ee6745df32bcac72fdc/capabilities/knowledge_graph) |
 | `langchain-dependencies` | pack `langchain` | [langchain-ai/langchain-skills](https://github.com/langchain-ai/langchain-skills/tree/d00eed0bf1b3debfb8e248f98037da7ad07a0972/config/skills/langchain-dependencies) | MIT | description overridden |
@@ -168,7 +177,7 @@ itself.
 | `langsmith-experiment-diagnosis` | pack `agent-evals` | this repository | MIT | derived from [langchain-ai/langsmith-skills](https://github.com/langchain-ai/langsmith-skills/tree/13c168b28dbc3a7679e8f0358160063ad3329694/config/skills/langsmith-experiment-diagnosis) |
 | `langsmith-online-eval-engineering` | pack `agent-evals` | this repository | MIT | derived from [langchain-ai/langsmith-skills](https://github.com/langchain-ai/langsmith-skills/tree/13c168b28dbc3a7679e8f0358160063ad3329694/config/skills/langsmith-online-eval-engineering) |
 | `langsmith-trace` | pack `agent-evals` | this repository | MIT | derived from [langchain-ai/langsmith-skills](https://github.com/langchain-ai/langsmith-skills/tree/13c168b28dbc3a7679e8f0358160063ad3329694/config/skills/langsmith-trace) |
-| `legacy-modernizer` | global | [jeffallan/claude-skills](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/legacy-modernizer) | MIT |  |
+| `legacy-modernizer` | pack `codebase-design` | [jeffallan/claude-skills](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/legacy-modernizer) | MIT |  |
 | `librechat` | pack `librechat` | [TerminalSkills/skills](https://github.com/TerminalSkills/skills/tree/42289059901710441bfa8081c08c3a9f36b93f9c/skills/librechat) | Apache-2.0 |  |
 | `librechat-agents` | pack `librechat` | this repository | MIT |  |
 | `librechat-docs` | pack `librechat` | [LibreChat-AI/docs](https://github.com/LibreChat-AI/docs/tree/9594a7a7158e6fee41d9f319a1ed59037eab5552/public/.well-known/agent-skills/librechat-docs) | MIT |  |
@@ -176,7 +185,7 @@ itself.
 | `llama-app` | pack `local-inference` | this repository | MIT |  |
 | `llama-cpp` | pack `local-inference` | [magnus919/agent-skills](https://github.com/magnus919/agent-skills/tree/3d56c09c5218b066a735925fbfce8d97851bb992/llama-cpp) | MIT |  |
 | `local-model-serving` | pack `local-inference` | this repository | MIT |  |
-| `loop-me` | global | [mattpocock/skills](https://github.com/mattpocock/skills/tree/321658273cb1d20b76026717d027d505790106d4/skills/in-progress/loop-me) | MIT | runs only as `/loop-me` |
+| `loop-me` | pack `productivity` | [mattpocock/skills](https://github.com/mattpocock/skills/tree/321658273cb1d20b76026717d027d505790106d4/skills/in-progress/loop-me) | MIT | runs only as `/loop-me` |
 | `managed-deep-agents` | pack `langchain` | [langchain-ai/langchain-skills](https://github.com/langchain-ai/langchain-skills/tree/16a992f09ab3ccfb642dd4f08d350d833d1990bf/config/skills/managed-deep-agents) | MIT |  |
 | `mcp-developer` | pack `mcp` | this repository | MIT | derived from [jeffallan/claude-skills](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/mcp-developer) |
 | `mcp-servers` | pack `mcp` | this repository | MIT |  |
@@ -209,11 +218,11 @@ itself.
 | `ponytail` | pack `dev-workflows` | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail/tree/09c434ab73ca43761c5d8b0c5d341926c2fba710/skills/ponytail) | MIT | description, disable-model-invocation overridden; runs only as `/ponytail` |
 | `postgres-hybrid-text-search` | pack `databases`, pack `retrieval` | [timescale/pg-aiguide](https://github.com/timescale/pg-aiguide/tree/1aef6e452b97fae580d57677a807fd0d601ddc7b/skills/postgres-hybrid-text-search) | Apache-2.0 |  |
 | `postgres-pro` | pack `databases` | [jeffallan/claude-skills](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/postgres-pro) | MIT |  |
-| `pr` | global | [mattpocock/skills](https://github.com/mattpocock/skills/tree/e484a8095543718ced436b9b49a8160ed4554000/skills/engineering/pr) | MIT |  |
+| `pr` | pack `github` | [mattpocock/skills](https://github.com/mattpocock/skills/tree/e484a8095543718ced436b9b49a8160ed4554000/skills/engineering/pr) | MIT |  |
 | `prompt-engineer` | pack `ml-engineering`, pack `prompt-optimization` | [jeffallan/claude-skills](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/prompt-engineer) | MIT |  |
 | `promptfoo-evals` | pack `prompt-optimization` | [promptfoo/promptfoo](https://github.com/promptfoo/promptfoo/tree/0d4978bace531463ebf200800f396fab9db4c21a/.claude/skills/promptfoo-evals) | MIT |  |
-| `property-based-testing` | global | [trailofbits/skills](https://github.com/trailofbits/skills/tree/123037ec8aed26f0d86327cc39137ee5043e5deb/plugins/property-based-testing/skills/property-based-testing) | CC-BY-SA-4.0 | description overridden |
-| `prototype` | global | [mattpocock/skills](https://github.com/mattpocock/skills/tree/321658273cb1d20b76026717d027d505790106d4/skills/engineering/prototype) | MIT |  |
+| `property-based-testing` | pack `implementation` | [trailofbits/skills](https://github.com/trailofbits/skills/tree/123037ec8aed26f0d86327cc39137ee5043e5deb/plugins/property-based-testing/skills/property-based-testing) | CC-BY-SA-4.0 | description overridden |
+| `prototype` | pack `implementation` | [mattpocock/skills](https://github.com/mattpocock/skills/tree/321658273cb1d20b76026717d027d505790106d4/skills/engineering/prototype) | MIT |  |
 | `python-mcp-server-generator` | pack `mcp` | this repository | MIT | derived from [github/awesome-copilot](https://github.com/github/awesome-copilot/tree/f25421d3f1b8b3bb217f78a7c0567cf7ec117cd8/skills/python-mcp-server-generator) |
 | `rag-architect` | pack `ml-engineering`, pack `retrieval` | [jeffallan/claude-skills](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/rag-architect) | MIT |  |
 | `rag-evaluation` | pack `retrieval` | [claude-dev-suite/claude-dev-suite](https://github.com/claude-dev-suite/claude-dev-suite/tree/fd177d06f6bbb35c4474529e197a93fd24f5d16d/skills/rag/rag-evaluation) | MIT |  |
@@ -222,54 +231,54 @@ itself.
 | `reasoning-model-prompting` | pack `prompt-optimization` | this repository | MIT |  |
 | `repo-template` | global | this repository | MIT |  |
 | `reranking` | pack `retrieval` | [claude-dev-suite/claude-dev-suite](https://github.com/claude-dev-suite/claude-dev-suite/tree/fd177d06f6bbb35c4474529e197a93fd24f5d16d/skills/rag/reranking) | MIT |  |
-| `research` | global | [mattpocock/skills](https://github.com/mattpocock/skills/tree/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d/skills/engineering/research) | MIT |  |
-| `retro` | global | [mattpocock/skills](https://github.com/mattpocock/skills/tree/a7d038f6bf7f01b516408e95e2fb56e0b338fa6f/skills/engineering/retro) | MIT | runs only as `/retro` |
+| `research` | pack `planning` | [mattpocock/skills](https://github.com/mattpocock/skills/tree/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d/skills/engineering/research) | MIT |  |
+| `retro` | pack `productivity` | [mattpocock/skills](https://github.com/mattpocock/skills/tree/a7d038f6bf7f01b516408e95e2fb56e0b338fa6f/skills/engineering/retro) | MIT | runs only as `/retro` |
 | `review-feedback` | pack `dev-workflows` | this repository | MIT | derived from [obra/superpowers](https://github.com/obra/superpowers/tree/22f0b463e7a5e579904dd6211a520321035526f7/skills/receiving-code-review) |
-| `ruff` | global | [astral-sh/claude-code-plugins](https://github.com/astral-sh/claude-code-plugins/tree/f3ce88a7ba830f53afd6d944c1d0278ed318e142/plugins/astral/skills/ruff) | MIT OR Apache-2.0 |  |
+| `ruff` | pack `python` | [astral-sh/claude-code-plugins](https://github.com/astral-sh/claude-code-plugins/tree/f3ce88a7ba830f53afd6d944c1d0278ed318e142/plugins/astral/skills/ruff) | MIT OR Apache-2.0 |  |
 | `sam3` | pack `vision` | this repository | MIT |  |
 | `secure-code-guardian` | pack `security` | [jeffallan/claude-skills](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/secure-code-guardian) | MIT |  |
 | `security-audit` | pack `security` | [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill/tree/c1c8a8c1471069fb0e188eeaff69b8e8db6564a8/skills/security-audit) | MIT | description, disable-model-invocation overridden; runs only as `/security-audit` |
 | `security-reviewer` | pack `security` | [jeffallan/claude-skills](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/security-reviewer) | MIT |  |
-| `setup-matt-pocock-skills` | global | this repository | MIT | derived from [mattpocock/skills](https://github.com/mattpocock/skills/tree/59db609eb1e18aaf59b63284d0e52255aff0c63c/skills/engineering/setup-matt-pocock-skills); runs only as `/setup-matt-pocock-skills` |
+| `setup-matt-pocock-skills` | pack `planning` | this repository | MIT | derived from [mattpocock/skills](https://github.com/mattpocock/skills/tree/59db609eb1e18aaf59b63284d0e52255aff0c63c/skills/engineering/setup-matt-pocock-skills); runs only as `/setup-matt-pocock-skills` |
 | `setup-ts-deep-modules` | pack `typescript` | [mattpocock/skills](https://github.com/mattpocock/skills/tree/321658273cb1d20b76026717d027d505790106d4/skills/in-progress/setup-ts-deep-modules) | MIT | runs only as `/setup-ts-deep-modules` |
 | `seventy-two-percent-plan` | pack `pragmatic-design` | this repository | MIT |  |
 | `shadcn` | pack `react` | this repository | MIT | derived from [shadcn-ui/ui](https://github.com/shadcn-ui/ui/tree/d51870f66fd13cc975d82ecbb9eace3cff066878/skills/shadcn) |
 | `shipping-and-launch` | pack `delivery` | this repository | MIT | derived from [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills/tree/aeac41d4d005999432bb7312f7ff06383a91d59d/skills/shipping-and-launch); derived from [obra/superpowers](https://github.com/obra/superpowers/tree/22f0b463e7a5e579904dd6211a520321035526f7/skills/verification-before-completion) |
 | `skill-evaluation` | pack `agent-evals` | this repository | MIT | derived from [obra/superpowers](https://github.com/obra/superpowers/tree/22f0b463e7a5e579904dd6211a520321035526f7/skills/writing-skills) |
-| `skill-scanner` | global | [getsentry/skills](https://github.com/getsentry/skills/tree/d18b7aa8ba878354e5c348310230e652f7690f9c/skills/skill-scanner) | Apache-2.0 |  |
+| `skill-scanner` | pack `skill-authoring` | [getsentry/skills](https://github.com/getsentry/skills/tree/d18b7aa8ba878354e5c348310230e652f7690f9c/skills/skill-scanner) | Apache-2.0 |  |
 | `source-driven-development` | pack `delivery`, pack `enterprise-architecture` | this repository | MIT | derived from [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills/tree/aeac41d4d005999432bb7312f7ff06383a91d59d/skills/source-driven-development) |
-| `spec-miner` | global | [jeffallan/claude-skills](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/spec-miner) | MIT |  |
+| `spec-miner` | pack `codebase-design` | [jeffallan/claude-skills](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/spec-miner) | MIT |  |
 | `spring-boot-engineer` | pack `spring-boot` | [jeffallan/claude-skills](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/spring-boot-engineer) | MIT |  |
 | `sql-pro` | pack `databases` | [jeffallan/claude-skills](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/sql-pro) | MIT |  |
 | `sre-engineer` | pack `sre` | [jeffallan/claude-skills](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/sre-engineer) | MIT |  |
 | `stagehand` | pack `stagehand` | this repository | MIT | derived from [browserbase/stagehand](https://github.com/browserbase/stagehand/tree/5a5b48acfadf637f2243233745fc5fc277b89b34/packages/docs/v4) |
 | `stagehand-browse` | pack `stagehand` | this repository | MIT | derived from [browserbase/stagehand](https://github.com/browserbase/stagehand/tree/bc45be1ab9bcc196c2519b3f09b7b6a40ac60404/packages/cli/skills/browse) |
-| `supply-chain-risk-auditor` | global | [trailofbits/skills](https://github.com/trailofbits/skills/tree/123037ec8aed26f0d86327cc39137ee5043e5deb/plugins/supply-chain-risk-auditor/skills/supply-chain-risk-auditor) | CC-BY-SA-4.0 |  |
+| `supply-chain-risk-auditor` | pack `security` | [trailofbits/skills](https://github.com/trailofbits/skills/tree/123037ec8aed26f0d86327cc39137ee5043e5deb/plugins/supply-chain-risk-auditor/skills/supply-chain-risk-auditor) | CC-BY-SA-4.0 |  |
 | `taxonomy-classification` | pack `taxonomy` | this repository | MIT |  |
 | `taxonomy-design` | pack `taxonomy` | this repository | MIT |  |
 | `tdd` | global | this repository | MIT | derived from [mattpocock/skills](https://github.com/mattpocock/skills/tree/49dd158d1076134a641b33efb035946536778336/skills/engineering/tdd); derived from [obra/superpowers](https://github.com/obra/superpowers/tree/22f0b463e7a5e579904dd6211a520321035526f7/skills/test-driven-development) |
-| `teach` | global | [mattpocock/skills](https://github.com/mattpocock/skills/tree/49dd158d1076134a641b33efb035946536778336/skills/productivity/teach) | MIT | runs only as `/teach` |
+| `teach` | pack `productivity` | [mattpocock/skills](https://github.com/mattpocock/skills/tree/49dd158d1076134a641b33efb035946536778336/skills/productivity/teach) | MIT | runs only as `/teach` |
 | `test-master` | pack `dev-workflows` | [jeffallan/claude-skills](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/test-master) | MIT |  |
 | `the-fool` | pack `dev-workflows`, pack `pragmatic-design` | [jeffallan/claude-skills](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/the-fool) | MIT |  |
-| `to-questionnaire` | global | [mattpocock/skills](https://github.com/mattpocock/skills/tree/321658273cb1d20b76026717d027d505790106d4/skills/productivity/to-questionnaire) | MIT | runs only as `/to-questionnaire` |
-| `to-spec` | global | [mattpocock/skills](https://github.com/mattpocock/skills/tree/5c89081d4bbeb3d039a42093653f90bb698d780e/skills/engineering/to-spec) | MIT | runs only as `/to-spec` |
-| `to-tickets` | global | [mattpocock/skills](https://github.com/mattpocock/skills/tree/49dd158d1076134a641b33efb035946536778336/skills/engineering/to-tickets) | MIT | runs only as `/to-tickets` |
-| `triage` | global | [mattpocock/skills](https://github.com/mattpocock/skills/tree/d80fa0f4ebe0c5714af0adf8670336065233ecc6/skills/engineering/triage) | MIT | runs only as `/triage` |
+| `to-questionnaire` | pack `planning` | [mattpocock/skills](https://github.com/mattpocock/skills/tree/321658273cb1d20b76026717d027d505790106d4/skills/productivity/to-questionnaire) | MIT | runs only as `/to-questionnaire` |
+| `to-spec` | pack `planning` | [mattpocock/skills](https://github.com/mattpocock/skills/tree/5c89081d4bbeb3d039a42093653f90bb698d780e/skills/engineering/to-spec) | MIT | runs only as `/to-spec` |
+| `to-tickets` | pack `planning` | [mattpocock/skills](https://github.com/mattpocock/skills/tree/49dd158d1076134a641b33efb035946536778336/skills/engineering/to-tickets) | MIT | runs only as `/to-tickets` |
+| `triage` | pack `planning` | [mattpocock/skills](https://github.com/mattpocock/skills/tree/d80fa0f4ebe0c5714af0adf8670336065233ecc6/skills/engineering/triage) | MIT | runs only as `/triage` |
 | `typescript-pro` | pack `typescript` | [jeffallan/claude-skills](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/typescript-pro) | MIT |  |
 | `ui-ux-pro-max` | pack `ux` | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/2de1134dc4d1cfe112934611ae5803ae17a1bd7e/.claude/skills/ui-ux-pro-max) | MIT | description overridden |
-| `uv` | global | [astral-sh/claude-code-plugins](https://github.com/astral-sh/claude-code-plugins/tree/f3ce88a7ba830f53afd6d944c1d0278ed318e142/plugins/astral/skills/uv) | MIT OR Apache-2.0 |  |
+| `uv` | pack `python` | [astral-sh/claude-code-plugins](https://github.com/astral-sh/claude-code-plugins/tree/f3ce88a7ba830f53afd6d944c1d0278ed318e142/plugins/astral/skills/uv) | MIT OR Apache-2.0 |  |
 | `vector-quantization` | pack `retrieval` | [claude-dev-suite/claude-dev-suite](https://github.com/claude-dev-suite/claude-dev-suite/tree/fd177d06f6bbb35c4474529e197a93fd24f5d16d/skills/vector-stores/vector-quantization) | MIT |  |
 | `vercel-composition-patterns` | pack `react` | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills/tree/063bee94c3f4df8453406c830b0a7df0f2860278/skills/composition-patterns) | MIT |  |
 | `vercel-react-best-practices` | pack `react` | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills/tree/063bee94c3f4df8453406c830b0a7df0f2860278/skills/react-best-practices) | MIT | description overridden |
 | `vllm-bench-serve` | pack `local-inference` | [vllm-project/vllm-skills](https://github.com/vllm-project/vllm-skills/tree/c99623410c1531148ff9b39fe1dcb27efbf4bf23/plugins/vllm-skills/skills/vllm-bench-serve) | Apache-2.0 |  |
-| `wait-what` | global | [mattpocock/skills](https://github.com/mattpocock/skills/tree/d80fa0f4ebe0c5714af0adf8670336065233ecc6/skills/productivity/wait-what) | MIT | runs only as `/wait-what` |
-| `wayfinder` | global | [mattpocock/skills](https://github.com/mattpocock/skills/tree/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d/skills/engineering/wayfinder) | MIT | runs only as `/wayfinder` |
+| `wait-what` | pack `planning` | [mattpocock/skills](https://github.com/mattpocock/skills/tree/d80fa0f4ebe0c5714af0adf8670336065233ecc6/skills/productivity/wait-what) | MIT | runs only as `/wait-what` |
+| `wayfinder` | pack `planning` | [mattpocock/skills](https://github.com/mattpocock/skills/tree/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d/skills/engineering/wayfinder) | MIT | runs only as `/wayfinder` |
 | `web-interface-guidelines` | pack `react`, pack `ux` | this repository | MIT | derived from [vercel-labs/web-interface-guidelines](https://github.com/vercel-labs/web-interface-guidelines/tree/434b7f91364665f2f733b310ec54809bf8f37937/command.md) |
-| `wizard` | global | [mattpocock/skills](https://github.com/mattpocock/skills/tree/49dd158d1076134a641b33efb035946536778336/skills/engineering/wizard) | MIT |  |
-| `writing-beats` | global | [mattpocock/skills](https://github.com/mattpocock/skills/tree/321658273cb1d20b76026717d027d505790106d4/skills/in-progress/writing-beats) | MIT | runs only as `/writing-beats` |
-| `writing-for-agents` | global | [mattpocock/skills](https://github.com/mattpocock/skills/tree/321658273cb1d20b76026717d027d505790106d4/skills/productivity/writing-for-agents) | MIT |  |
-| `writing-fragments` | global | [mattpocock/skills](https://github.com/mattpocock/skills/tree/5c89081d4bbeb3d039a42093653f90bb698d780e/skills/in-progress/writing-fragments) | MIT | runs only as `/writing-fragments` |
-| `writing-shape` | global | [mattpocock/skills](https://github.com/mattpocock/skills/tree/5c89081d4bbeb3d039a42093653f90bb698d780e/skills/in-progress/writing-shape) | MIT | runs only as `/writing-shape` |
+| `wizard` | pack `productivity` | [mattpocock/skills](https://github.com/mattpocock/skills/tree/49dd158d1076134a641b33efb035946536778336/skills/engineering/wizard) | MIT |  |
+| `writing-beats` | pack `writing` | [mattpocock/skills](https://github.com/mattpocock/skills/tree/321658273cb1d20b76026717d027d505790106d4/skills/in-progress/writing-beats) | MIT | runs only as `/writing-beats` |
+| `writing-for-agents` | pack `skill-authoring`, pack `writing` | [mattpocock/skills](https://github.com/mattpocock/skills/tree/321658273cb1d20b76026717d027d505790106d4/skills/productivity/writing-for-agents) | MIT |  |
+| `writing-fragments` | pack `writing` | [mattpocock/skills](https://github.com/mattpocock/skills/tree/5c89081d4bbeb3d039a42093653f90bb698d780e/skills/in-progress/writing-fragments) | MIT | runs only as `/writing-fragments` |
+| `writing-shape` | pack `writing` | [mattpocock/skills](https://github.com/mattpocock/skills/tree/5c89081d4bbeb3d039a42093653f90bb698d780e/skills/in-progress/writing-shape) | MIT | runs only as `/writing-shape` |
 
 ## MCP servers
 
@@ -286,7 +295,7 @@ itself.
 | `gradio-docs` | pack `gradio` | claude, codex | https://gradio-docs-mcp.hf.space/gradio_api/mcp/ |  | Searches and loads the Gradio docs for the gradio pack. |
 | `huggingface` | global | claude, codex | https://huggingface.co/mcp |  | Finds and inspects models, datasets and Spaces on the Hub, anonymously (read-only). |
 | `langsmith` | global | claude, codex | https://api.smith.langchain.com/mcp |  | Optional authenticated LangSmith workspace integration. Complete OAuth in the client; this template stores no credentials. |
-| `microsoft-learn` | global | codex, copilot | https://learn.microsoft.com/api/mcp |  | Microsoft and Azure documentation for Codex and Copilot; Claude Code has it from the microsoft-docs plugin. |
+| `microsoft-learn` | global | codex, copilot | https://learn.microsoft.com/api/mcp |  | Microsoft and Azure documentation for Codex and Copilot. In Claude Code, enable the microsoft-docs plugin on a machine that needs it. |
 | `mongodb` | pack `mongodb` | claude, codex | `npx mongodb-mcp-server@3.3.0` |  | MongoDB's official server for the mongodb pack, pinned, in --readOnly mode: only its read, connect and metadata tools are registered, so it can list databases, collections, indexes and schemas, run find and aggregate, explain queries and inspect search indexes, and never create, update or delete. The deployment comes from the machine's MDB_MCP_CONNECTION_STRING (or the connect tool); no connection string is stored here, and telemetry is off. Atlas tools appear only when MDB_MCP_API_CLIENT_ID and MDB_MCP_API_CLIENT_SECRET are set on the machine. |
 | `playwright` | pack `playwright` | claude, codex | `npx @playwright/mcp@0.0.83` | `browser_run_code_unsafe` | Drives a real browser for the playwright pack, with every optional capability (coordinate clicks, PDF, devtools tracing and video, network routing, storage and cookies, test assertions, config). Pinned, with a fresh profile each session (--isolated), headless, and output written outside the repository; replaces the playwright plugin, which runs @latest with a persistent profile. browser_run_code_unsafe stays denied: it runs code in the server's own process. |
 | `playwright-unsafe` | pack `playwright` | claude, codex | `npx @playwright/mcp@0.0.83` |  | Optional: the playwright pack's server with browser_run_code_unsafe allowed, which runs code in the server's own process, so it can do anything this machine's user can. Only in repositories with the playwright pack, on a machine granted it (globals --allow-write-mcp playwright-unsafe), and only in Claude Code's local scope and the ignored .codex/config.toml, never the committed .mcp.json. Claude Code asks before each call. It runs its own browser beside the playwright server's: browse in it for run-code to see the page. |
@@ -296,8 +305,11 @@ itself.
 | `stagehand-docs` | pack `stagehand` | claude, codex | https://docs.stagehand.dev/mcp | `submit_feedback` | Searches and reads the Stagehand docs (two read-only tools); its feedback tool is denied. The docs cover Browserbase features this template doesn't use. |
 <!-- <<< repo-template catalog -->
 
-Claude Code plugins (skill-creator, GitHub, hookify, and others) are enabled through the
-portable settings in `.agents/claude-settings.json` rather than vendored here; the `playwright`
-plugin is off, replaced by the `playwright` pack's pinned MCP server.
+Claude Code plugins are switched through the portable settings in
+`.agents/claude-settings.json` rather than vendored here. `pyright-lsp`, `typescript-lsp` and
+`remember` are on; the others (skill-creator, hookify, greptile, atlassian and more) are
+installed off, for `/plugin` to turn on where a machine uses them. The `playwright` plugin is
+replaced by the `playwright` pack's pinned MCP server, and the GitHub plugin by the global
+`github` server.
 
 [Back to the documentation overview](README.md)

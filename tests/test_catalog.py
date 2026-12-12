@@ -72,6 +72,34 @@ def test_the_global_skills_leave_codex_room() -> None:
     assert total <= CODEX_BUDGET // 2, f"{total} characters"
 
 
+GLOBAL_SKILLS = {"code-review", "diagnosing-bugs", "github-workflow", "repo-template", "tdd"}
+GLOBAL_LISTING = 1_500  # characters of names and descriptions that every session starts with
+DEFAULT_PLUGINS = {"pyright-lsp", "remember", "typescript-lsp"}
+
+
+def test_the_global_skills_are_the_minimal_set() -> None:
+    """A global skill's name and description load in every session on every machine, so the
+    set changes here, on purpose. Every other skill is a pack skill a repository selects."""
+    in_packs = {name for skills in PACKS.values() for name in skills}
+    total = 0
+    for name in GLOBAL_SKILLS:
+        fields = read_fields((ROOT / ".agents/skills" / name / "SKILL.md").read_text())
+        total += len(name) + len(fields["description"])
+
+    assert set(SKILLS) - in_packs == GLOBAL_SKILLS
+    assert total <= GLOBAL_LISTING, f"{total} characters"
+
+
+def test_plugins_on_by_default_are_the_minimal_set() -> None:
+    """A plugin's skills and MCP tools are listed in every Claude Code session. The language
+    servers list nothing; every other plugin but remember is installed off, for `/plugin` to
+    turn on where a machine uses it."""
+    portable = json.loads((ROOT / ".agents/claude-settings.json").read_text())["portable"]
+    enabled = {name.split("@")[0] for name, on in portable["enabledPlugins"].items() if on}
+
+    assert enabled == DEFAULT_PLUGINS
+
+
 @pytest.mark.parametrize("name", sorted(p.name for p in (ROOT / ".agents").glob("*.json")))
 def test_every_catalog_data_file_is_committed(name: str) -> None:
     """`/.agents/*` is ignored with re-includes; a new data file must be re-included too."""

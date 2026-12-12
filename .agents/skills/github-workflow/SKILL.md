@@ -25,8 +25,9 @@ is not automatically loaded by every client.
 
 ## Pull requests
 
-Read the repository's PR template and contribution rules. Use the existing `pr` skill for the
-body's evidence and rollback details while retaining required repository headings. Reuse current
+Read the repository's PR template and contribution rules. Use the `pr` skill (`github` pack),
+where the repository has it, for the body's evidence and rollback details while retaining
+required repository headings. Reuse current
 verification; identify the tested revision and any material limits. Write multiline text to a
 file and pass `--body-file` instead of constructing shell-interpolated bodies.
 
@@ -45,7 +46,8 @@ with a fast-forward; use a separate worktree when the active checkout contains u
 Identify the failed run, job and revision using `gh pr checks`, `gh run view` and failed-job logs.
 Redact credentials and private payloads from reports. Distinguish an application failure from an
 infrastructure/authentication failure before rerunning. A workflow rerun can deploy or spend money;
-its scope must fit the task. Use `github-actions-hardening` when changing workflow security.
+its scope must fit the task. Use `github-actions-hardening` (`github` pack) when changing
+workflow security.
 
 References: [GitHub CLI manual](https://cli.github.com/manual/),
 [merge head matching](https://cli.github.com/manual/gh_pr_merge),

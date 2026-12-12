@@ -84,7 +84,7 @@ Read the profile: `grep -h '"profile"' <repo>/.repo-template.json <repo>/.git/re
      `@AGENTS.md`.
    - **`CONTEXT.md (now GLOSSARY.md …)`**: `git mv CONTEXT.md GLOSSARY.md`, move the Purpose and
      Boundaries sections into `AGENTS.md`, and keep only terms in the glossary, in the format the
-     `domain-modeling` skill describes. Then repoint every reference: `git grep -n CONTEXT.md`.
+     `domain-modeling` skill (`planning` or `codebase-design` pack) describes. Then repoint every reference: `git grep -n CONTEXT.md`.
    - **`(Git wouldn't ignore this link; …)`**: the machine's global Git ignore doesn't reach this
      repository. Ask the user to run `repo-template globals` (it writes the ignore block into the
      file Git reads), or add `.claude/`, `.agents/` and `.codex/` to the repository's `.gitignore`.
@@ -197,6 +197,28 @@ For agents and scripts, use `check` then `update --no-input` with repeatable `--
 `--remove-pack` and `--remove-skill`; the picker requires a terminal. First adoption still
 needs the appropriate profile flag. Global skills are handled by `globals`.
 
+Five skills are global: `repo-template`, `code-review`, `diagnosing-bugs`, `tdd` and
+`github-workflow`. Every other skill, including the ones that were global before, is a pack
+skill: a session has it only where the repository selected it. Match the work to a pack:
+
+- `python`: `uv` and `ruff`, for a Python repository.
+- `planning`: grilling, `research`, `to-spec`, `to-tickets`, `triage`, `wayfinder`,
+  `domain-modeling` and `setup-matt-pocock-skills`.
+- `implementation`: `implement`, `implement-spec`, `prototype`, `property-based-testing`.
+- `codebase-design`: `codebase-design`, `domain-modeling`, `improve-codebase-architecture`,
+  `legacy-modernizer`, `spec-miner`.
+- `docker`: Dockerfiles, Compose, GPU serving, and guardrails for destructive commands.
+- `github`: `github-issues`, `pr`, `github-actions-hardening`, `git-guardrails-claude-code`.
+- `productivity`: `handoff`, `claude-handoff`, `retro`, `teach`, `loop-me`, `wizard`.
+- `writing`: `writing-for-agents`, `code-documenter` and the shape, beats and fragments skills.
+- `skill-authoring`: `skill-scanner`, `find-skills`, `writing-for-agents`.
+
+`fastapi` now includes the `fastapi` skill, and `security` the `supply-chain-risk-auditor`.
+When the task needs one skill, select it alone (`--skill research`). When the user asks for a
+skill the session doesn't have, find it with `globals --list skills --repo <repo>` and offer
+to add it. In Claude Code, three plugins are on by default (`pyright-lsp`, `typescript-lsp`,
+`remember`); the user turns any other on with `/plugin`, and `globals` keeps that choice.
+
 Individual selections live in `individual_skills` alongside `skill_packs`. They bring a
 skill's resources, but not siblings or pack MCP servers; choose the pack if those are needed.
 Removing one selection preserves skills still supplied by another selection. Version 0.6.0
@@ -206,9 +228,9 @@ Domain skills (LangChain, Gradio, knowledge graphs, TypeScript) load in reposito
 the skill or its pack; `~/.agents/skill-packs.json` defines the packs. Add one when the repository uses
 that framework: `repo-template update <repo> --pack <name>` records it under `skill_packs` and
 links its skills into the repository's `.claude/skills/` (Claude Code) and `.agents/skills/`
-(Codex), where Git ignores them. To remove a pack, run `update --remove-pack <name>`. Add `dev-workflows` only when the user asks for it: its review,
-debugging, testing,
-architecture and requirements skills overlap global ones. The pack also includes standalone
+(Codex), where Git ignores them. To remove a pack, run `update --remove-pack <name>`. Add
+`dev-workflows` only when the user asks for it: its review, debugging and testing skills
+overlap the global ones. The pack also includes standalone
 Ponytail, invoked explicitly with `/ponytail full` for the smallest complete implementation
 (`lite` presents the smaller option; `ultra` challenges scope). Say "stop ponytail" to end its
 session mode. Its plugin hooks and dashboard are not installed. `atlassian` needs an Atlassian
@@ -290,7 +312,7 @@ Full-baseline repositories receive `docs/agents/workflow.md` as a seed. New AGEN
 to it; existing AGENTS and edited guides stay untouched. Offer the pointer for an existing guide
 only when relevant. Packs-only/personal adoption writes no project guidance. The setup skill
 configures missing tracker/triage/domain choices for installed workflows, not the skills themselves.
-Use `setup-matt-pocock-skills` only when those conventions are needed; local specs, ordinary tests
+Use `setup-matt-pocock-skills` (`planning` pack) only when those conventions are needed; local specs, ordinary tests
 and debugging need no tracker setup. Keep CLAUDE import stubs and shared AGENTS authority intact.
 
 ## MCP development baseline

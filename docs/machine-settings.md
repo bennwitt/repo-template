@@ -142,6 +142,11 @@ made on this machine:
   you add inside a portable matcher group), and values you already had before your first
   `globals` run.
 
+Plugins are installed off unless every session needs them: `pyright-lsp`, `typescript-lsp`
+and `remember` are on, and a plugin such as `greptile`, `atlassian`, `chrome-devtools-mcp`,
+`microsoft-docs`, `hookify`, `skill-creator` or `claude-code-setup` waits for `/plugin` on a
+machine that uses it. A plugin that is on lists its skills and MCP tools in every session.
+
 To **change a portable setting for every machine**, edit `.agents/claude-settings.json` here,
 commit, then `git pull && repo-template globals` elsewhere. A `/plugin` toggle or a hand edit of
 `~/.claude/settings.json` stays on that machine. To **take the standard's value back** for an

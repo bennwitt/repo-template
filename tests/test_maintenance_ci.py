@@ -49,6 +49,7 @@ def test_unsuccessful_checks_never_allow_merge(conclusion):
         "src/run.py",
         ".git/config",
         ".agents/skills/skill-scanner/SKILL.md",
+        ".agents/packs/skill-scanner/SKILL.md",
         ".agents/packs/x/script.py",
         ".agents/packs/x/../../config",
     ],

@@ -140,16 +140,17 @@ it to work or what to do when a workflow is unavailable.
 | --- | --- | --- | --- |
 | `software-engineer` | `delivery` pack | Pair quality gates with global `tdd`. | Use personal `tdd` and the project's own checks. |
 | `ai-engineer` | `agent-patterns` pack, `skill-evaluation` | Add a framework skill when a dependency is known. | Use supplied traces and local fixtures for evaluation. |
-| `ai-solutions-architect` | `enterprise-architecture` pack, optional `hybrid-search` | Use the review with supplied documents. Add global `research` when public source research is requested. | Use the same documents. Consult approved Microsoft Learn access when a public service fact needs verification. |
-| `researcher` | `source-driven-development` for SDK claims | Use global `research` for a separate investigation. | Start with local package versions and supplied primary sources. Mark facts still requiring retrieval. |
+| `ai-solutions-architect` | `enterprise-architecture` pack, optional `hybrid-search` | Use the review with supplied documents. Add `research` (`--skill research` or the `planning` pack) when public source research is requested. | Use the same documents. Consult approved Microsoft Learn access when a public service fact needs verification. |
+| `researcher` | `source-driven-development` for SDK claims | Use `research` (`--skill research`) for a separate investigation. | Start with local package versions and supplied primary sources. Mark facts still requiring retrieval. |
 | `technical-leader` | `review-feedback`, `shipping-and-launch` | Pair findings with global `code-review`. | Use personal `code-review` and local readiness evidence. |
-| `business-analyst` | `feature-forge` | Global `to-spec` can turn settled requirements into a spec. | Use the skill's interview and acceptance criteria with a supplied brief. |
+| `business-analyst` | `feature-forge` | `to-spec` (`planning` pack) can turn settled requirements into a spec. | Use the skill's interview and acceptance criteria with a supplied brief. |
 | `professional-productivity` | No additional pack required for a draft | Use supplied meeting notes to draft decisions, explicit owners and open questions. | Same offline task. Communication and tenant integrations have separate approval. |
-| `continuous-learning` | Pick the skill being learned, e.g. `hybrid-search` | Use global `teach` in a dedicated learning workspace. | Use a local exercise with a worked example and a held-out question. A dedicated learning skill is a catalog gap here. |
+| `continuous-learning` | Pick the skill being learned, e.g. `hybrid-search` | Use `teach` (`--skill teach` or the `productivity` pack) in a dedicated learning workspace. | Use a local exercise with a worked example and a held-out question. A dedicated learning skill is a catalog gap here. |
 
 Claude Code and Codex use repository skill links in `.claude/skills` and `.agents/skills`.
-On the Azure host, selected workspace skills land in `.github/skills`. Copilot setup supplies a
-smaller global set. Check the machine-specific listing before depending on a global skill.
+On the Azure host, selected workspace skills land in `.github/skills`. Five skills are global
+for Claude Code and Codex (`repo-template`, `code-review`, `diagnosing-bugs`, `tdd`,
+`github-workflow`); Copilot setup supplies the first four. Select every other skill for the project.
 For other packs inspect their server list. Choosing individual skills lets you compose procedures
 without selecting pack MCPs. An unavailable service can leave a verification question open.
 Authentication, external data transfer, spending and write access retain their existing boundaries.

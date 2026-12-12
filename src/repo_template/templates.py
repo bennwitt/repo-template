@@ -95,14 +95,17 @@ Format only project-owned files, never recursively through installed skill symli
 
 | Work | Preferred skills | Availability |
 | --- | --- | --- |
-| Clarify requirements | grilling, to-spec | global |
+| Clarify requirements | grilling, to-spec | planning pack |
 | Decide how much to design | seventy-two-percent-plan | pragmatic-design pack |
-| Break an agreed spec into tasks | to-tickets | global |
-| Implement an agreed scope | implement; implement-spec for a task graph | global |
+| Break an agreed spec into tasks | to-tickets | planning pack |
+| Implement an agreed scope | implement; implement-spec for a task graph | implementation pack |
 | Test behavior or diagnose a failure | tdd, diagnosing-bugs | global |
 | Review requirements and standards | code-review | global |
 | GitHub repositories, PRs and CI | github-workflow | global |
-| GitHub issue tracking | github-issues | global |
+| GitHub issue tracking and PR descriptions | github-issues, pr | github pack |
+| Python dependencies, linting and formatting | uv, ruff | python pack |
+| Dockerfiles and Compose | docker-build-strategies, docker-compose-patterns | docker pack |
+| Understand or reshape a codebase | codebase-design, domain-modeling | codebase-design pack |
 | Address incoming review findings | review-feedback | dev-workflows pack or individual |
 | Compare or regression-test agent skills | skill-evaluation | agent-evals pack or individual |
 | Simplify or retire code | code-simplification, deprecation-and-migration | dev-workflows pack |
@@ -121,6 +124,9 @@ Format only project-owned files, never recursively through installed skill symli
 | Design retries and API compatibility | api-and-interface-design | api pack |
 | Assess release readiness | shipping-and-launch | delivery pack |
 
+Five skills are global: repo-template, code-review, diagnosing-bugs, tdd and github-workflow.
+Every other skill reaches a session only through a pack or an individual selection.
+
 Use one implementation/testing workflow for a task. Add focused domain checks when relevant;
 don't run competing lifecycle routers. Small changes do not require every phase. Preserve the
 project's test seams and prior decisions instead of reopening settled questions.
@@ -131,8 +137,9 @@ user's request can supply requirements without an issue tracker. Report unavaila
 
 ## Configure only what is missing
 
-`setup-matt-pocock-skills` configures an already installed workflow. Use it when tracker-dependent
-work needs missing conventions in `docs/agents/issue-tracker.md`, `triage-labels.md` or `domain.md`.
+`setup-matt-pocock-skills` (planning pack) configures an already installed workflow. Use it
+when tracker-dependent work needs missing conventions in `docs/agents/issue-tracker.md`,
+`triage-labels.md` or `domain.md`.
 Local Markdown is supported; a remote is not required for local work. Ordinary tests, debugging
 and review of a supplied spec do not require setup. Read existing conventions first.
 
@@ -147,8 +154,9 @@ push, open or merge PRs, change trackers, deploy or delete data. Prior authoriza
 Readiness is a scoped assessment, not deployment permission. Keep agent-session and pre-push
 hooks nonblocking; enforce project quality gates in checks, pre-commit or CI.
 
-For substantial implementation, use the execution-record reference in `implement` to preserve
-plan identity, completed outputs, decisions, test evidence and pending findings across handoffs.
+For substantial implementation, use the execution-record reference in `implement`
+(implementation pack) to preserve plan identity, completed outputs, decisions, test evidence
+and pending findings across handoffs.
 On resumption, compare the record with current plan contents, commits and uncommitted work;
 reopen invalidated work instead of repeating completed tasks. Small edits need no extra ledger.
 

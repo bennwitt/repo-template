@@ -1426,19 +1426,21 @@ class _Scanner(FakeScanner):
         pass
 
 
+@pytest.mark.parametrize("home", [".agents/packs", ".agents/skills"])
 def test_head_scanner_runs_heads_scanner_from_an_empty_folder(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, home: str
 ) -> None:
     """uv is a stub that records how it was run: the committed scanner, no config, pinned
-    dependencies, and a working directory outside the staged skill."""
+    dependencies, and a working directory outside the staged skill. The scanner is a pack
+    skill; an older catalog holds it among the global ones."""
     from repo_template.upstream import HeadScanner
 
     github = FakeGitHub()
     root = _catalog(tmp_path, github, V1)
-    scanner_dir = root / ".agents/skills/skill-scanner/scripts"
+    scanner_dir = root / home / "skill-scanner/scripts"
     scanner_dir.mkdir(parents=True)
     (scanner_dir / "scan_skill.py").write_text("# committed\n")
-    _git(root, "add", "-f", ".agents/skills/skill-scanner")
+    _git(root, "add", "-f", f"{home}/skill-scanner")
     _git(root, "commit", "-qm", "scanner")
     (scanner_dir / "scan_skill.py").write_text("# edited, not committed\n")
     bin_dir = tmp_path / "bin"

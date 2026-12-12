@@ -2,32 +2,42 @@
 
 Use the table to find a skill for the work in front of you. For instructions that belong in an adopted project, see the [agent workflow guide](agents/workflow.md).
 
-A typical feature moves through these skills:
+A typical feature moves through these skills, from the `planning` and `implementation` packs
+and the global `code-review`:
 
 ```mermaid
 flowchart LR
   G["/grill-with-docs<br/>stress-test the idea"] --> S["/to-spec"] --> T["/to-tickets"] --> I["/implement"] --> R["code-review"]
 ```
 
-| When you want to… | Use |
-| --- | --- |
-| Bring a repository to this standard | `repo-template` (this repository's own skill: check, update, resolve preserved files, packs) |
-| Find the right skill or flow | `/ask-matt` |
-| Stress-test a plan | `grilling`, `/grill-me`, `/grill-with-docs` (also writes ADRs and glossary terms) |
-| Turn a discussion into work | `/to-spec`, `/to-tickets`, `/wayfinder` (work larger than one session) |
-| Build | `/implement`, `/implement-spec`, `tdd`, `prototype` |
-| Simplify an implementation | `/ponytail full` (optional `dev-workflows` pack; explicit session mode) |
-| Audit security with independent verification | `/security-audit` (optional `security` pack; explicit invocation) |
-| Fix a hard bug or regression | `diagnosing-bugs` |
-| Stop and question an approach | `/wait-what` |
-| Improve structure | `/improve-codebase-architecture`, `codebase-design`, `domain-modeling` |
-| Review changes | `code-review` (against repository standards and against the spec) |
-| Describe a PR | `pr` |
-| Manage issues | `/triage`, `/to-questionnaire` |
-| Pause and resume | `/handoff`, `/claude-handoff` |
-| Write | `writing-for-agents`, `/writing-fragments`, `/writing-shape`, `/writing-beats` |
-| Research, learn, reflect | `research`, `/teach`, `/loop-me`, `/retro` |
-| Steps only a human can do | `wizard` |
+| When you want to… | Use | Comes from |
+| --- | --- | --- |
+| Bring a repository to this standard | `repo-template` (this repository's own skill: check, update, resolve preserved files, packs) | global |
+| Fix a hard bug or regression | `diagnosing-bugs` | global |
+| Build test-first | `tdd` | global |
+| Review changes | `code-review` (against repository standards and against the spec) | global |
+| Work with GitHub repositories, PRs and CI | `github-workflow` | global |
+| Find the right skill or flow | `/ask-matt` | `planning` pack |
+| Stress-test a plan | `grilling`, `/grill-me`, `/grill-with-docs` (also writes ADRs and glossary terms) | `planning` pack |
+| Turn a discussion into work | `/to-spec`, `/to-tickets`, `/wayfinder` (work larger than one session) | `planning` pack |
+| Manage issues | `/triage`, `/to-questionnaire` | `planning` pack |
+| Research a question | `research` | `planning` pack |
+| Stop and question an approach | `/wait-what` | `planning` pack |
+| Build from a spec or prototype an idea | `/implement`, `/implement-spec`, `prototype`, `property-based-testing` | `implementation` pack |
+| Improve structure | `/improve-codebase-architecture`, `codebase-design`, `domain-modeling` | `codebase-design` pack |
+| Describe a PR, track issues, harden Actions | `pr`, `github-issues`, `github-actions-hardening` | `github` pack |
+| Manage a Python project | `uv`, `ruff` | `python` pack |
+| Write Dockerfiles and Compose services | `docker-build-strategies`, `docker-compose-patterns`, `compose-gpu-serving` | `docker` pack |
+| Pause and resume | `/handoff`, `/claude-handoff` | `productivity` pack |
+| Learn and reflect | `/teach`, `/loop-me`, `/retro` | `productivity` pack |
+| Steps only a human can do | `wizard` | `productivity` pack |
+| Write | `writing-for-agents`, `/writing-fragments`, `/writing-shape`, `/writing-beats`, `code-documenter` | `writing` pack |
+| Write or vet a skill | `writing-for-agents`, `skill-scanner`, `find-skills` | `skill-authoring` pack |
+| Simplify an implementation | `/ponytail full` (explicit session mode) | `dev-workflows` pack |
+| Audit security with independent verification | `/security-audit` (explicit invocation) | `security` pack |
+
+Five skills are global. Add the others to a repository with `repo-template update . --pack NAME`
+or one at a time with `--skill NAME`; see [minimal global defaults](skill-packs.md#minimal-global-defaults).
 
 `setup-matt-pocock-skills` configures already installed workflows: tracker, triage labels and
 domain-doc locations in `docs/agents/*.md`. Run it when tracker-dependent work needs missing

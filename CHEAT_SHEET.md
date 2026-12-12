@@ -108,7 +108,9 @@ repo-template update . --select          # interactive picker → preview → co
 In the picker: toggle numbers or `pack:NAME` / `skill:NAME`; `packs`, `skills`, `all` or
 `/search` changes the view; `done` previews; `q` cancels. Add `--packs-only` or `--personal`
 for first adoption where appropriate. Existing profiles are remembered. A full-baseline
-update also previews and applies baseline changes. Global skills are installed by `globals`.
+update also previews and applies baseline changes. `globals` installs five global skills
+(`repo-template`, `code-review`, `diagnosing-bugs`, `tdd`, `github-workflow`); the rest come
+from packs, for example `--pack python` for `uv` and `ruff` or `--pack planning` for specs.
 
 Agents: review relevant skills before substantial implementation or when capabilities are
 missing. Use explicit selections with `check`, then the matching `update --no-input`, then

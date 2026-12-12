@@ -1,20 +1,20 @@
 {
   "portable": {
     "enabledPlugins": {
-      "atlassian@claude-plugins-official": true,
+      "atlassian@claude-plugins-official": false,
       "azure@claude-plugins-official": false,
-      "chrome-devtools-mcp@claude-plugins-official": true,
-      "claude-code-setup@claude-plugins-official": true,
+      "chrome-devtools-mcp@claude-plugins-official": false,
+      "claude-code-setup@claude-plugins-official": false,
       "github@claude-plugins-official": false,
-      "greptile@claude-plugins-official": true,
-      "hookify@claude-plugins-official": true,
+      "greptile@claude-plugins-official": false,
+      "hookify@claude-plugins-official": false,
       "mcp-apps@claude-plugins-official": false,
       "mcp-server-dev@claude-plugins-official": false,
-      "microsoft-docs@claude-plugins-official": true,
+      "microsoft-docs@claude-plugins-official": false,
       "playwright@claude-plugins-official": false,
       "pyright-lsp@claude-plugins-official": true,
       "remember@claude-plugins-official": true,
-      "skill-creator@claude-plugins-official": true,
+      "skill-creator@claude-plugins-official": false,
       "sourcegraph@claude-plugins-official": false,
       "typescript-lsp@claude-plugins-official": true
     },

@@ -134,9 +134,11 @@ Use nvm or Homebrew for Node: with the nodejs.org installer, `npm install -g` ne
    - clones or pulls that repository, and installs the `repo-template` command;
    - writes `AI_DEV_STANDARDS` into a marked block of your shell profile (on a Mac, once you
      store a GitHub token in the Keychain ([1.1](#11-optional-tools)), also a line that reads it);
-   - shows what `repo-template globals` would change (skill links, Claude Code settings, the
-     global MCP servers, the Git ignore lines in the file your Git reads), and applies it when
-     you say yes;
+   - shows what `repo-template globals` would change (links for the five global skills, Claude
+     Code settings, the global MCP servers, the Git ignore lines in the file your Git reads),
+     and applies it when you say yes. On a machine set up before the
+     [minimal global defaults](docs/skill-packs.md#minimal-global-defaults), it also removes
+     the 46 former global skill links and turns seven plugins off;
    - offers each optional tool in [1.1](#11-optional-tools), with "no" as the default.
 
    - **Backups:** its block in your shell profile, and the settings, MCP and ignore files
@@ -219,7 +221,7 @@ releases that old too.
   `connect` tool takes a connection string per session. Atlas tools need
   `MDB_MCP_API_CLIENT_ID` and `MDB_MCP_API_CLIENT_SECRET` too.
 - **Plugins that need a sign-in:** greptile (`/greptile:login` in Claude Code) and atlassian
-  (authorize it in `/mcp`).
+  (authorize it in `/mcp`). Both are installed off: turn one on with `/plugin` first.
 
 ### GitHub MCP authentication
 
@@ -610,7 +612,7 @@ folder (`~/aiDevStandards`): macOS keeps the top of the disk read-only.
    Linux): `export AI_DEV_STANDARDS="<checkout>"`. Then `globals` needs no `--standards-root`.
 5. **Apply the globals:** `repo-template globals --check` (what would change), then
    `repo-template globals`.
-   - **What it does:** links `~/.agents` and the global skills, merges the portable settings
+   - **What it does:** links `~/.agents` and the five global skills, merges the portable settings
      into `~/.claude/settings.json`, installs the global MCP servers (Claude Code: `github`
      and `huggingface`; Codex: those and `microsoft-learn`), and writes `.agents/`, `.claude/`,
      `.codex/`, `.playwright-cli/` and `.playwright-mcp/` into the file Git reads for ignores

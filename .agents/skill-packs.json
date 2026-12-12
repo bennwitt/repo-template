@@ -93,6 +93,16 @@
       "cli-developer"
     ]
   },
+  "codebase-design": {
+    "description": "Understanding and reshaping a codebase: deep-module vocabulary, domain glossary and ADRs, architecture improvement, and specifications or migration plans for inherited code.",
+    "skills": [
+      "codebase-design",
+      "domain-modeling",
+      "improve-codebase-architecture",
+      "legacy-modernizer",
+      "spec-miner"
+    ]
+  },
   "databases": {
     "description": "PostgreSQL and SQL: writing and reviewing queries, schema and index design, execution plans and tuning, pgvector indexes and hybrid text search.",
     "skills": [
@@ -112,7 +122,7 @@
     ]
   },
   "dev-workflows": {
-    "description": "Optional workflows for code review, debugging, tests, architecture and ADRs, requirements, secure full-stack features, behavior-preserving simplification, and deprecation or schema migration. They overlap global skills, so add the pack only where requested. Ponytail runs only when explicitly invoked. Includes evidence-based handling of incoming review feedback.",
+    "description": "Optional workflows for code review, debugging, tests, architecture and ADRs, requirements, secure full-stack features, behavior-preserving simplification, and deprecation or schema migration. They overlap the global review, debugging and TDD skills, so add the pack only where requested. Ponytail runs only when explicitly invoked. Includes evidence-based handling of incoming review feedback.",
     "skills": [
       "architecture-designer",
       "code-reviewer",
@@ -127,6 +137,15 @@
       "review-feedback"
     ]
   },
+  "docker": {
+    "description": "Docker: Dockerfiles, Compose services, GPU model serving, and safeguards before commands that delete state.",
+    "skills": [
+      "compose-gpu-serving",
+      "docker-build-strategies",
+      "docker-compose-patterns",
+      "docker-destructive-guardrails"
+    ]
+  },
   "enterprise-architecture": {
     "description": "Architecture decisions and version-sensitive SDK reviews using workload constraints, alternatives and primary sources.",
     "skills": [
@@ -135,8 +154,9 @@
     ]
   },
   "fastapi": {
-    "description": "FastAPI services for agents: tests, lifespan, auth, CORS, Open WebUI tool servers, and an OpenAI-compatible chat endpoint in front of a graph.",
+    "description": "FastAPI services: the FastAPI team's current practices, tests, lifespan, auth, CORS, Open WebUI tool servers, and an OpenAI-compatible chat endpoint in front of a graph.",
     "skills": [
+      "fastapi",
       "fastapi-expert",
       "fastapi-services"
     ]
@@ -181,6 +201,15 @@
       "azure@azure-skills"
     ]
   },
+  "github": {
+    "description": "GitHub beyond the global github-workflow skill: issues, pull request descriptions, GitHub Actions hardening, and Claude Code hooks that block destructive Git commands.",
+    "skills": [
+      "git-guardrails-claude-code",
+      "github-actions-hardening",
+      "github-issues",
+      "pr"
+    ]
+  },
   "golang": {
     "description": "Go services: goroutines and channels, interfaces and generics, gRPC or REST, testing and pprof.",
     "skills": [
@@ -196,6 +225,15 @@
     ],
     "mcp": [
       "gradio-docs"
+    ]
+  },
+  "implementation": {
+    "description": "Implementation workflows: build from a spec or its tickets, throwaway prototypes and property-based tests. Specs and tickets come from the planning pack.",
+    "skills": [
+      "implement",
+      "implement-spec",
+      "property-based-testing",
+      "prototype"
     ]
   },
   "knowledge-graph": {
@@ -321,6 +359,24 @@
       "performance-optimization"
     ]
   },
+  "planning": {
+    "description": "Planning before code: grilling a plan, research, specs, tickets, triage and a domain glossary, with the tracker setup those workflows read.",
+    "skills": [
+      "ask-matt",
+      "domain-modeling",
+      "grill-me",
+      "grill-with-docs",
+      "grilling",
+      "research",
+      "setup-matt-pocock-skills",
+      "to-questionnaire",
+      "to-spec",
+      "to-tickets",
+      "triage",
+      "wait-what",
+      "wayfinder"
+    ]
+  },
   "playwright": {
     "description": "Playwright, complete: drive a real browser through the Playwright MCP server (every optional capability) or the playwright-cli skill, and write, debug and read traces of end-to-end tests.",
     "skills": [
@@ -341,6 +397,17 @@
       "the-fool"
     ]
   },
+  "productivity": {
+    "description": "Session workflows: handoffs between sessions and agents, retrospectives, teaching, self-paced loops, and wizards for steps only a person can perform.",
+    "skills": [
+      "claude-handoff",
+      "handoff",
+      "loop-me",
+      "retro",
+      "teach",
+      "wizard"
+    ]
+  },
   "prompt-optimization": {
     "description": "Prompt evaluation and optimization: promptfoo evals, DSPy programs, metrics and GEPA, GEPA for any text artifact, and prompting reasoning versus instant models.",
     "skills": [
@@ -351,6 +418,13 @@
       "dspy-fundamentals",
       "dspy-evaluation-harness",
       "dspy-gepa-optimizer"
+    ]
+  },
+  "python": {
+    "description": "Python tooling: uv for projects, dependencies and scripts, and Ruff for linting and formatting.",
+    "skills": [
+      "ruff",
+      "uv"
     ]
   },
   "react": {
@@ -384,11 +458,20 @@
     ]
   },
   "security": {
-    "description": "Secure coding and security review: authentication and authorization, input validation, the OWASP Top 10, and audit reports with remediation. Cloudflare security-audit adds coverage tracking and independent finding verification; runs only when explicitly invoked.",
+    "description": "Secure coding and security review: authentication and authorization, input validation, the OWASP Top 10, audit reports with remediation, and dependency supply-chain risk. Cloudflare security-audit adds coverage tracking and independent finding verification; runs only when explicitly invoked.",
     "skills": [
       "secure-code-guardian",
       "security-audit",
-      "security-reviewer"
+      "security-reviewer",
+      "supply-chain-risk-auditor"
+    ]
+  },
+  "skill-authoring": {
+    "description": "Writing and vetting agent skills: instructions for agents, a security scan before installing a skill, and discovery in the open skills ecosystem.",
+    "skills": [
+      "find-skills",
+      "skill-scanner",
+      "writing-for-agents"
     ]
   },
   "spring-boot": {
@@ -450,6 +533,16 @@
     "skills": [
       "opencv-python",
       "sam3"
+    ]
+  },
+  "writing": {
+    "description": "Writing: code and API documentation, documents for agents, and prose drafted through shape, beats and fragments.",
+    "skills": [
+      "code-documenter",
+      "writing-beats",
+      "writing-for-agents",
+      "writing-fragments",
+      "writing-shape"
     ]
   },
   "azure-devops": {

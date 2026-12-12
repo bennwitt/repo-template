@@ -71,6 +71,25 @@ Document the end-to-end update process for keeping the standards machine checkou
 
 ## Unreleased
 
+- **Minimal global defaults.** `globals` now installs five global skills instead of 51:
+  `repo-template`, `code-review`, `diagnosing-bugs`, `tdd` and `github-workflow`. The other 46
+  stay in the catalog as pack skills: nine new packs (`planning`, `implementation`,
+  `codebase-design`, `python`, `docker`, `github`, `productivity`, `writing`,
+  `skill-authoring`), plus `fastapi` in the `fastapi` pack and `supply-chain-risk-auditor` in
+  `security`. A session's default skill list drops from about 1,980 tokens to about 280.
+  - **After updating a machine:** run `repo-template globals`, then start a new agent session.
+    It removes the 46 former global links. Select what each repository uses, for example
+    `repo-template update . --pack python` for `uv` and `ruff`; recorded selections are kept.
+  - **Plugins:** `atlassian`, `chrome-devtools-mcp`, `claude-code-setup`, `greptile`,
+    `hookify`, `microsoft-docs` and `skill-creator` are now installed off. `pyright-lsp`,
+    `typescript-lsp` and `remember` stay on. Turn a plugin on with `/plugin` on a machine that
+    uses it; `globals` keeps a switch you changed there.
+  - New workflow guides name the pack each skill comes from. A guide a repository already has
+    is its own, so it still calls those skills global.
+  - The upgrade scanner finds `skill-scanner` in its pack folder, and in the global folder of
+    an older catalog.
+  - See [the evaluation](docs/evaluations/minimal-global-defaults.md) for the measurements.
+
 - Fixed catalog validation reading an inherited Git index or repository context.
   Running globals from a hook or agent now checks the standards checkout correctly.
 

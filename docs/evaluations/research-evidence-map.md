@@ -14,7 +14,7 @@ request and exhibits. Each had local read access to its own copies, a single 180
 and no network or tenant access. One researcher used the current research procedure. The other
 used a Markdown adaptation of the pinned evidence-map procedure. This tested the writing method.
 The upstream JSON format, Node validator and rendering were outside this comparison.
-[Existing research procedure](../../.agents/skills/research/SKILL.md) ·
+[Existing research procedure](../../.agents/packs/research/SKILL.md) ·
 [Candidate at the inspected revision](https://github.com/github/awesome-copilot/tree/661f6a79af554bc8dde726805b757a35b3a6224a/skills/build-evidence-map).
 
 ### Inputs for replay

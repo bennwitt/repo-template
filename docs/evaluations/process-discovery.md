@@ -24,15 +24,15 @@ Each had one local response of up to 180 words. Tools were limited to reading th
 files and writing that response. The model family was GPT-6. The serving build, token cost
 and reader time were unmeasured. The comparison tests these bounded instructions for writing
 a handoff. The full upstream SOP, publication workflow and interactive specification process
-would produce different deliverables. The global `to-spec` workflow applies once requirements
+would produce different deliverables. The `to-spec` workflow (`planning` pack) applies once requirements
 are settled. The business analyst role already uses the discovery phase of `feature-forge`.
 
 - **Existing discovery and source checks.** Use the portable discovery part of the workbench requirements workflow (feature-forge) and its existing source-checking procedure. Identify stakeholders, their goals and value. Check practical constraints and edge cases. Use the supplied interview for discovery. Write testable acceptance criteria and tie material findings to the supplied records. Stop at the requested handoff.
 - **Process documentation.** Use a compact offline process-documentation approach. Trace the current workflow from trigger to output. Identify the roles that act or own each handoff, note exceptions and unresolved ownership, and define what would be measured and how. Use only the supplied interview. Stop at the requested handoff.
 
 [Existing discovery](../../.agents/packs/feature-forge/SKILL.md) ·
-[Research](../../.agents/skills/research/SKILL.md) ·
-[Specification synthesis](../../.agents/skills/to-spec/SKILL.md) ·
+[Research](../../.agents/packs/research/SKILL.md) ·
+[Specification synthesis](../../.agents/packs/to-spec/SKILL.md) ·
 [Anthropic process documentation at the inventoried revision](https://github.com/anthropics/knowledge-work-plugins/blob/ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25/operations/skills/process-doc/SKILL.md).
 
 ## Scoring rule fixed before the runs

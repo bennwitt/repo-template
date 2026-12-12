@@ -102,6 +102,12 @@ The skills in `.agents/skills/` (global, linked into every machine by `globals`)
 `.agents/packs/` (pack skills, linked into repositories selecting the skill or its pack).
 _Avoid_: skill library
 
+**Global skill**:
+A catalog skill no pack lists, so `globals` links it on every machine and both clients list its
+name and description in every session. There are five: `repo-template`, `code-review`,
+`diagnosing-bugs`, `tdd` and `github-workflow`.
+_Avoid_: default skill, core skill
+
 **Skill pack**:
 A named group of catalog skills, defined in `.agents/skill-packs.json` and kept in
 `.agents/packs/`. Selecting a pack supplies all its members in the repository
