@@ -1426,7 +1426,7 @@ def test_a_repository_with_the_playwright_pack_gets_the_full_server(tmp_path: Pa
     entry = json.loads((root / ".mcp.json").read_text())["mcpServers"]["playwright"]
     assert entry["command"] == "npx"
     assert entry["args"] == [
-        "-y", "@playwright/mcp@0.0.83", "--isolated", "--headless", "--no-webmcp",
+        "-y", "@playwright/mcp@0.0.87", "--isolated", "--headless", "--no-webmcp",
         PLAYWRIGHT_CAPS, "--output-dir", "${HOME}/.cache/repo-template/playwright-mcp",
     ]  # fmt: skip
     assert entry["env"]["npm_config_cache"] == "${HOME}/.cache/repo-template/npm"
