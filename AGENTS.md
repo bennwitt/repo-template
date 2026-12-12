@@ -72,7 +72,10 @@ repository's temporary-folder and machine-change rules below when exercising the
 - Keep the public CLI small: `new`, `update`, `check`, and `globals`.
 - Updates must be idempotent and must not overwrite unrecognized user changes.
 - A clean `check` means `update` has nothing to do.
-- Keep project-specific instructions in generated `AGENTS.md`; keep reusable workflows in global skills.
+- Keep project-specific instructions in generated `AGENTS.md`; keep reusable workflows in catalog skills.
+- Keep the defaults minimal: a skill is global, and a plugin on by default, only when every
+  session on every machine needs it. Everything else is a pack skill a repository selects.
+  `tests/test_catalog.py` names both sets.
 - Never copy Claude credentials, history, caches, or machine state into this repository.
 - Add tests for any change to rendering, update conflict handling, symlink behavior, personal
   adoption, `setup-machine.sh` (`tests/test_setup_machine.py`: stand-ins for `uv`,

@@ -12,8 +12,9 @@ The endpoint filters out write tools; choose a least-privilege read-only token f
 personal or work account too. Authentication is separate from `gh auth`; a repository `.env`
 is not loaded automatically. A clean standards check verifies configuration, not a live login.
 
-`github-workflow` and `github-issues` are global skills alongside `pr`, `code-review` and
-`github-actions-hardening`. They use available MCP reads and task-authorized `gh` writes.
+`github-workflow` is a global skill, alongside `code-review`. `github-issues`, `pr` and
+`github-actions-hardening` come with the `github` pack. They use available MCP reads and
+task-authorized `gh` writes.
 See [machine authentication](../HOW_TO_UPDATE_MACHINE_AND_ITS_REPOS.md#github-mcp-authentication).
 
 `.agents/mcp-servers.json` defines each MCP server once: what it runs (a pinned `npx`/`uvx`

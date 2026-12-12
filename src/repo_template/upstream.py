@@ -657,11 +657,15 @@ class HeadScanner:
             self._copy = None
 
     def _script(self) -> Path:
-        folder = ".agents/skills/skill-scanner"
         if self._copy is None:
+            folder, listing = "", b""
+            for home in (PACKS_DIR, SKILLS_DIR):  # a pack skill; once a global one
+                folder = f"{home}/skill-scanner"
+                listing = _git(self.root, "ls-tree", "-r", "-z", "HEAD", "--", folder)
+                if listing:
+                    break
             self._copy = tempfile.TemporaryDirectory(prefix="repo-template-scanner-")
             copy = Path(self._copy.name)
-            listing = _git(self.root, "ls-tree", "-r", "-z", "HEAD", "--", folder)
             for record in filter(None, listing.split(b"\0")):
                 meta, _, raw = record.partition(b"\t")
                 target = copy / os.fsdecode(raw)[len(folder) + 1 :]
@@ -1949,7 +1953,7 @@ def _upgrade_one(
         if over and allow_findings is None:
             raise ValueError(
                 f"{target.name}: {', '.join(over)} findings beyond its reviewed allowance; read "
-                f"them (uv run .agents/skills/skill-scanner/scripts/scan_skill.py <folder>), "
+                f"them (uv run {PACKS_DIR}/skill-scanner/scripts/scan_skill.py <folder>), "
                 f"then pass --allow-findings REASON to apply it"
             )
         question = f"apply despite {', '.join(over)}" if over else "apply"

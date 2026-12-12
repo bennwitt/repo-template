@@ -72,7 +72,7 @@ Then open your assistant in the project, supply your proposal, and ask a concret
 | Diagnose globals errors | [Vendored skill troubleshooting](HOW_TO_UPDATE_MACHINE_AND_ITS_REPOS.md#vendored-skill-files-reported-as-untracked) covers unexpected untracked files and catalog mismatches. |
 | Look up a command | The [cheat sheet](CHEAT_SHEET.md) has copyable commands for updates, pack selection and troubleshooting. |
 | Use the workbench for a professional task | [Professional roles](docs/professional-roles.md) has worked exercises and explains how to combine roles. |
-| <a name="catalog-every-skill-where-it-applies-and-where-it-comes-from"></a><a name="try-the-taxonomy-checker"></a>Find a skill or pack | [Choose skills for a project](docs/skill-packs.md) explains selection. The [full catalog](SKILL_CATALOG.md) lists packs and skill licenses. Try the [taxonomy checker](docs/skill-packs.md#try-the-taxonomy-checker) with sample data. |
+| <a name="catalog-every-skill-where-it-applies-and-where-it-comes-from"></a><a name="try-the-taxonomy-checker"></a>Find a skill or pack | [Choose skills for a project](docs/skill-packs.md) explains selection: five skills are global, and a project selects the rest. The [full catalog](SKILL_CATALOG.md) lists packs and skill licenses. Try the [taxonomy checker](docs/skill-packs.md#try-the-taxonomy-checker) with sample data. |
 | <a name="engineering-workflow"></a>Take a feature from idea to review | [Engineering workflows](docs/engineering-workflows.md) maps tasks to skills for specification, implementation, testing and review. |
 | <a name="mcp-development-baseline"></a>Connect a tool to an agent | [MCP servers](docs/mcp-servers.md) explains available connections, where settings live and how to verify them. |
 

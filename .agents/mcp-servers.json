@@ -165,7 +165,7 @@
       ],
       "url": "https://learn.microsoft.com/api/mcp",
       "source": "https://learn.microsoft.com/training/support/mcp",
-      "why": "Microsoft and Azure documentation for Codex and Copilot; Claude Code has it from the microsoft-docs plugin."
+      "why": "Microsoft and Azure documentation for Codex and Copilot. In Claude Code, enable the microsoft-docs plugin on a machine that needs it."
     },
     "playwright": {
       "scope": "pack",

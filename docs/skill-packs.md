@@ -2,6 +2,48 @@
 
 Start with a role to explore a suggested combination, or select a pack or individual skill yourself. For every pack's members, source and license, open the [skill catalog](../SKILL_CATALOG.md).
 
+## Minimal global defaults
+
+Every skill a machine installs globally adds its name and description to the start of every
+session, in every repository. So `globals` installs five: `repo-template`, `code-review`,
+`diagnosing-bugs`, `tdd` and `github-workflow`. `repo-template` is the route to everything
+else: every other catalog skill is a pack skill that a repository selects.
+
+Skills that were global before are in these packs:
+
+| Pack | Skills |
+| --- | --- |
+| `planning` | `grilling`, `/grill-me`, `/grill-with-docs`, `research`, `/to-spec`, `/to-tickets`, `/to-questionnaire`, `/triage`, `/wayfinder`, `/wait-what`, `/ask-matt`, `domain-modeling`, `setup-matt-pocock-skills` |
+| `implementation` | `/implement`, `/implement-spec`, `prototype`, `property-based-testing` |
+| `codebase-design` | `codebase-design`, `domain-modeling`, `/improve-codebase-architecture`, `legacy-modernizer`, `spec-miner` |
+| `python` | `uv`, `ruff` |
+| `docker` | `docker-build-strategies`, `docker-compose-patterns`, `compose-gpu-serving`, `docker-destructive-guardrails` |
+| `github` | `github-issues`, `pr`, `github-actions-hardening`, `git-guardrails-claude-code` |
+| `productivity` | `/handoff`, `/claude-handoff`, `/retro`, `/teach`, `/loop-me`, `wizard` |
+| `writing` | `writing-for-agents`, `code-documenter`, `/writing-shape`, `/writing-beats`, `/writing-fragments` |
+| `skill-authoring` | `skill-scanner`, `find-skills`, `writing-for-agents` |
+| `fastapi` (existing) | now also `fastapi` |
+| `security` (existing) | now also `supply-chain-risk-auditor` |
+
+Select what a repository uses, a whole pack or one skill:
+
+```bash
+repo-template check . --pack python --skill research
+repo-template update . --pack python --skill research --no-input
+repo-template check .
+```
+
+To move a machine to the minimal defaults, pull the standards repository, preview with
+`repo-template globals --check`, apply with `repo-template globals`, and start a new agent
+session. It removes the 46 former global links and keeps the skills in the catalog. Selections
+a repository already recorded stay as they are.
+
+The portable Claude Code settings follow the same rule. Three plugins are on by default:
+`pyright-lsp` and `typescript-lsp`, which list nothing, and `remember`. The others stay
+installed and off; turn one on with `/plugin` on a machine that uses it, and `globals` keeps
+that choice. The [evaluation](evaluations/minimal-global-defaults.md) has the measurements
+behind both changes.
+
 ## Browse and select packs or individual skills
 
 ```bash
@@ -57,9 +99,11 @@ shared adoption examples, and eight recipes for the two machine profiles.
 
 ## The skill catalog
 
-Global skills live in `.agents/skills/<name>/SKILL.md`, pack skills in
-`.agents/packs/<name>/SKILL.md` (see the [catalog](../SKILL_CATALOG.md)). `.claude/skills/` in this repository is a mirror of
-symlinks to the global ones, so they appear when you open this repository in Claude Code.
+The five global skills live in `.agents/skills/<name>/SKILL.md`, pack skills in
+`.agents/packs/<name>/SKILL.md` (see the [catalog](../SKILL_CATALOG.md)). `.claude/skills/` in
+this repository is a mirror of symlinks to the global ones, so they appear when you open this
+repository in Claude Code. The standards repository can't select packs for itself: read a pack
+skill it needs, such as `skill-scanner`, from `.agents/packs/<name>/SKILL.md`.
 
 A skill with `disable-model-invocation: true` runs only when you type `/name`, so it costs no
 context until you use it. The others are listed in every session so the agent can pick them up

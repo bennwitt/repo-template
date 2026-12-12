@@ -169,8 +169,10 @@ loads on every turn, in Claude Code and in Codex. To remove a skill, delete its 
 every record of it: its lock entry or `local` record, its `skills` record, its override, any
 `allowCommands` entry, and its place in `.agents/skill-packs.json`. Then run
 `repo-template globals`, which removes the stale links and reports any record left behind. On
-every other machine, run `git pull && repo-template globals`. To write a new skill, use the `skill-creator` plugin
-and follow `writing-for-agents`.
+every other machine, run `git pull && repo-template globals`. To write a new skill, turn on
+the `skill-creator` plugin with `/plugin` and follow `writing-for-agents`
+(`.agents/packs/writing-for-agents/SKILL.md`). A new skill goes into a pack: the global set is
+fixed at five, and `tests/test_catalog.py` fails when it changes.
 
 ## Catalog maintenance and optional native integrations
 
