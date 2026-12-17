@@ -13,9 +13,11 @@ The CLI creates and updates Python/uv repository scaffolding (or, with `--packs-
 repository's skill packs and their MCP servers; with `--personal`, those for one person, in
 a repository whose tracked and visible files it never changes) and installs global symlinks. It
 does not create GitHub repositories, commit or push, copy secrets, or overwrite conflicting
-project-owned files. The one generated file that writes to GitHub is the baseline's pre-push
-hook: after a push, a read-only `claude -p` fills in the pull request's description, which
-`gh pr edit` saves. `globals` installs no MCP server on a Claude/Codex machine by default; it
+project-owned files. Two generated files write to GitHub: the baseline's pre-push hook (after
+a push, a read-only `claude -p` fills in the pull request's description, which `gh pr edit`
+saves) and `scripts/pr`, which pushes the branch and opens its pull request when someone runs
+it. The prepare-commit-msg hook gives `claude -p` the staged diff, without tools, to draft a
+commit message. `globals` installs no MCP server on a Claude/Codex machine by default; it
 installs the optional ones that machine activated (`--allow-mcp NAME`), through
 `claude mcp add-json --scope user` and into `~/.codex/config.toml`, and `update` writes a
 repository's pack MCP servers (`.mcp.json`, and an ignored `.codex/config.toml`; for a personal
@@ -82,8 +84,9 @@ repository's temporary-folder and machine-change rules below when exercising the
 - Add tests for any change to rendering, update conflict handling, symlink behavior, personal
   adoption, `setup-machine.sh` (`tests/test_setup_machine.py`: stand-ins for `uv`,
   `repo-template` and the tools it installs, a temporary HOME, and `_converse` for answers typed
-  in a terminal), or the pre-push hook (`tests/test_pr_description.py`: stand-ins for `gh` and
-  `claude` that keep a pull request's state in files).
+  in a terminal), the pre-push hook or `scripts/pr` (`tests/test_pr_description.py`: stand-ins for `gh` and
+  `claude` that keep a pull request's state in files), or the commit-message hooks
+  (`tests/test_commit_message.py`: stand-ins for `claude` and the editor).
 - Try commands against temporary folders: `check` and `update` on a repository made in
   `mktemp -d`, and `HOME=$(mktemp -d) uv run repo-template globals --check --standards-root .`.
   A plain `globals` or a real `setup-machine.sh` run changes this machine: run one only when the
@@ -109,6 +112,9 @@ repository's temporary-folder and machine-change rules below when exercising the
 - The generated pre-push hook always exits 0 and works in the background, so it can never block
   a push, and it writes only over a description nobody wrote: empty, the untouched template,
   the commit messages alone, or its own unedited one.
+- The generated prepare-commit-msg hook always exits 0 and only drafts: it writes a message
+  where there is none and an editor will open, so nothing is committed unseen. The commit-msg
+  hook is the one that may stop a commit, and it reads only the message.
 - MCP servers default to read-only and contain no secret values. No server is installed on a
   Claude/Codex machine by default: every global server there, read-only or write-capable,
   requires explicit machine-local activation. The optional GitHub server may reference the

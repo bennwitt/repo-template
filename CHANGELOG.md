@@ -71,6 +71,20 @@ Document the end-to-end update process for keeping the standards machine checkou
 
 ## Unreleased
 
+- **Commit messages and pull requests written from the change.** The GitHub baseline adds
+  three scripts. `.githooks/prepare-commit-msg`: a `git commit` with no message opens the
+  editor on a draft that `claude -p`, given the staged diff and no tools, wrote; edit it, or
+  delete it to stop the commit. It leaves alone a message given with `-m` or `-F`, a merge, a
+  squash, an amend, a commit template and a commit made without an editor, and it never stops
+  a commit: without `claude`, on a failure or after `COMMIT_MESSAGE_WAIT` seconds (default
+  60), Git goes on as before. `COMMIT_MESSAGE=0` turns it off, and `COMMIT_MESSAGE_MODEL`
+  names the model. `.githooks/commit-msg` stops a commit whose subject is a single word, or
+  only words such as "update", "changes", "fix" and "wip" (`COMMIT_MESSAGE_CHECK=0` or
+  `git commit --no-verify` skips it; merges, reverts and `fixup!` commits pass). `scripts/pr` pushes the
+  branch, opens its pull request with `gh pr create --fill` unless one is open, and runs the
+  pre-push hook's fill at once, for a pull request opened too long after the push for the
+  hook to see. Run `repo-template update .` in a repository to get them; the staged diff of
+  a drafted commit goes to Claude, as a pull request's diff already does.
 - **No MCP server by default.** `globals` no longer installs `github` and `huggingface` on
   every Claude Code and Codex machine, or `microsoft-learn` for Codex. Each is now optional
   and read-only as before: activate one on a machine with

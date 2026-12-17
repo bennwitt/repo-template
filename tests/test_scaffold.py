@@ -501,7 +501,8 @@ def test_the_pre_commit_checks_run_without_this_commits_git_context(tmp_path: Pa
     subprocess.run(["git", "-C", str(work), "add", "new.txt"], check=True, env=env)
 
     done = subprocess.run(
-        ["git", "-C", str(work), "-c", "user.name=t", "-c", "user.email=t@e", "commit", "-qm", "y"],
+        ["git", "-C", str(work), "-c", "user.name=t", "-c", "user.email=t@e",
+         "commit", "-qm", "Add a file"],
         capture_output=True, text=True, env=env,
     )  # fmt: skip
 

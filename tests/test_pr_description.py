@@ -32,7 +32,14 @@ case "$1 $2" in
         esac ;;
       *"--json body"*) cat "$state/body"; echo ;;
       *"--json commits"*) cat "$state/messages" ;;
+      *"--json state"*)
+        if [ -f "$state/unopened" ]; then echo "no pull requests found" >&2; exit 1; fi
+        cat "$state/state"; echo ;;
+      *"--json url"*) echo "https://example.test/pull/$(cat "$state/number")" ;;
     esac ;;
+  "pr create")
+    rm -f "$state/unopened"
+    git rev-parse HEAD >"$state/head" ;;
   "pr edit")
     cp "$5" "$state/edited" && cp "$5" "$state/body"
     if [ -f "$state/after_edit" ]; then sh "$state/after_edit"; fi ;;
@@ -312,8 +319,68 @@ def test_pushes_it_has_nothing_to_do_for_start_nothing(
     assert not (repo.root / ".git/pr-description.log").exists()
 
 
-def test_the_hook_is_executable_and_shellcheck_finds_nothing(repo: Repo) -> None:
-    hook = repo.root / ".githooks/pre-push"
+def _open(repo: Repo, *args: str) -> subprocess.CompletedProcess[str]:
+    return subprocess.run(
+        ["sh", "scripts/pr", *args],
+        cwd=repo.root, capture_output=True, text=True, env=repo.env, timeout=60,
+    )  # fmt: skip
+
+
+def test_the_pr_script_pushes_opens_the_pull_request_and_fills_it_in_at_once(
+    repo: Repo,
+) -> None:
+    assert repo.git("commit", "-qn", "--allow-empty", "-m", "Third change").returncode == 0
+    head = repo.git("rev-parse", "HEAD").stdout.strip()
+    repo.set(unopened="", head="")
+
+    done = _open(repo, "--draft")
+
+    assert done.returncode == 0, done.stderr
+    assert repo.git("rev-parse", "origin/feature").stdout.strip() == head
+    assert "pr create --fill --head feature --draft" in repo.calls()
+    edited = repo.edited()
+    assert edited is not None
+    assert edited.startswith(MARKER) and edited.endswith("\n\n" + REPLY)
+    assert f"as of commit {head}" in (repo.state / "prompt").read_text()
+    assert "filled in #7's description" in done.stdout
+    assert done.stdout.splitlines()[-1] == "https://example.test/pull/7"
+    # The push it made started no second, background fill
+    assert not (repo.root / ".git/pr-description.log").exists()
+
+
+def test_the_pr_script_fills_in_an_open_pull_request_without_opening_another(
+    repo: Repo,
+) -> None:
+    done = _open(repo)
+
+    assert done.returncode == 0, done.stderr
+    assert not any(call.startswith("pr create") for call in repo.calls())
+    assert repo.edited() is not None
+
+
+def test_the_pr_script_leaves_a_description_someone_wrote(repo: Repo) -> None:
+    repo.set(body="I wrote this myself.\n")
+
+    done = _open(repo)
+
+    assert done.returncode == 0, done.stderr
+    assert repo.edited() is None
+    assert "written by someone" in done.stdout
+
+
+def test_the_pr_script_refuses_the_default_branch(repo: Repo) -> None:
+    assert repo.git("switch", "-q", "main").returncode == 0
+
+    done = _open(repo)
+
+    assert done.returncode == 1
+    assert "Switch to the branch" in done.stderr
+    assert repo.calls() == []
+
+
+@pytest.mark.parametrize("path", [".githooks/pre-push", "scripts/pr"])
+def test_the_hook_is_executable_and_shellcheck_finds_nothing(repo: Repo, path: str) -> None:
+    hook = repo.root / path
     assert hook.stat().st_mode & 0o111
     shellcheck = shutil.which("shellcheck")  # the shellcheck-py dev dependency
     assert shellcheck, "uv sync --dev installs shellcheck"

@@ -513,8 +513,9 @@ behind).
 4. Apply: `repo-template update . --pack <name>`, and decide each file that differs (the keys in
    [2.1](#21-update-a-templated-repository)).
    - **Adds:** `AGENTS.md`, `CLAUDE.md`, `GLOSSARY.md`, `docs/adr/`, the CI workflow,
-     Dependabot, the PR template, the pre-commit hook and the pre-push hook that fills in pull
-     request descriptions (`core.hooksPath .githooks`), and
+     Dependabot, the PR template, the pre-commit hook, the pre-push hook that fills in pull
+     request descriptions, the hooks that draft and check commit messages
+     (`core.hooksPath .githooks`), `scripts/pr`, and
      `tests/test_smoke.py`, which expects `__version__` in `src/<package>/__init__.py`, equal to
      the project's version (`uv init --package` doesn't define it: add it, or delete the test).
    - **Merges:** `pyproject.toml` and `.gitignore`, then refreshes `uv.lock`.
@@ -580,6 +581,9 @@ the retained skill folder.
 | Codex doesn't see a repository's servers | Codex reads `.codex/config.toml` only in a project you trust |
 | the pre-commit hook blocks a commit | it runs the checks: fix what it reports |
 | a pull request's description isn't filled in | read `.git/pr-description.log`: the pre-push hook needs `claude` and `gh` signed in (with a `gh` account that can edit the pull request), and leaves a description someone wrote alone |
+| a pull request opened long after the push has no description | run `scripts/pr`: the pre-push hook waits 10 minutes for the pull request, and the script fills it in at once |
+| `git commit` waits before the editor opens | the prepare-commit-msg hook is drafting the message with `claude -p`: `COMMIT_MESSAGE=0` turns it off, `COMMIT_MESSAGE_WAIT` shortens the wait (default 60 seconds), `COMMIT_MESSAGE_MODEL` names a faster model |
+| a commit stops with `the subject ... doesn't say what changed` | the commit-msg hook wants more than "update" or "wip": say what the change does, or commit with `git commit --no-verify` |
 | a workflow of the repository's own also fills in pull request descriptions | keep one: they race for a blank description. To keep the workflow, delete `.githooks/pre-push` and add it to `project_owned` |
 | `globals` reports `changed on this machine; kept` or `configured by hand; kept` | yours wins; set it back to the standard's value to follow the standard again |
 
