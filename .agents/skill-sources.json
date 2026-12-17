@@ -1362,12 +1362,20 @@
       "tree": "eedaf2562c83155115e9c649fa3ecaac2e10e81d"
     },
     "grilling": {
-      "commit": "4ae2317ddb22b046e26455e4f9c9b3aaaf62212d",
-      "tree": "f551b6e0d219fdda0b6abf277f8f915b3127d1e9"
+      "commit": "0cf239c83ccd814b53e8d526dd7bef0e9a49aca3",
+      "tree": "0c1baffd5df8c711b6cb2c68948d671fbfa745fb",
+      "last_synced_at": "2026-12-17T05:56:51.297Z",
+      "last_validated_at": "2026-12-17T05:56:51.297Z",
+      "validation_ref": "0cf239c83ccd814b53e8d526dd7bef0e9a49aca3",
+      "validation_scope": "integrity-and-skill-scan"
     },
     "handoff": {
-      "commit": "49dd158d1076134a641b33efb035946536778336",
-      "tree": "ce24892bd2d4b9e7fd5ac9b95c03175e18bef388"
+      "commit": "0cf239c83ccd814b53e8d526dd7bef0e9a49aca3",
+      "tree": "44fecd2acde867438e5373f50921487af6313a83",
+      "last_synced_at": "2026-12-17T05:56:52.805Z",
+      "last_validated_at": "2026-12-17T05:56:52.805Z",
+      "validation_ref": "0cf239c83ccd814b53e8d526dd7bef0e9a49aca3",
+      "validation_scope": "integrity-and-skill-scan"
     },
     "hf-gradio": {
       "commit": "3cae4986c69fc851a4b18c340f7cbeb9dcdee410",
@@ -1692,8 +1700,12 @@
       "author": "Henrik Brodin (Trail of Bits)"
     },
     "prototype": {
-      "commit": "321658273cb1d20b76026717d027d505790106d4",
-      "tree": "e41d92e171f074a2b6887d8f6faca4a15c83d1ca"
+      "commit": "0cf239c83ccd814b53e8d526dd7bef0e9a49aca3",
+      "tree": "8772a89f74943327faafd692747b6cd778af7cca",
+      "last_synced_at": "2026-12-17T05:56:57.196Z",
+      "last_validated_at": "2026-12-17T05:56:57.196Z",
+      "validation_ref": "0cf239c83ccd814b53e8d526dd7bef0e9a49aca3",
+      "validation_scope": "integrity-and-skill-scan"
     },
     "rag-architect": {
       "commit": "36f3fe8052da7c57083783268c6ea3265d075265",
@@ -1728,8 +1740,12 @@
       "tree": "2f8f36af48796faed5c687c75bb650071631a984"
     },
     "retro": {
-      "commit": "a7d038f6bf7f01b516408e95e2fb56e0b338fa6f",
-      "tree": "335c1862a43da9d629abafdb79ca0c0de118be08"
+      "commit": "0cf239c83ccd814b53e8d526dd7bef0e9a49aca3",
+      "tree": "b7bdff12ff1cf78179978ea0d316cff643b0cbc7",
+      "last_synced_at": "2026-12-17T05:56:58.716Z",
+      "last_validated_at": "2026-12-17T05:56:58.716Z",
+      "validation_ref": "0cf239c83ccd814b53e8d526dd7bef0e9a49aca3",
+      "validation_scope": "integrity-and-skill-scan"
     },
     "ruff": {
       "commit": "f3ce88a7ba830f53afd6d944c1d0278ed318e142",
@@ -1822,8 +1838,12 @@
       "tree": "136b9651747cfccbfbb7c50a6b0dfb757e7547d2"
     },
     "to-tickets": {
-      "commit": "49dd158d1076134a641b33efb035946536778336",
-      "tree": "2dee20ad722a31c04ededf9f2d83842473573045"
+      "commit": "0cf239c83ccd814b53e8d526dd7bef0e9a49aca3",
+      "tree": "bf9012dd0781987ec693a52e3820f0dffc954824",
+      "last_synced_at": "2026-12-17T05:57:05.038Z",
+      "last_validated_at": "2026-12-17T05:57:05.038Z",
+      "validation_ref": "0cf239c83ccd814b53e8d526dd7bef0e9a49aca3",
+      "validation_scope": "integrity-and-skill-scan"
     },
     "triage": {
       "commit": "d80fa0f4ebe0c5714af0adf8670336065233ecc6",
@@ -1877,8 +1897,12 @@
       "tree": "c8b050e6b8c711be1a9008ceacb2126914f0763e"
     },
     "wayfinder": {
-      "commit": "4ae2317ddb22b046e26455e4f9c9b3aaaf62212d",
-      "tree": "25da74eadc3e388b2f2a2cc716f3d44b2fb9dfe0"
+      "commit": "0cf239c83ccd814b53e8d526dd7bef0e9a49aca3",
+      "tree": "1ff04a2f61432554ac7cac676c0b01e682474dd6",
+      "last_synced_at": "2026-12-17T05:57:06.606Z",
+      "last_validated_at": "2026-12-17T05:57:06.606Z",
+      "validation_ref": "0cf239c83ccd814b53e8d526dd7bef0e9a49aca3",
+      "validation_scope": "integrity-and-skill-scan"
     },
     "wizard": {
       "commit": "49dd158d1076134a641b33efb035946536778336",

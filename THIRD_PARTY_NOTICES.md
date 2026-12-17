@@ -2464,23 +2464,23 @@ SOFTWARE.
   - `git-guardrails-claude-code`: [skills/misc/git-guardrails-claude-code](https://github.com/mattpocock/skills/tree/321658273cb1d20b76026717d027d505790106d4/skills/misc/git-guardrails-claude-code) at 321658273cb1
   - `grill-me`: [skills/productivity/grill-me](https://github.com/mattpocock/skills/tree/fcf0071560d32913c9d4f820e0d7ca467c881619/skills/productivity/grill-me) at fcf0071560d3
   - `grill-with-docs`: [skills/engineering/grill-with-docs](https://github.com/mattpocock/skills/tree/447ca70872026d5b79d6073a546dac082117fed7/skills/engineering/grill-with-docs) at 447ca7087202
-  - `grilling`: [skills/productivity/grilling](https://github.com/mattpocock/skills/tree/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d/skills/productivity/grilling) at 4ae2317ddb22
-  - `handoff`: [skills/productivity/handoff](https://github.com/mattpocock/skills/tree/49dd158d1076134a641b33efb035946536778336/skills/productivity/handoff) at 49dd158d1076
+  - `grilling`: [skills/productivity/grilling](https://github.com/mattpocock/skills/tree/0cf239c83ccd814b53e8d526dd7bef0e9a49aca3/skills/productivity/grilling) at 0cf239c83ccd
+  - `handoff`: [skills/productivity/handoff](https://github.com/mattpocock/skills/tree/0cf239c83ccd814b53e8d526dd7bef0e9a49aca3/skills/productivity/handoff) at 0cf239c83ccd
   - `improve-codebase-architecture`: [skills/engineering/improve-codebase-architecture](https://github.com/mattpocock/skills/tree/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d/skills/engineering/improve-codebase-architecture) at 4ae2317ddb22
   - `loop-me`: [skills/in-progress/loop-me](https://github.com/mattpocock/skills/tree/321658273cb1d20b76026717d027d505790106d4/skills/in-progress/loop-me) at 321658273cb1
   - `migrate-to-shoehorn`: [skills/misc/migrate-to-shoehorn](https://github.com/mattpocock/skills/tree/697d4ce9742da558fd1ba6697c8e9775e2e302dd/skills/misc/migrate-to-shoehorn) at 697d4ce9742d
   - `pr`: [skills/engineering/pr](https://github.com/mattpocock/skills/tree/e484a8095543718ced436b9b49a8160ed4554000/skills/engineering/pr) at e484a8095543
-  - `prototype`: [skills/engineering/prototype](https://github.com/mattpocock/skills/tree/321658273cb1d20b76026717d027d505790106d4/skills/engineering/prototype) at 321658273cb1
+  - `prototype`: [skills/engineering/prototype](https://github.com/mattpocock/skills/tree/0cf239c83ccd814b53e8d526dd7bef0e9a49aca3/skills/engineering/prototype) at 0cf239c83ccd
   - `research`: [skills/engineering/research](https://github.com/mattpocock/skills/tree/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d/skills/engineering/research) at 4ae2317ddb22
-  - `retro`: [skills/engineering/retro](https://github.com/mattpocock/skills/tree/a7d038f6bf7f01b516408e95e2fb56e0b338fa6f/skills/engineering/retro) at a7d038f6bf7f
+  - `retro`: [skills/engineering/retro](https://github.com/mattpocock/skills/tree/0cf239c83ccd814b53e8d526dd7bef0e9a49aca3/skills/engineering/retro) at 0cf239c83ccd
   - `setup-ts-deep-modules`: [skills/in-progress/setup-ts-deep-modules](https://github.com/mattpocock/skills/tree/321658273cb1d20b76026717d027d505790106d4/skills/in-progress/setup-ts-deep-modules) at 321658273cb1
   - `teach`: [skills/productivity/teach](https://github.com/mattpocock/skills/tree/49dd158d1076134a641b33efb035946536778336/skills/productivity/teach) at 49dd158d1076
   - `to-questionnaire`: [skills/productivity/to-questionnaire](https://github.com/mattpocock/skills/tree/321658273cb1d20b76026717d027d505790106d4/skills/productivity/to-questionnaire) at 321658273cb1
   - `to-spec`: [skills/engineering/to-spec](https://github.com/mattpocock/skills/tree/5c89081d4bbeb3d039a42093653f90bb698d780e/skills/engineering/to-spec) at 5c89081d4bbe
-  - `to-tickets`: [skills/engineering/to-tickets](https://github.com/mattpocock/skills/tree/49dd158d1076134a641b33efb035946536778336/skills/engineering/to-tickets) at 49dd158d1076
+  - `to-tickets`: [skills/engineering/to-tickets](https://github.com/mattpocock/skills/tree/0cf239c83ccd814b53e8d526dd7bef0e9a49aca3/skills/engineering/to-tickets) at 0cf239c83ccd
   - `triage`: [skills/engineering/triage](https://github.com/mattpocock/skills/tree/d80fa0f4ebe0c5714af0adf8670336065233ecc6/skills/engineering/triage) at d80fa0f4ebe0
   - `wait-what`: [skills/productivity/wait-what](https://github.com/mattpocock/skills/tree/d80fa0f4ebe0c5714af0adf8670336065233ecc6/skills/productivity/wait-what) at d80fa0f4ebe0
-  - `wayfinder`: [skills/engineering/wayfinder](https://github.com/mattpocock/skills/tree/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d/skills/engineering/wayfinder) at 4ae2317ddb22
+  - `wayfinder`: [skills/engineering/wayfinder](https://github.com/mattpocock/skills/tree/0cf239c83ccd814b53e8d526dd7bef0e9a49aca3/skills/engineering/wayfinder) at 0cf239c83ccd
   - `wizard`: [skills/engineering/wizard](https://github.com/mattpocock/skills/tree/49dd158d1076134a641b33efb035946536778336/skills/engineering/wizard) at 49dd158d1076
   - `writing-beats`: [skills/in-progress/writing-beats](https://github.com/mattpocock/skills/tree/321658273cb1d20b76026717d027d505790106d4/skills/in-progress/writing-beats) at 321658273cb1
   - `writing-for-agents`: [skills/productivity/writing-for-agents](https://github.com/mattpocock/skills/tree/321658273cb1d20b76026717d027d505790106d4/skills/productivity/writing-for-agents) at 321658273cb1
