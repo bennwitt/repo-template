@@ -58,8 +58,8 @@ Read the profile: `grep -h '"profile"' <repo>/.repo-template.json <repo>/.git/re
        written by a newer version (pull the standards repository).
    - Exit 2: go to step 3.
 3. **Resolve every preserved file** (each `!` line), by case:
-   - **A managed file that differs** (CI workflow, Dependabot config, PR template, pre-commit
-     or pre-push hook): render a pristine baseline with
+   - **A managed file that differs** (CI workflow, Dependabot config, PR template, one of the
+     four Git hooks under `.githooks/`, `scripts/pr`): render a pristine baseline with
      `repo-template new <name> --parent "$(mktemp -d)" --no-git --no-lock` and diff the two.
      In a repository the baseline didn't generate, every differing managed file lands here,
      because no generation hash proves it unedited. Decide each file:
@@ -107,6 +107,13 @@ pull request descriptions itself (a workflow such as `.github/workflows/pr-templ
 post-commit hook that drafts one), it races the baseline's pre-push hook for a blank
 description: ask the user which to keep. To keep theirs, delete `.githooks/pre-push` and add it
 to `project_owned`.
+
+On GitHub hosting the baseline also checks commit messages. `.githooks/commit-msg` stops a commit
+whose subject is a single word, or only words such as "update" and "wip": write a subject that says
+what changed instead of skipping the hook (`git commit --no-verify`). `.githooks/prepare-commit-msg`
+drafts a message with `claude -p` only when an editor is about to open on an empty one, so a commit
+made with `-m` is never drafted. `scripts/pr` pushes the branch, opens its pull request and fills in
+the description at once: it is the user's to run, like any push.
 
 ## Every repository on this machine
 
