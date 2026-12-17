@@ -968,7 +968,7 @@ SOFTWARE.
 
 - Source: https://github.com/astral-sh/claude-code-plugins
 - License: MIT OR Apache-2.0
-- Copyright: Copyright (c) 2025 Astral Software Inc.
+- Copyright: Copyright (c) 2025-2026 Astral Software Inc. Copyright (c) 2026 OpenAI
 - Skills:
   - `ruff`: [plugins/astral/skills/ruff](https://github.com/astral-sh/claude-code-plugins/tree/f3ce88a7ba830f53afd6d944c1d0278ed318e142/plugins/astral/skills/ruff) at f3ce88a7ba83
   - `uv`: [plugins/astral/skills/uv](https://github.com/astral-sh/claude-code-plugins/tree/f3ce88a7ba830f53afd6d944c1d0278ed318e142/plugins/astral/skills/uv) at f3ce88a7ba83
@@ -978,7 +978,8 @@ SOFTWARE.
 ```text
 MIT License
 
-Copyright (c) 2025 Astral Software Inc.
+Copyright (c) 2025-2026 Astral Software Inc.
+Copyright (c) 2026 OpenAI
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -1190,7 +1191,8 @@ SOFTWARE.
       same "printed page" as the copyright notice for easier
       identification within third-party archives.
 
-   Copyright 2025 Astral Software Inc.
+   Copyright (c) 2025-2026 Astral Software Inc.
+   Copyright (c) 2026 OpenAI
 
    Licensed under the Apache License, Version 2.0 (the "License");
    you may not use this file except in compliance with the License.
@@ -2054,7 +2056,7 @@ SOFTWARE.
 - License: Apache-2.0
 - Copyright: Not stated upstream (its LICENSE has no copyright line)
 - Skills:
-  - `hf-mem`: [skills/hf-mem](https://github.com/huggingface/skills/tree/c3ff942be3e07116b475253f0a8fc4f54682c1a8/skills/hf-mem) at c3ff942be3e0
+  - `hf-mem`: [skills/hf-mem](https://github.com/huggingface/skills/tree/c3ff942be3e07116b475253f0a8fc4f54682c1a8/skills/hf-mem) at c3ff942be3e0; under its own license, MIT (Not stated upstream (its SKILL.md says 'license: mit'; the repository's LICENSE is Apache-2.0))
   - `huggingface-local-models`: [skills/huggingface-local-models](https://github.com/huggingface/skills/tree/c3ff942be3e07116b475253f0a8fc4f54682c1a8/skills/huggingface-local-models) at c3ff942be3e0
 
 ### LICENSE
@@ -5250,39 +5252,16 @@ React composition patterns that scale. Helps avoid boolean prop proliferation th
 - Composing internals for flexibility
 - Avoiding prop drilling
 
-### vercel-deploy-claimable
+### deploy-to-vercel
 
-Deploy applications and websites to Vercel instantly. Designed for use with claude.ai and Claude Desktop to enable deployments directly from conversations. Deployments are "claimable" - users can transfer ownership to their own Vercel account.
+Deploy applications and websites to Vercel. Prefers git-push deploys on a linked project, falls back to the Vercel CLI, and uses `vercel deploy --temporary` when no login is available. Temporary deployments return a claim URL so users can keep them.
 
 **Use when:**
 
 - "Deploy my app"
-- "Deploy this to production"
 - "Push this live"
 - "Deploy and give me the link"
-
-**Features:**
-
-- Auto-detects 40+ frameworks from `package.json`
-- Returns preview URL (live site) and claim URL (transfer ownership)
-- Handles static HTML projects automatically
-- Excludes `node_modules` and `.git` from uploads
-
-**How it works:**
-
-1. Packages your project into a tarball
-2. Detects framework (Next.js, Vite, Astro, etc.)
-3. Uploads to deployment service
-4. Returns preview URL and claim URL
-
-**Output:**
-
-```
-Deployment successful!
-
-Preview URL: https://skill-deploy-abc123.vercel.app
-Claim URL:   https://vercel.com/claim-deployment?code=...
-```
+- "Create a preview deployment"
 
 ## Installation
 
