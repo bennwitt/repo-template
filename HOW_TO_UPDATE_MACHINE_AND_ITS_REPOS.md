@@ -177,9 +177,9 @@ releases that old too.
 | --- | --- | --- | --- |
 | Language servers, Playwright CLI | the `typescript-lsp` and `pyright-lsp` plugins; the `playwright-cli` skill (`playwright` pack) | `npm install -g --ignore-scripts --before=2026-09-29T00:00:00Z typescript-language-server@5.3.0 typescript@6.0.3 pyright@1.1.414 @playwright/cli@0.1.22`, then `playwright-cli install-browser chromium` | the same |
 | Azure CLI (`az`) | the `azure` and `foundry` packs | `brew install azure-cli` | Microsoft's packages: [install the Azure CLI on Linux](https://learn.microsoft.com/cli/azure/install-azure-cli-linux) |
-| Azure Developer CLI (`azd`) 1.36.0 | the same packs | from [its release](https://github.com/Azure/azure-dev/releases): `azd-darwin-arm64.zip` (Apple silicon) or `azd-darwin-amd64.zip` | from the same release: `azd-linux-amd64.tar.gz` or `azd-linux-arm64.tar.gz` |
+| Azure Developer CLI (`azd`) 1.40.2 | the same packs | from [its release](https://github.com/Azure/azure-dev/releases): `azd-darwin-arm64.zip` (Apple silicon) or `azd-darwin-amd64.zip` | from the same release: `azd-linux-amd64.tar.gz` or `azd-linux-arm64.tar.gz` |
 | GitHub token | the optional GitHub MCP server | a fine-grained, read-only token in the Keychain (the script stores it and reads it from your profile) | a file only you can read, sourced by your profile (below) |
-| Codex CLI | Codex | `npm install -g --ignore-scripts --before=2026-10-16T00:00:00Z @openai/codex@0.163.0` | the same |
+| Codex CLI | Codex | `npm install -g --ignore-scripts --before=2026-12-16T00:00:00Z @openai/codex@0.178.0` | the same |
 | Stagehand `browse` CLI | the `stagehand` pack's `stagehand-browse` skill (Node 22.18 or later) | `npm install -g --ignore-scripts --before=2026-10-21T00:00:00Z browse@0.11.3` | the same |
 
 - **Azure:** after installing `az`, run `az login` and pick the subscription with

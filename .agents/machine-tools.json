@@ -5,24 +5,24 @@
       "registry": "github",
       "package": "Azure/azure-dev",
       "tag": "azure-dev-cli_{version}",
-      "version": "1.36.0",
-      "publishedAt": "2026-10-15T03:25:44Z",
+      "version": "1.40.2",
+      "publishedAt": "2026-12-09T23:04:09Z",
       "assets": {
         "darwin-amd64": {
           "file": "azd-darwin-amd64.zip",
-          "sha256": "6ad3fffbcf40d51a46be2eb7b2c84188344920f6d99cd3a5d493c2455a4b198a"
+          "sha256": "9087179f810e1d83c5c01bcfccc24592a61922d240c1b0f6318e59570ef96c09"
         },
         "darwin-arm64": {
           "file": "azd-darwin-arm64.zip",
-          "sha256": "750d6b70067dc7d5d31f17a41d676f5eb096acdcbb01349413339bbdad5bda38"
+          "sha256": "fc37540927bd985f8bde8172bc31b0694582314b16e1058b6f3af3f439acf370"
         },
         "linux-amd64": {
           "file": "azd-linux-amd64.tar.gz",
-          "sha256": "db787bd1a0e12584d3be1e3c73e439f53ec8b850b9c714defb0ae9f0e698e650"
+          "sha256": "8fc20e54fef3c6e0e9feb91609d06e0f4e5b5fa623bc3f90d6ff56947fe57f1b"
         },
         "linux-arm64": {
           "file": "azd-linux-arm64.tar.gz",
-          "sha256": "853d3c5bf1072255619890de117e578f5345fe350b698a85cffed5bc94f729ac"
+          "sha256": "27b8b3eec818c894f69684253189bab331513a1121451a1e554ef4496682918d"
         }
       },
       "why": "The Azure Developer CLI, for the azure and foundry packs."
@@ -37,8 +37,8 @@
     "codex": {
       "registry": "npm",
       "package": "@openai/codex",
-      "version": "0.163.0",
-      "publishedAt": "2026-10-15T21:37:11.083Z",
+      "version": "0.178.0",
+      "publishedAt": "2026-12-15T22:19:09.151Z",
       "why": "The Codex CLI."
     },
     "playwright-cli": {

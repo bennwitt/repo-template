@@ -59,6 +59,8 @@
 
 - Added the opt-in `enterprise-architecture` pack for design and SDK decisions. Documented
   an Azure review worksheet and composable role recipes for both machine profiles.
+- `setup-machine.sh` offers newer tools: the Azure Developer CLI (`azd`) 1.40.2, with the new
+  archives' SHA-256s, and the Codex CLI 0.178.0.
 - The `shadcn` skill follows the CLI to 4.24.1, merged from upstream with its local changes
   kept: the UI SDK base (`rules/ui-sdk.md`), `Trace` for assistant activity in chat, and a
   design-system workflow with a showcase page, its helper files and a coverage script.
