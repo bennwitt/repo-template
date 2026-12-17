@@ -13,7 +13,7 @@ repo-template = "repo_template.cli:main"
 repo-template-mcp = "repo_template.serve:main"
 
 [build-system]
-requires = ["uv_build>=0.12.17,<0.13.0"]
+requires = ["uv_build>=0.13.13,<0.14.0"]
 build-backend = "uv_build"
 
 [dependency-groups]
@@ -22,8 +22,8 @@ dev = [
     "pytest>=8.4",
     "ruff>=0.13",
     "pytest-cov>=7.0",
-    "hypothesis==6.168.3",
-    "shellcheck-py==0.11.0.1",
+    "hypothesis==6.176.1",
+    "shellcheck-py==0.12.0.1",
     "rdflib>=7",
 ]
 

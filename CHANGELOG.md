@@ -59,6 +59,10 @@
 
 - Added the opt-in `enterprise-architecture` pack for design and SDK decisions. Documented
   an Azure review worksheet and composable role recipes for both machine profiles.
+- The generated CI workflow pins `astral-sh/setup-uv` v10.4.2, and a generated `pyproject.toml`
+  builds with `uv_build>=0.13.13,<0.14.0`. `repo-template update .` brings an unedited workflow
+  along. `setup-machine.sh --check` no longer risks a false "doesn't run from it" when the
+  version check's pipe closes early.
 - `setup-machine.sh` offers newer tools: the Azure Developer CLI (`azd`) 1.40.2, with the new
   archives' SHA-256s, the Codex CLI 0.178.0 and Stagehand's `browse` CLI 0.12.0.
 - Locally adapted skills merged with their upstream sources. `code-review` starts each reviewer

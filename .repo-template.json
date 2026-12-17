@@ -42,7 +42,7 @@
     },
     ".github/workflows/ci.yml": {
       "policy": "managed",
-      "sha256": "226dc9d88531d8d2ca301365e009b4baec054622ab38cd0c3bfc00bc243fef04"
+      "sha256": "3858724a980dc2f0a8ac4244d16158e3c02361acc9e410d2fc9dc32a370fea33"
     },
     ".python-version": {
       "policy": "managed",

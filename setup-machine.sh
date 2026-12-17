@@ -411,7 +411,7 @@ check_machine() {
         fi
       fi
     fi
-    if have repo-template && repo-template --version 2>/dev/null | grep -qF "($checkout)"; then
+    if have repo-template && grep -qF "($checkout)" <<<"$(repo-template --version 2>/dev/null)"; then
       ok "repo-template on PATH runs from it"
     else
       bad "repo-template on PATH doesn't run from it: run this script without --check"
