@@ -1061,8 +1061,12 @@
       "validation_scope": "integrity-and-skill-scan"
     },
     "api-designer": {
-      "commit": "36f3fe8052da7c57083783268c6ea3265d075265",
-      "tree": "a6acfe7813cdbf078353690e6ab488c8433459ee"
+      "commit": "b93fbf264e79fdd16964494a4e4452e73de15756",
+      "tree": "a6acfe7813cdbf078353690e6ab488c8433459ee",
+      "last_synced_at": "2026-12-17T06:08:38.490Z",
+      "last_validated_at": "2026-12-17T06:08:38.490Z",
+      "validation_ref": "b93fbf264e79fdd16964494a4e4452e73de15756",
+      "validation_scope": "integrity-and-skill-scan"
     },
     "appinsights-instrumentation": {
       "commit": "5aa6e04819634ca4945ef57d6aa059eb4f5944e7",
@@ -1183,12 +1187,20 @@
       "validation_scope": "integrity-and-skill-scan"
     },
     "database-optimizer": {
-      "commit": "36f3fe8052da7c57083783268c6ea3265d075265",
-      "tree": "8532892c1dd93f2b8e0354ed7f34473d4e49153a"
+      "commit": "b93fbf264e79fdd16964494a4e4452e73de15756",
+      "tree": "8532892c1dd93f2b8e0354ed7f34473d4e49153a",
+      "last_synced_at": "2026-12-17T06:08:57.521Z",
+      "last_validated_at": "2026-12-17T06:08:57.521Z",
+      "validation_ref": "b93fbf264e79fdd16964494a4e4452e73de15756",
+      "validation_scope": "integrity-and-skill-scan"
     },
     "debugging-wizard": {
-      "commit": "36f3fe8052da7c57083783268c6ea3265d075265",
-      "tree": "706817ab0da92e9baa8bf9515db40e35f761b92d"
+      "commit": "b93fbf264e79fdd16964494a4e4452e73de15756",
+      "tree": "706817ab0da92e9baa8bf9515db40e35f761b92d",
+      "last_synced_at": "2026-12-17T06:08:57.533Z",
+      "last_validated_at": "2026-12-17T06:08:57.533Z",
+      "validation_ref": "b93fbf264e79fdd16964494a4e4452e73de15756",
+      "validation_scope": "integrity-and-skill-scan"
     },
     "deep-agents-core": {
       "commit": "d00eed0bf1b3debfb8e248f98037da7ad07a0972",
@@ -1290,8 +1302,12 @@
       "tree": "37fa5210e2055784b68cacd05d3509fd3cb1e2e2"
     },
     "feature-forge": {
-      "commit": "36f3fe8052da7c57083783268c6ea3265d075265",
-      "tree": "cc538fe054308d7f525e50fa6f35d5cf7717f9dd"
+      "commit": "b93fbf264e79fdd16964494a4e4452e73de15756",
+      "tree": "cc538fe054308d7f525e50fa6f35d5cf7717f9dd",
+      "last_synced_at": "2026-12-17T06:09:01.045Z",
+      "last_validated_at": "2026-12-17T06:09:01.045Z",
+      "validation_ref": "b93fbf264e79fdd16964494a4e4452e73de15756",
+      "validation_scope": "integrity-and-skill-scan"
     },
     "find-skills": {
       "commit": "773fb2c7bbf16781670a3520affc4abd0c6151ae",
@@ -1308,14 +1324,18 @@
       "copyright": "Not stated upstream (its LICENSE.txt is the Apache License 2.0 text, without a copyright line)"
     },
     "fullstack-guardian": {
-      "commit": "36f3fe8052da7c57083783268c6ea3265d075265",
+      "commit": "b93fbf264e79fdd16964494a4e4452e73de15756",
       "tree": "413ff904b7985833924b4ac7480d05f33111e14f",
       "allowFindings": {
         "reason": "The hardcoded-password matches are placeholders in test and config examples ('<test-password>', '<db-password>', '[REDACTED]'), not credentials.",
         "counts": {
           "high": 3
         }
-      }
+      },
+      "last_synced_at": "2026-12-17T06:09:04.055Z",
+      "last_validated_at": "2026-12-17T06:09:04.055Z",
+      "validation_ref": "b93fbf264e79fdd16964494a4e4452e73de15756",
+      "validation_scope": "integrity-and-skill-scan"
     },
     "gepa-optimize-anything": {
       "commit": "ce5b0d6e3d6af6c6dbec6de2c54536bbb961d309",
@@ -1683,14 +1703,18 @@
       "tree": "00b896d811adffad747c7ca30078d909d60c7f93"
     },
     "prompt-engineer": {
-      "commit": "36f3fe8052da7c57083783268c6ea3265d075265",
+      "commit": "b93fbf264e79fdd16964494a4e4452e73de15756",
       "tree": "faf877cda99a4779b5b93c9de7abeae238130db3",
       "allowFindings": {
         "reason": "The three 'ignore previous instructions' matches are defensive: an injection test case in an eval dataset, a system-prompt rule to treat such text as user content, and an injection test suite.",
         "counts": {
           "critical": 3
         }
-      }
+      },
+      "last_synced_at": "2026-12-17T06:09:22.202Z",
+      "last_validated_at": "2026-12-17T06:09:22.202Z",
+      "validation_ref": "b93fbf264e79fdd16964494a4e4452e73de15756",
+      "validation_scope": "integrity-and-skill-scan"
     },
     "promptfoo-evals": {
       "commit": "0d4978bace531463ebf200800f396fab9db4c21a",
@@ -1714,8 +1738,12 @@
       "validation_scope": "integrity-and-skill-scan"
     },
     "rag-architect": {
-      "commit": "36f3fe8052da7c57083783268c6ea3265d075265",
-      "tree": "1b87e6ab5c3a604dd86f8b2206d2b39e2cf406c6"
+      "commit": "b93fbf264e79fdd16964494a4e4452e73de15756",
+      "tree": "1b87e6ab5c3a604dd86f8b2206d2b39e2cf406c6",
+      "last_synced_at": "2026-12-17T06:09:22.219Z",
+      "last_validated_at": "2026-12-17T06:09:22.219Z",
+      "validation_ref": "b93fbf264e79fdd16964494a4e4452e73de15756",
+      "validation_scope": "integrity-and-skill-scan"
     },
     "rag-evaluation": {
       "commit": "fd177d06f6bbb35c4474529e197a93fd24f5d16d",
@@ -1799,12 +1827,20 @@
       "tree": "82cb0c8d964ac3dc50062383ee325fbb5ea8a893"
     },
     "sql-pro": {
-      "commit": "36f3fe8052da7c57083783268c6ea3265d075265",
-      "tree": "fed91bc29fb2bc5bb6bf25eb46df26a4700f9c74"
+      "commit": "b93fbf264e79fdd16964494a4e4452e73de15756",
+      "tree": "fed91bc29fb2bc5bb6bf25eb46df26a4700f9c74",
+      "last_synced_at": "2026-12-17T06:09:40.285Z",
+      "last_validated_at": "2026-12-17T06:09:40.285Z",
+      "validation_ref": "b93fbf264e79fdd16964494a4e4452e73de15756",
+      "validation_scope": "integrity-and-skill-scan"
     },
     "sre-engineer": {
-      "commit": "36f3fe8052da7c57083783268c6ea3265d075265",
-      "tree": "00c6b037e9f874af8773fff2e15cc225e1054ba3"
+      "commit": "b93fbf264e79fdd16964494a4e4452e73de15756",
+      "tree": "00c6b037e9f874af8773fff2e15cc225e1054ba3",
+      "last_synced_at": "2026-12-17T06:09:40.301Z",
+      "last_validated_at": "2026-12-17T06:09:40.301Z",
+      "validation_ref": "b93fbf264e79fdd16964494a4e4452e73de15756",
+      "validation_scope": "integrity-and-skill-scan"
     },
     "supply-chain-risk-auditor": {
       "commit": "123037ec8aed26f0d86327cc39137ee5043e5deb",
@@ -1832,8 +1868,12 @@
       }
     },
     "the-fool": {
-      "commit": "36f3fe8052da7c57083783268c6ea3265d075265",
-      "tree": "90a454523144b2be548744dcb477e0b012679978"
+      "commit": "b93fbf264e79fdd16964494a4e4452e73de15756",
+      "tree": "90a454523144b2be548744dcb477e0b012679978",
+      "last_synced_at": "2026-12-17T06:09:45.202Z",
+      "last_validated_at": "2026-12-17T06:09:45.202Z",
+      "validation_ref": "b93fbf264e79fdd16964494a4e4452e73de15756",
+      "validation_scope": "integrity-and-skill-scan"
     },
     "to-questionnaire": {
       "commit": "321658273cb1d20b76026717d027d505790106d4",

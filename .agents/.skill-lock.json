@@ -785,10 +785,10 @@
       "source": "jeffallan/claude-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/jeffallan/claude-skills.git",
-      "skillPath": "skills/api-designer/SKILL.md",
+      "skillPath": "plugin/skills/api-designer/SKILL.md",
       "skillFolderHash": "a6acfe7813cdbf078353690e6ab488c8433459ee",
       "installedAt": "2026-10-18T18:51:44.445Z",
-      "updatedAt": "2026-10-18T18:51:44.445Z"
+      "updatedAt": "2026-12-17T06:08:38.490Z"
     },
     "architecture-designer": {
       "source": "jeffallan/claude-skills",
@@ -848,28 +848,28 @@
       "source": "jeffallan/claude-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/jeffallan/claude-skills.git",
-      "skillPath": "skills/database-optimizer/SKILL.md",
+      "skillPath": "plugin/skills/database-optimizer/SKILL.md",
       "skillFolderHash": "8532892c1dd93f2b8e0354ed7f34473d4e49153a",
       "installedAt": "2026-10-18T18:52:09.698Z",
-      "updatedAt": "2026-10-18T18:52:09.698Z"
+      "updatedAt": "2026-12-17T06:08:57.521Z"
     },
     "debugging-wizard": {
       "source": "jeffallan/claude-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/jeffallan/claude-skills.git",
-      "skillPath": "skills/debugging-wizard/SKILL.md",
+      "skillPath": "plugin/skills/debugging-wizard/SKILL.md",
       "skillFolderHash": "706817ab0da92e9baa8bf9515db40e35f761b92d",
       "installedAt": "2026-10-18T18:52:13.053Z",
-      "updatedAt": "2026-10-18T18:52:13.053Z"
+      "updatedAt": "2026-12-17T06:08:57.533Z"
     },
     "feature-forge": {
       "source": "jeffallan/claude-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/jeffallan/claude-skills.git",
-      "skillPath": "skills/feature-forge/SKILL.md",
+      "skillPath": "plugin/skills/feature-forge/SKILL.md",
       "skillFolderHash": "cc538fe054308d7f525e50fa6f35d5cf7717f9dd",
       "installedAt": "2026-10-18T18:52:16.320Z",
-      "updatedAt": "2026-10-18T18:52:16.320Z"
+      "updatedAt": "2026-12-17T06:09:01.045Z"
     },
     "fine-tuning-expert": {
       "source": "jeffallan/claude-skills",
@@ -938,10 +938,10 @@
       "source": "jeffallan/claude-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/jeffallan/claude-skills.git",
-      "skillPath": "skills/rag-architect/SKILL.md",
+      "skillPath": "plugin/skills/rag-architect/SKILL.md",
       "skillFolderHash": "1b87e6ab5c3a604dd86f8b2206d2b39e2cf406c6",
       "installedAt": "2026-10-18T18:52:52.081Z",
-      "updatedAt": "2026-10-18T18:52:52.081Z"
+      "updatedAt": "2026-12-17T06:09:22.219Z"
     },
     "react-expert": {
       "source": "jeffallan/claude-skills",
@@ -992,28 +992,28 @@
       "source": "jeffallan/claude-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/jeffallan/claude-skills.git",
-      "skillPath": "skills/sql-pro/SKILL.md",
+      "skillPath": "plugin/skills/sql-pro/SKILL.md",
       "skillFolderHash": "fed91bc29fb2bc5bb6bf25eb46df26a4700f9c74",
       "installedAt": "2026-10-18T18:53:12.641Z",
-      "updatedAt": "2026-10-18T18:53:12.641Z"
+      "updatedAt": "2026-12-17T06:09:40.285Z"
     },
     "sre-engineer": {
       "source": "jeffallan/claude-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/jeffallan/claude-skills.git",
-      "skillPath": "skills/sre-engineer/SKILL.md",
+      "skillPath": "plugin/skills/sre-engineer/SKILL.md",
       "skillFolderHash": "00c6b037e9f874af8773fff2e15cc225e1054ba3",
       "installedAt": "2026-10-18T18:53:15.942Z",
-      "updatedAt": "2026-10-18T18:53:15.942Z"
+      "updatedAt": "2026-12-17T06:09:40.301Z"
     },
     "the-fool": {
       "source": "jeffallan/claude-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/jeffallan/claude-skills.git",
-      "skillPath": "skills/the-fool/SKILL.md",
+      "skillPath": "plugin/skills/the-fool/SKILL.md",
       "skillFolderHash": "90a454523144b2be548744dcb477e0b012679978",
       "installedAt": "2026-10-18T18:53:19.585Z",
-      "updatedAt": "2026-10-18T18:53:19.585Z"
+      "updatedAt": "2026-12-17T06:09:45.202Z"
     },
     "typescript-pro": {
       "source": "jeffallan/claude-skills",
@@ -1028,10 +1028,10 @@
       "source": "jeffallan/claude-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/jeffallan/claude-skills.git",
-      "skillPath": "skills/prompt-engineer/SKILL.md",
+      "skillPath": "plugin/skills/prompt-engineer/SKILL.md",
       "skillFolderHash": "faf877cda99a4779b5b93c9de7abeae238130db3",
       "installedAt": "2026-10-18T18:55:09.318Z",
-      "updatedAt": "2026-10-18T18:55:09.318Z"
+      "updatedAt": "2026-12-17T06:09:22.202Z"
     },
     "fastapi-expert": {
       "source": "jeffallan/claude-skills",
@@ -1046,10 +1046,10 @@
       "source": "jeffallan/claude-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/jeffallan/claude-skills.git",
-      "skillPath": "skills/fullstack-guardian/SKILL.md",
+      "skillPath": "plugin/skills/fullstack-guardian/SKILL.md",
       "skillFolderHash": "413ff904b7985833924b4ac7480d05f33111e14f",
       "installedAt": "2026-10-18T18:56:49.774Z",
-      "updatedAt": "2026-10-18T18:56:49.774Z"
+      "updatedAt": "2026-12-17T06:09:04.055Z"
     },
     "security-reviewer": {
       "source": "jeffallan/claude-skills",

@@ -2307,37 +2307,37 @@ SOFTWARE.
 - License: MIT
 - Copyright: Copyright (c) 2025
 - Skills:
-  - `api-designer`: [skills/api-designer](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/api-designer) at 36f3fe8052da
+  - `api-designer`: [plugin/skills/api-designer](https://github.com/jeffallan/claude-skills/tree/b93fbf264e79fdd16964494a4e4452e73de15756/plugin/skills/api-designer) at b93fbf264e79
   - `architecture-designer`: [skills/architecture-designer](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/architecture-designer) at 36f3fe8052da
   - `atlassian-mcp`: [skills/atlassian-mcp](https://github.com/jeffallan/claude-skills/tree/63a6720222acfe0311422568ed9e65262107c64d/skills/atlassian-mcp) at 63a6720222ac
   - `chaos-engineer`: [skills/chaos-engineer](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/chaos-engineer) at 36f3fe8052da
   - `cli-developer`: [skills/cli-developer](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/cli-developer) at 36f3fe8052da
   - `code-documenter`: [skills/code-documenter](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/code-documenter) at 36f3fe8052da
   - `code-reviewer`: [skills/code-reviewer](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/code-reviewer) at 36f3fe8052da
-  - `database-optimizer`: [skills/database-optimizer](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/database-optimizer) at 36f3fe8052da
-  - `debugging-wizard`: [skills/debugging-wizard](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/debugging-wizard) at 36f3fe8052da
+  - `database-optimizer`: [plugin/skills/database-optimizer](https://github.com/jeffallan/claude-skills/tree/b93fbf264e79fdd16964494a4e4452e73de15756/plugin/skills/database-optimizer) at b93fbf264e79
+  - `debugging-wizard`: [plugin/skills/debugging-wizard](https://github.com/jeffallan/claude-skills/tree/b93fbf264e79fdd16964494a4e4452e73de15756/plugin/skills/debugging-wizard) at b93fbf264e79
   - `fastapi-expert`: [skills/fastapi-expert](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/fastapi-expert) at 36f3fe8052da
-  - `feature-forge`: [skills/feature-forge](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/feature-forge) at 36f3fe8052da
+  - `feature-forge`: [plugin/skills/feature-forge](https://github.com/jeffallan/claude-skills/tree/b93fbf264e79fdd16964494a4e4452e73de15756/plugin/skills/feature-forge) at b93fbf264e79
   - `fine-tuning-expert`: [skills/fine-tuning-expert](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/fine-tuning-expert) at 36f3fe8052da
-  - `fullstack-guardian`: [skills/fullstack-guardian](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/fullstack-guardian) at 36f3fe8052da
+  - `fullstack-guardian`: [plugin/skills/fullstack-guardian](https://github.com/jeffallan/claude-skills/tree/b93fbf264e79fdd16964494a4e4452e73de15756/plugin/skills/fullstack-guardian) at b93fbf264e79
   - `golang-pro`: [skills/golang-pro](https://github.com/jeffallan/claude-skills/tree/63a6720222acfe0311422568ed9e65262107c64d/skills/golang-pro) at 63a6720222ac
   - `graphql-architect`: [skills/graphql-architect](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/graphql-architect) at 36f3fe8052da
   - `legacy-modernizer`: [skills/legacy-modernizer](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/legacy-modernizer) at 36f3fe8052da
   - `ml-pipeline`: [skills/ml-pipeline](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/ml-pipeline) at 36f3fe8052da
   - `playwright-expert`: [skills/playwright-expert](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/playwright-expert) at 36f3fe8052da
   - `postgres-pro`: [skills/postgres-pro](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/postgres-pro) at 36f3fe8052da
-  - `prompt-engineer`: [skills/prompt-engineer](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/prompt-engineer) at 36f3fe8052da
-  - `rag-architect`: [skills/rag-architect](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/rag-architect) at 36f3fe8052da
+  - `prompt-engineer`: [plugin/skills/prompt-engineer](https://github.com/jeffallan/claude-skills/tree/b93fbf264e79fdd16964494a4e4452e73de15756/plugin/skills/prompt-engineer) at b93fbf264e79
+  - `rag-architect`: [plugin/skills/rag-architect](https://github.com/jeffallan/claude-skills/tree/b93fbf264e79fdd16964494a4e4452e73de15756/plugin/skills/rag-architect) at b93fbf264e79
   - `react-expert`: [skills/react-expert](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/react-expert) at 36f3fe8052da
   - `react-native-expert`: [skills/react-native-expert](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/react-native-expert) at 36f3fe8052da
   - `secure-code-guardian`: [skills/secure-code-guardian](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/secure-code-guardian) at 36f3fe8052da
   - `security-reviewer`: [skills/security-reviewer](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/security-reviewer) at 36f3fe8052da
   - `spec-miner`: [skills/spec-miner](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/spec-miner) at 36f3fe8052da
   - `spring-boot-engineer`: [skills/spring-boot-engineer](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/spring-boot-engineer) at 36f3fe8052da
-  - `sql-pro`: [skills/sql-pro](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/sql-pro) at 36f3fe8052da
-  - `sre-engineer`: [skills/sre-engineer](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/sre-engineer) at 36f3fe8052da
+  - `sql-pro`: [plugin/skills/sql-pro](https://github.com/jeffallan/claude-skills/tree/b93fbf264e79fdd16964494a4e4452e73de15756/plugin/skills/sql-pro) at b93fbf264e79
+  - `sre-engineer`: [plugin/skills/sre-engineer](https://github.com/jeffallan/claude-skills/tree/b93fbf264e79fdd16964494a4e4452e73de15756/plugin/skills/sre-engineer) at b93fbf264e79
   - `test-master`: [skills/test-master](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/test-master) at 36f3fe8052da
-  - `the-fool`: [skills/the-fool](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/the-fool) at 36f3fe8052da
+  - `the-fool`: [plugin/skills/the-fool](https://github.com/jeffallan/claude-skills/tree/b93fbf264e79fdd16964494a4e4452e73de15756/plugin/skills/the-fool) at b93fbf264e79
   - `typescript-pro`: [skills/typescript-pro](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/typescript-pro) at 36f3fe8052da
 
 ### LICENSE
