@@ -66,8 +66,8 @@
   design-system workflow with a showcase page, its helper files and a coverage script.
 - MCP servers re-pinned to their newest release at least 1 day old: `azure`, `azure-write`,
   `mongodb`, `playwright`, `playwright-unsafe`, `shadcn`.
-- Skills refreshed from upstream: `grilling`, `handoff`, `playwright-trace`, `prototype`, `retro`,
-  `to-tickets`, `wayfinder`.
+- Skills refreshed from upstream: `grilling`, `handoff`, `hf-mem`, `playwright-trace`, `prototype`,
+  `retro`, `to-tickets`, `wayfinder`.
 
 ## 0.9.0 - 2026-12-10
 

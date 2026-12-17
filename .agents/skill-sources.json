@@ -1382,10 +1382,14 @@
       "tree": "cf152b8708e94e97902eb340d24e17fc2a746694"
     },
     "hf-mem": {
-      "commit": "c3ff942be3e07116b475253f0a8fc4f54682c1a8",
-      "tree": "a36ea7843be90b3d3b8a78fdb8ac23950a98a451",
+      "commit": "b6c2970abe68217cdca8236c92c1cb82cbb1b0c7",
+      "tree": "af4361105d8009fa006f4dfe7cd44b11cbf20f5d",
       "license": "MIT",
-      "copyright": "Not stated upstream (its SKILL.md says 'license: mit'; the repository's LICENSE is Apache-2.0)"
+      "copyright": "Not stated upstream (its SKILL.md says 'license: mit'; the repository's LICENSE is Apache-2.0)",
+      "last_synced_at": "2026-12-17T06:08:21.511Z",
+      "last_validated_at": "2026-12-17T06:08:21.511Z",
+      "validation_ref": "b6c2970abe68217cdca8236c92c1cb82cbb1b0c7",
+      "validation_scope": "integrity-and-skill-scan"
     },
     "huggingface-local-models": {
       "commit": "c3ff942be3e07116b475253f0a8fc4f54682c1a8",

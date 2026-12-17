@@ -2056,7 +2056,7 @@ SOFTWARE.
 - License: Apache-2.0
 - Copyright: Not stated upstream (its LICENSE has no copyright line)
 - Skills:
-  - `hf-mem`: [skills/hf-mem](https://github.com/huggingface/skills/tree/c3ff942be3e07116b475253f0a8fc4f54682c1a8/skills/hf-mem) at c3ff942be3e0; under its own license, MIT (Not stated upstream (its SKILL.md says 'license: mit'; the repository's LICENSE is Apache-2.0))
+  - `hf-mem`: [skills/hf-mem](https://github.com/huggingface/skills/tree/b6c2970abe68217cdca8236c92c1cb82cbb1b0c7/skills/hf-mem) at b6c2970abe68; under its own license, MIT (Not stated upstream (its SKILL.md says 'license: mit'; the repository's LICENSE is Apache-2.0))
   - `huggingface-local-models`: [skills/huggingface-local-models](https://github.com/huggingface/skills/tree/c3ff942be3e07116b475253f0a8fc4f54682c1a8/skills/huggingface-local-models) at c3ff942be3e0
 
 ### LICENSE
