@@ -1,0 +1,26 @@
+#!/usr/bin/env sh
+# Opens the current branch's pull request and fills in its description now. It pushes
+# the branch, runs `gh pr create --fill` unless a pull request is already open (its
+# arguments go to that command, --draft or --base say), then runs the pre-push hook's
+# fill in the foreground, so a pull request opened long after the push still gets its
+# description. As on a push, a description someone wrote is left alone.
+set -eu
+
+cd "$(git rev-parse --show-toplevel)"
+branch=$(git branch --show-current)
+remote=$(git config "branch.$branch.remote" || echo origin)
+default=$(git symbolic-ref --quiet --short "refs/remotes/$remote/HEAD" 2>/dev/null) ||
+  default=
+case $branch in
+  "" | main | master | "${default#"$remote"/}")
+    echo "Switch to the branch the pull request is for." >&2
+    exit 1
+    ;;
+esac
+
+PR_DESCRIPTION=0 git push -u "$remote" "$branch"
+state=$(gh pr view "$branch" --json state --jq .state 2>/dev/null || true)
+[ "$state" = OPEN ] || gh pr create --fill --head "$branch" "$@"
+PR_DESCRIPTION_WAIT=${PR_DESCRIPTION_WAIT:-60} \
+  sh .githooks/pre-push --fill "$branch" "$(git rev-parse HEAD)"
+gh pr view "$branch" --json url --jq .url

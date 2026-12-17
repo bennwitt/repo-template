@@ -200,6 +200,9 @@ my-service/
 ├── tests/test_smoke.py
 ├── .githooks/pre-commit   # secret scan, uv lock --check, ruff, mypy, pytest
 ├── .githooks/pre-push     # fills in the pull request's description after each push
+├── .githooks/prepare-commit-msg # drafts the commit message from the staged changes
+├── .githooks/commit-msg   # stops a subject that doesn't say what changed
+├── scripts/pr             # opens the pull request and fills in its description at once
 ├── .github/               # CI, Dependabot (uv and Actions), PR and issue templates
 ├── .vscode/               # interpreter, pytest, Ruff on save, tasks
 ├── .env.example           # .env, *.pem and *.key are ignored
@@ -213,7 +216,7 @@ Every file in the project baseline has a policy that decides what `update` may d
 
 | Policy | Files | What `update` does |
 | --- | --- | --- |
-| **Managed** | CI workflow, Dependabot, PR template, pre-commit and pre-push hooks, `.editorconfig`, `.gitattributes`, `.python-version`, `CLAUDE.md` | Upgrades the file to the current standard **only if** it is unchanged since it was generated. Edited files are left alone and reported. |
+| **Managed** | CI workflow, Dependabot, PR template, the four Git hooks, `scripts/pr`, `.editorconfig`, `.gitattributes`, `.python-version`, `CLAUDE.md` | Upgrades the file to the current standard **only if** it is unchanged since it was generated. Edited files are left alone and reported. |
 | **Seed** | `README.md`, `AGENTS.md`, `GLOSSARY.md`, `CHANGELOG.md`, `.env.example`, issue templates, `docs/adr/README.md`, package `__init__.py`, smoke test | Created whenever it is missing (also after you delete it), then the file is yours: `update` never changes one that exists. To delete one for good, add it to `project_owned`. |
 | **Merged** | `pyproject.toml`, `.gitignore`, `.vscode/*.json` | Adds what is missing and never removes anything: dev dependencies and tool tables in `pyproject.toml`, a marked block in `.gitignore`, missing keys, extension recommendations and tasks in VS Code files. Project metadata and dependencies are not touched. |
 
@@ -290,6 +293,24 @@ This makes the CLI easy to script, for example `repo-template check . || echo "s
   repository's own already fills in descriptions (a `pull_request_target` job that writes one
   into a blank pull request, say): each writes only over a description nobody wrote, so
   whichever finishes first wins and the other's work is lost.
+- The prepare-commit-msg hook never stops a commit. When `git commit` is about to open an
+  editor on an empty message, it has `claude -p` (no tools: it is given the staged diff, the
+  list of files and the last ten subjects) draft a subject and body above Git's comment
+  lines; you edit it, or delete it to stop the commit. A message given with `-m` or `-F`, a
+  merge, a squash, an amend, a commit template and a commit made without an editor are left
+  alone. Without `claude`, on a failure or after `COMMIT_MESSAGE_WAIT` seconds (default 60)
+  the editor opens as it always did. `COMMIT_MESSAGE=0` turns it off, `COMMIT_MESSAGE_MODEL`
+  names the model, and the diff is cut off after `COMMIT_MESSAGE_DIFF_BYTES` (default
+  200000). It sends the staged diff to Claude: turn it off where that isn't wanted.
+- The commit-msg hook stops a commit whose subject is a single word, or made only of words
+  such as "update", "changes", "fix" and "wip"; the message stays in `.git/COMMIT_EDITMSG`.
+  Merges, reverts and `fixup!`, `squash!` and `amend!` commits pass, and so does a subject
+  in a script other than Latin. `COMMIT_MESSAGE_CHECK=0` or `git commit --no-verify` skips it.
+- `scripts/pr` is the one script that pushes, and only when you run it: it pushes the
+  current branch, opens its pull request with `gh pr create --fill` unless one is open
+  (its arguments go to that command, to open a draft, say), then runs the pre-push hook's fill in
+  the foreground and prints the pull request's address. Use it when the pull request is
+  opened more than `PR_DESCRIPTION_WAIT` seconds after the push, which the hook gives up on.
 - The CLI never creates GitHub repositories, pushes commits, or copies secrets.
 
 ## Current limitations

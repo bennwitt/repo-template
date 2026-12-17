@@ -16,6 +16,10 @@
       "policy": "managed",
       "sha256": "44674b3160def05bf2e4c1544d8a36fb5c9a63ce4e9f88b89a2d9b51eb0c0974"
     },
+    ".githooks/commit-msg": {
+      "policy": "managed",
+      "sha256": "e9503df6ee31d5be5dc780eaf16f7cb948e23424ab02f3b973e2bbbb276f8a68"
+    },
     ".githooks/pre-commit": {
       "policy": "managed",
       "sha256": "998dd904befc3c331f222f54a049959e76d8648060019011f7cd4d4f9328748e"
@@ -23,6 +27,10 @@
     ".githooks/pre-push": {
       "policy": "managed",
       "sha256": "9575adcfef7c8293df123ee542a1ca1a5220bde8e4b6e6de4ed18b746c1bbc31"
+    },
+    ".githooks/prepare-commit-msg": {
+      "policy": "managed",
+      "sha256": "78a2b534067f803dc15afbe154d26fd531a1e570c8c0cf01401a9efb741634e4"
     },
     ".github/PULL_REQUEST_TEMPLATE.md": {
       "policy": "managed",
@@ -43,6 +51,10 @@
     "CLAUDE.md": {
       "policy": "managed",
       "sha256": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49"
+    },
+    "scripts/pr": {
+      "policy": "managed",
+      "sha256": "7ff8c8d60c9642c6d7b1d46d5874e65e9a504bce5d81f85e6715dbe3b790a6d2"
     },
     "src/repo_template/py.typed": {
       "policy": "managed",

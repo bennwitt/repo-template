@@ -1,0 +1,46 @@
+#!/usr/bin/env sh
+# Stops a commit whose subject doesn't say what changed: a single word, or only words
+# such as "update", "changes", "fix" and "wip". Merges, reverts and fixup!, squash! and
+# amend! commits pass. COMMIT_MESSAGE_CHECK=0 or `git commit --no-verify` skips it.
+set -eu
+
+[ "${COMMIT_MESSAGE_CHECK:-1}" != 0 ] || exit 0
+# The subject: the first line that isn't blank or a comment, above `commit -v`'s diff
+subject=$(sed -e '/^# -\{24\} >8 -\{24\}$/,$d' -e '/^#/d' -e '/^[[:space:]]*$/d' "$1" |
+  sed -n 1p)
+[ -n "$subject" ] || exit 0  # Git stops an empty message itself
+case $subject in
+  Merge\ * | Revert\ * | fixup!\ * | squash!\ * | amend!\ *) exit 0 ;;
+esac
+
+# Lower-case words; a byte outside ASCII counts as part of a word, so a subject in
+# another script is never taken for a vague one
+words=$(printf '%s\n' "$subject" | LC_ALL=C tr '[:upper:]' '[:lower:]' |
+  LC_ALL=C tr -cs 'a-z0-9\200-\377' ' ')
+count=0
+vague=1
+for word in $words; do
+  count=$((count + 1))
+  case $word in
+    a | an | and | the | of | to | for | in | up | some | more | few | big | small | \
+      minor | major | misc | various | update | updates | updated | updating | change | \
+      changes | changed | fix | fixes | fixed | fixing | bug | bugs | edit | edits | \
+      tweak | tweaks | clean | cleanup | improve | improvements | wip | work | progress | \
+      stuff | things | code | file | files | commit | save | saved | checkpoint | temp | \
+      tmp | test | testing | final | new | latest | again | done) ;;
+    *) vague=0 ;;
+  esac
+done
+if [ "$vague" -eq 1 ]; then
+  why="it only says that something changed"
+elif [ "$count" -eq 1 ] && ! printf '%s\n' "$subject" | LC_ALL=C grep -q '[^ -~]'; then
+  why="it is a single word"
+else
+  exit 0
+fi
+cat >&2 <<EOF
+Commit stopped: the subject "$subject" doesn't say what changed ($why).
+Say what the change does, as in "Retry uploads that time out". Your message is kept in
+$1; COMMIT_MESSAGE_CHECK=0 or --no-verify skips this check.
+EOF
+exit 1

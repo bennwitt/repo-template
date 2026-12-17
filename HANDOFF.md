@@ -1,5 +1,43 @@
 # Handoff
 
+## Commit-message hooks and `scripts/pr` (2026-12-16)
+
+**Objective.** Have the GitHub baseline write commit messages and pull request descriptions
+from the change, and stop commit subjects that say nothing.
+
+**Git state.** Branch `feat/commit-message-hooks`, from `main` at `dce61c5`, in the main
+checkout, with its own pull request.
+
+**Changes.**
+
+- `src/repo_template/templates.py`: three managed, executable files after the pre-push hook,
+  for GitHub hosting only. `.githooks/prepare-commit-msg` has `claude -p` (no tools) draft the
+  message from the staged diff when an editor is about to open on an empty one; it always
+  exits 0. `.githooks/commit-msg` stops a subject that is a single word or only words such as
+  "update" and "wip". `scripts/pr` pushes, runs `gh pr create --fill` unless a pull request
+  is open, and runs the pre-push hook's fill in the foreground.
+- `tests/test_commit_message.py` (new) and four `scripts/pr` tests in
+  `tests/test_pr_description.py`. `tests/test_scaffold.py`: one test committed with the
+  subject "y", which the new hook stops; it now says "Add a file".
+- This repository's own copies, from `repo-template update .`, and its manifest.
+- `CHANGELOG.md` (Unreleased), `docs/project-baseline.md`,
+  `HOW_TO_UPDATE_MACHINE_AND_ITS_REPOS.md` and `AGENTS.md` (boundaries, test rule, invariant).
+
+**Checks (current, 2026-12-16).** `uv run pytest` passes; `ruff check`, `ruff format --check`
+and `mypy src` clean; shellcheck clean on the three scripts. `repo-template check .` reports
+the same single pending item as before (`git config core.hooksPath .githooks`): `update` set
+it here and it was unset again, so this checkout's hooks stay inactive as they were. The
+drafting hook ran once with the real `claude` in a temporary repository (a draft in about 6
+seconds). `scripts/pr` ran only against stand-ins.
+
+**Not done.** The `repo-template` skill still lists only the pre-commit and pre-push hooks as
+examples of managed files; changing it means running `globals`, which changes this machine.
+Azure DevOps repositories get none of the three. No version bump.
+
+**Next steps.** After the merge, pull
+`~/aiDevStandards` and run `repo-template update .` in each adopted repository. The parent
+workspace already has the files, written from this branch.
+
 ## Playwright MCP re-pinned to 0.0.87 (2026-12-12)
 
 **Objective.** Give repositories with the `playwright` pack the newest `@playwright/mcp`.
