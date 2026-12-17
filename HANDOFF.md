@@ -1,5 +1,77 @@
 # Handoff
 
+## Upstream refresh: pins, tools, skills and development dependencies (2026-12-17)
+
+**Objective.** Bring the catalog and this repository up to date with upstream after a review
+found 90 changed and 92 review-needed items, and fix what had gone stale inside the repository.
+
+**Git state.** Four branches stacked from `main` at `3a501ac`, each with a pull request against
+`main`; merge them in this order, and each later one then shows only its own commits.
+
+1. `docs/changelog-releases-and-skill-hooks`
+2. `chore/repin-mcp-servers-and-tools`
+3. `chore/upgrade-vendored-skills`
+4. `chore/dev-dependencies-and-actions` (replaces Dependabot's #93, #94, #95 and #96)
+
+**Changes.**
+
+- `CHANGELOG.md`: headings for 0.6.0, 0.6.1, 0.7.0, 0.8.0 and 0.9.0, each entry placed by the
+  changelog at that version's bump commit. The `repo-template` skill names the four Git hooks
+  and `scripts/pr`.
+- MCP servers re-pinned with `globals --upgrade mcp:NAME --catalog-only --no-input`:
+  `azure` and `azure-write` 3.0.3, `mongodb` 3.6.0, `shadcn` 4.24.1. Machine tools: `azd`
+  1.40.2 (four archives downloaded and hashed; they match GitHub's digests), `codex` 0.178.0,
+  `browse` 0.12.0.
+- Vendored skills upgraded with a clean scan: `playwright-trace` v1.66.0, `hf-mem`, `grilling`,
+  `handoff`, `prototype`, `retro`, `to-tickets`, `wayfinder`; ten jeffallan skills follow their
+  move to `plugin/skills/` (same files).
+- Licenses: Astral's two texts add "2025-2026" and a second holder, OpenAI; Vercel's README
+  changed only a skill description; `hf-mem` records its own MIT.
+- Locally adapted skills: 21 reviewed against their upstream diff and their commits recorded.
+  Ported: `shadcn` (three-way merge to 4.24.1), `code-review`, `tdd`, `implement`,
+  `implement-spec`, `constraint-driven-development`, `knowledge-graph-extraction` (model ids),
+  `mcp-developer`, `monitoring-expert`, `mcp-typescript-sdk-upgrade-to-v2`,
+  `setup-matt-pocock-skills` (tracker templates). Ten needed no change. The packaged Copilot
+  copies of `code-review` and `tdd` match.
+- Development tools: mypy 2.4.1, pytest 9.2.0, ruff 0.17.7, hypothesis 6.176.1, shellcheck-py
+  0.12.0.1. Baseline and this repository: `setup-uv` v10.4.2, `uv_build>=0.13.13,<0.14.0`;
+  this repository's fixture workflow: `setup-node` v7.2.0. The newer shellcheck found a
+  pipefail race in `setup-machine.sh --check`, now fixed.
+- Local only: seven merged branches deleted and one missing worktree pruned.
+
+**Checks (current, 2026-12-17, on the last branch).** `uv run pytest`, `ruff check`,
+`ruff format --check` and `mypy src` pass. `repo-template check .` reports only
+`git config core.hooksPath .githooks`, left unset as before (`update` ran with `--no-hooks`).
+`globals --upstream` now reports 70 changed and 56 for review, down from 90 and 92.
+
+**Not checked.** The re-pinned MCP servers were not started: an automated check on this
+machine stopped the run that would have downloaded and executed them. Registry metadata (same
+maintainers, `bin` and file counts, no install scripts) and release notes were read instead.
+
+**Blockers and next steps.**
+
+- 73 vendored skills are held by `globals --upgrade` for a person at a terminal: new or
+  untrusted URLs, files the scanner doesn't read, scan findings, or an upstream description
+  that an override replaces. Run `repo-template globals --upgrade --catalog-only
+  --standards-root .` in a terminal and decide each. `@playwright/cli` 0.1.26 in
+  `machine-tools.json` moves with the `playwright-cli` skill. Nine jeffallan skills now carry a
+  link to `synergetic.solutions` near the top of `SKILL.md`: look at it before accepting.
+- LangChain restructured: 18 vendored skills moved to `skills/.legacy/`, `eval-engineering` and
+  `managed-deep-agents` became redirects to `langchain-eval-engineering` and
+  `langchain-managed-deep-agents`, and the five `langsmith-*` sources became redirects too.
+  Six new `langchain-*` skills replace them. Decide whether the `langchain` and `agent-evals`
+  packs follow; the five local `langsmith-*` adaptations were left at their recorded commit so
+  `--upstream` keeps reporting them.
+- `huggingface-local-models` is gone upstream: keep or remove.
+- MCP development baseline (`.agents/mcp-development.json`, `examples/mcp/*`): fastmcp 4.2.10,
+  langchain 1.7.0, langgraph 1.3.3, the TypeScript SDK 2.5.0, inspector 2.19.0 and Stagehand
+  4.5.0 are out. Not started: it needs fixture locks and the compatibility jobs, and
+  TypeScript 7, `@types/node` 26 and `mcp` 2.x in the legacy fixture are major steps. The
+  `stagehand` skill's upstream docs now describe 4.5 (prompt locators, decision models) and
+  move with that baseline.
+- No version bump. `Unreleased` holds everything since 0.9.0; cut the release after the
+  terminal review.
+
 ## Commit-message hooks and `scripts/pr` (2026-12-16)
 
 **Objective.** Have the GitHub baseline write commit messages and pull request descriptions
