@@ -3396,7 +3396,7 @@ SOFTWARE
 - License: Apache-2.0
 - Copyright: Portions Copyright (c) Microsoft Corporation.
 - Skills:
-  - `playwright-trace`: [packages/playwright-core/src/tools/skills/playwright-trace](https://github.com/microsoft/playwright/tree/cfe490d941f992655948eee8fd4fd94e1c4234bf/packages/playwright-core/src/tools/skills/playwright-trace) at cfe490d941f9
+  - `playwright-trace`: [packages/playwright-core/src/tools/skills/playwright-trace](https://github.com/microsoft/playwright/tree/3c14ce782706e0a5c474a7034e5eafbd4fe0b7a4/packages/playwright-core/src/tools/skills/playwright-trace) at 3c14ce782706
 
 ### LICENSE
 

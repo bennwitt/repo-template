@@ -1640,9 +1640,13 @@
       "tree": "bb8e2966cf79803f5c4e7011be2cd76c5cb74236"
     },
     "playwright-trace": {
-      "commit": "cfe490d941f992655948eee8fd4fd94e1c4234bf",
-      "tree": "a1d5f43906b95c995da460dac32ccf1996223388",
-      "ref": "v1.64.1"
+      "commit": "3c14ce782706e0a5c474a7034e5eafbd4fe0b7a4",
+      "tree": "37865b9d6be8bea4176b1a14d81e0a029e4aaa33",
+      "last_synced_at": "2026-12-17T05:50:20.203Z",
+      "last_validated_at": "2026-12-17T05:50:20.203Z",
+      "validation_ref": "3c14ce782706e0a5c474a7034e5eafbd4fe0b7a4",
+      "validation_scope": "integrity-and-skill-scan",
+      "ref": "v1.66.0"
     },
     "ponytail": {
       "commit": "09c434ab73ca43761c5d8b0c5d341926c2fba710",
