@@ -6,7 +6,7 @@
       "command": "uvx",
       "args": [
         "--from",
-        "msmcp-azure==3.0.0",
+        "msmcp-azure==3.0.3",
         "azmcp",
         "server",
         "start",
@@ -19,8 +19,8 @@
       "pin": {
         "registry": "pypi",
         "package": "msmcp-azure",
-        "version": "3.0.0",
-        "publishedAt": "2026-10-12T22:33:00Z"
+        "version": "3.0.3",
+        "publishedAt": "2026-12-08T21:05:12Z"
       },
       "codex": {
         "startup_timeout_sec": 120,
@@ -239,14 +239,14 @@
       "command": "npx",
       "args": [
         "-y",
-        "shadcn@4.22.1",
+        "shadcn@4.24.1",
         "mcp"
       ],
       "pin": {
         "registry": "npm",
         "package": "shadcn",
-        "version": "4.22.1",
-        "publishedAt": "2026-10-18T18:12:18Z"
+        "version": "4.24.1",
+        "publishedAt": "2026-12-04T12:09:55Z"
       },
       "source": "https://ui.shadcn.com/docs/mcp",
       "why": "Searches and views items in the project's shadcn registries, and gives the command that adds one (it installs nothing itself)."
@@ -289,7 +289,7 @@
       "command": "npx",
       "args": [
         "-y",
-        "mongodb-mcp-server@3.3.0",
+        "mongodb-mcp-server@3.6.0",
         "--readOnly",
         "--telemetry",
         "disabled"
@@ -297,8 +297,8 @@
       "pin": {
         "registry": "npm",
         "package": "mongodb-mcp-server",
-        "version": "3.3.0",
-        "publishedAt": "2026-11-09T11:45:18.434Z"
+        "version": "3.6.0",
+        "publishedAt": "2026-12-15T17:05:17Z"
       },
       "codex": {
         "startup_timeout_sec": 60,
@@ -315,7 +315,7 @@
       "command": "uvx",
       "args": [
         "--from",
-        "msmcp-azure==3.0.0",
+        "msmcp-azure==3.0.3",
         "azmcp",
         "server",
         "start"
@@ -327,8 +327,8 @@
       "pin": {
         "registry": "pypi",
         "package": "msmcp-azure",
-        "version": "3.0.0",
-        "publishedAt": "2026-10-12T22:33:00Z"
+        "version": "3.0.3",
+        "publishedAt": "2026-12-08T21:05:12Z"
       },
       "codex": {
         "startup_timeout_sec": 120,

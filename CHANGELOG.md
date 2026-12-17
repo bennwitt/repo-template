@@ -59,8 +59,11 @@
 
 - Added the opt-in `enterprise-architecture` pack for design and SDK decisions. Documented
   an Azure review worksheet and composable role recipes for both machine profiles.
-- MCP servers re-pinned to their newest release at least 1 day old: `playwright`,
-  `playwright-unsafe`.
+- The `shadcn` skill follows the CLI to 4.24.1, merged from upstream with its local changes
+  kept: the UI SDK base (`rules/ui-sdk.md`), `Trace` for assistant activity in chat, and a
+  design-system workflow with a showcase page, its helper files and a coverage script.
+- MCP servers re-pinned to their newest release at least 1 day old: `azure`, `azure-write`,
+  `mongodb`, `playwright`, `playwright-unsafe`, `shadcn`.
 
 ## 0.9.0 - 2026-12-10
 
