@@ -180,7 +180,7 @@ releases that old too.
 | Azure Developer CLI (`azd`) 1.40.2 | the same packs | from [its release](https://github.com/Azure/azure-dev/releases): `azd-darwin-arm64.zip` (Apple silicon) or `azd-darwin-amd64.zip` | from the same release: `azd-linux-amd64.tar.gz` or `azd-linux-arm64.tar.gz` |
 | GitHub token | the optional GitHub MCP server | a fine-grained, read-only token in the Keychain (the script stores it and reads it from your profile) | a file only you can read, sourced by your profile (below) |
 | Codex CLI | Codex | `npm install -g --ignore-scripts --before=2026-12-16T00:00:00Z @openai/codex@0.178.0` | the same |
-| Stagehand `browse` CLI | the `stagehand` pack's `stagehand-browse` skill (Node 22.18 or later) | `npm install -g --ignore-scripts --before=2026-10-21T00:00:00Z browse@0.11.3` | the same |
+| Stagehand `browse` CLI | the `stagehand` pack's `stagehand-browse` skill (Node 22.18 or later) | `npm install -g --ignore-scripts --before=2026-11-20T00:00:00Z browse@0.12.0` | the same |
 
 - **Azure:** after installing `az`, run `az login` and pick the subscription with
   `az account set --subscription "<name>"`. On a Mac the script installs `az` with Homebrew

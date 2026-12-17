@@ -5780,7 +5780,7 @@ SOFTWARE.
 - License: MIT
 - Copyright: Copyright (c) 2025 Addy Osmani
 - Skills:
-  - `api-and-interface-design` (a derived work, under MIT): from [skills/api-and-interface-design](https://github.com/addyosmani/agent-skills/tree/aeac41d4d005999432bb7312f7ff06383a91d59d/skills/api-and-interface-design) at aeac41d4d005
+  - `api-and-interface-design` (a derived work, under MIT): from [skills/api-and-interface-design](https://github.com/addyosmani/agent-skills/tree/57d90c8b288b6d87787e6451f24af6e095ef4488/skills/api-and-interface-design) at 57d90c8b288b
 
 ### LICENSE
 
@@ -5814,7 +5814,7 @@ SOFTWARE.
 - License: MIT
 - Copyright: Copyright (c) 2026 Matt Pocock
 - Skills:
-  - `code-review` (a derived work, under MIT): from [skills/engineering/code-review](https://github.com/mattpocock/skills/tree/59db609eb1e18aaf59b63284d0e52255aff0c63c/skills/engineering/code-review) at 59db609eb1e1
+  - `code-review` (a derived work, under MIT): from [skills/engineering/code-review](https://github.com/mattpocock/skills/tree/0cf239c83ccd814b53e8d526dd7bef0e9a49aca3/skills/engineering/code-review) at 0cf239c83ccd
 
 ### LICENSE
 
@@ -5848,7 +5848,7 @@ SOFTWARE.
 - License: MIT
 - Copyright: Copyright (c) 2025 Addy Osmani
 - Skills:
-  - `code-simplification` (a derived work, under MIT): from [skills/code-simplification](https://github.com/addyosmani/agent-skills/tree/aeac41d4d005999432bb7312f7ff06383a91d59d/skills/code-simplification) at aeac41d4d005
+  - `code-simplification` (a derived work, under MIT): from [skills/code-simplification](https://github.com/addyosmani/agent-skills/tree/57d90c8b288b6d87787e6451f24af6e095ef4488/skills/code-simplification) at 57d90c8b288b
 
 ### LICENSE
 
@@ -5882,7 +5882,7 @@ SOFTWARE.
 - License: MIT
 - Copyright: Copyright (c) 2025 Addy Osmani
 - Skills:
-  - `constraint-driven-development` (a derived work, under MIT): from [skills/constraint-driven-development](https://github.com/addyosmani/agent-skills/tree/aeac41d4d005999432bb7312f7ff06383a91d59d/skills/constraint-driven-development) at aeac41d4d005
+  - `constraint-driven-development` (a derived work, under MIT): from [skills/constraint-driven-development](https://github.com/addyosmani/agent-skills/tree/57d90c8b288b6d87787e6451f24af6e095ef4488/skills/constraint-driven-development) at 57d90c8b288b
 
 ### LICENSE
 
@@ -5916,7 +5916,7 @@ SOFTWARE.
 - License: MIT
 - Copyright: Copyright (c) 2025 Addy Osmani
 - Skills:
-  - `deprecation-and-migration` (a derived work, under MIT): from [skills/deprecation-and-migration](https://github.com/addyosmani/agent-skills/tree/aeac41d4d005999432bb7312f7ff06383a91d59d/skills/deprecation-and-migration) at aeac41d4d005
+  - `deprecation-and-migration` (a derived work, under MIT): from [skills/deprecation-and-migration](https://github.com/addyosmani/agent-skills/tree/57d90c8b288b6d87787e6451f24af6e095ef4488/skills/deprecation-and-migration) at 57d90c8b288b
 
 ### LICENSE
 
@@ -5950,7 +5950,7 @@ SOFTWARE.
 - License: MIT
 - Copyright: Copyright (c) 2026 Matt Pocock
 - Skills:
-  - `diagnosing-bugs` (a derived work, under MIT): from [skills/engineering/diagnosing-bugs](https://github.com/mattpocock/skills/tree/49dd158d1076134a641b33efb035946536778336/skills/engineering/diagnosing-bugs) at 49dd158d1076
+  - `diagnosing-bugs` (a derived work, under MIT): from [skills/engineering/diagnosing-bugs](https://github.com/mattpocock/skills/tree/0cf239c83ccd814b53e8d526dd7bef0e9a49aca3/skills/engineering/diagnosing-bugs) at 0cf239c83ccd
 
 ### LICENSE
 
@@ -5984,7 +5984,7 @@ SOFTWARE.
 - License: MIT
 - Copyright: Copyright (c) 2025 Jesse Vincent
 - Skills:
-  - `diagnosing-bugs` (a derived work, under MIT): from [skills/systematic-debugging/root-cause-tracing.md](https://github.com/obra/superpowers/tree/22f0b463e7a5e579904dd6211a520321035526f7/skills/systematic-debugging/root-cause-tracing.md) at 22f0b463e7a5
+  - `diagnosing-bugs` (a derived work, under MIT): from [skills/systematic-debugging/root-cause-tracing.md](https://github.com/obra/superpowers/tree/522986dabe61efd8bee711a6ffe30df679cf6195/skills/systematic-debugging/root-cause-tracing.md) at 522986dabe61
 
 ### LICENSE
 
@@ -6052,7 +6052,7 @@ SOFTWARE.
 - License: MIT
 - Copyright: Copyright (c) 2026 Matt Pocock
 - Skills:
-  - `implement` (a derived work, under MIT): from [skills/engineering/implement](https://github.com/mattpocock/skills/tree/49dd158d1076134a641b33efb035946536778336/skills/engineering/implement) at 49dd158d1076
+  - `implement` (a derived work, under MIT): from [skills/engineering/implement](https://github.com/mattpocock/skills/tree/0cf239c83ccd814b53e8d526dd7bef0e9a49aca3/skills/engineering/implement) at 0cf239c83ccd
 
 ### LICENSE
 
@@ -6086,7 +6086,7 @@ SOFTWARE.
 - License: MIT
 - Copyright: Copyright (c) 2025 Jesse Vincent
 - Skills:
-  - `implement` (a derived work, under MIT): from [skills/executing-plans](https://github.com/obra/superpowers/tree/22f0b463e7a5e579904dd6211a520321035526f7/skills/executing-plans) at 22f0b463e7a5
+  - `implement` (a derived work, under MIT): from [skills/executing-plans](https://github.com/obra/superpowers/tree/522986dabe61efd8bee711a6ffe30df679cf6195/skills/executing-plans) at 522986dabe61
 
 ### LICENSE
 
@@ -6120,7 +6120,7 @@ SOFTWARE.
 - License: MIT
 - Copyright: Copyright (c) 2026 Matt Pocock
 - Skills:
-  - `implement-spec` (a derived work, under MIT): from [skills/engineering/implement-spec](https://github.com/mattpocock/skills/tree/c612defa9e5cf9372262d0279eb124993ba77b71/skills/engineering/implement-spec) at c612defa9e5c
+  - `implement-spec` (a derived work, under MIT): from [skills/engineering/implement-spec](https://github.com/mattpocock/skills/tree/0cf239c83ccd814b53e8d526dd7bef0e9a49aca3/skills/engineering/implement-spec) at 0cf239c83ccd
 
 ### LICENSE
 
@@ -6154,7 +6154,7 @@ SOFTWARE.
 - License: MIT
 - Copyright: Copyright (c) 2025 Jesse Vincent
 - Skills:
-  - `implement-spec` (a derived work, under MIT): from [skills/subagent-driven-development](https://github.com/obra/superpowers/tree/22f0b463e7a5e579904dd6211a520321035526f7/skills/subagent-driven-development) at 22f0b463e7a5
+  - `implement-spec` (a derived work, under MIT): from [skills/subagent-driven-development](https://github.com/obra/superpowers/tree/522986dabe61efd8bee711a6ffe30df679cf6195/skills/subagent-driven-development) at 522986dabe61
 
 ### LICENSE
 
@@ -6188,7 +6188,7 @@ SOFTWARE.
 - License: MIT
 - Copyright: Copyright (c) 2023 Anthropic
 - Skills:
-  - `knowledge-graph-extraction` (a derived work, under MIT): from [capabilities/knowledge_graph](https://github.com/anthropics/claude-cookbooks/tree/ef99c70e2e6d5e4f5e227ee6745df32bcac72fdc/capabilities/knowledge_graph) at ef99c70e2e6d
+  - `knowledge-graph-extraction` (a derived work, under MIT): from [capabilities/knowledge_graph](https://github.com/anthropics/claude-cookbooks/tree/6456e20168a6041444f863c702f8b742497b27a1/capabilities/knowledge_graph) at 6456e20168a6
 
 ### LICENSE
 
@@ -6392,7 +6392,7 @@ SOFTWARE.
 - License: MIT
 - Copyright: Copyright (c) 2025
 - Skills:
-  - `mcp-developer` (a derived work, under MIT): from [skills/mcp-developer](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/mcp-developer) at 36f3fe8052da
+  - `mcp-developer` (a derived work, under MIT): from [plugin/skills/mcp-developer](https://github.com/jeffallan/claude-skills/tree/b93fbf264e79fdd16964494a4e4452e73de15756/plugin/skills/mcp-developer) at b93fbf264e79
 
 ### LICENSE
 
@@ -6426,7 +6426,7 @@ SOFTWARE.
 - License: CC-BY-4.0
 - Copyright: Copyright (c) 2024-2025 Model Context Protocol a Series of LF Projects, LLC.
 - Skills:
-  - `mcp-typescript-sdk-upgrade-to-v2` (a derived work, under CC-BY-4.0): from [skills/mcp-typescript-sdk-upgrade-to-v2](https://github.com/modelcontextprotocol/typescript-sdk/tree/1e608caeb5130b2ad0fa067c84b26a038c1c6e36/skills/mcp-typescript-sdk-upgrade-to-v2) at 1e608caeb513
+  - `mcp-typescript-sdk-upgrade-to-v2` (a derived work, under CC-BY-4.0): from [skills/mcp-typescript-sdk-upgrade-to-v2](https://github.com/modelcontextprotocol/typescript-sdk/tree/abf757e9914778291a167837c919cee97a7db75b/skills/mcp-typescript-sdk-upgrade-to-v2) at abf757e99147
 
 ### LICENSE
 
@@ -6655,7 +6655,7 @@ the full license text.
 - License: MIT
 - Copyright: Copyright (c) 2025
 - Skills:
-  - `monitoring-expert` (a derived work, under MIT): from [skills/monitoring-expert](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/monitoring-expert) at 36f3fe8052da
+  - `monitoring-expert` (a derived work, under MIT): from [plugin/skills/monitoring-expert](https://github.com/jeffallan/claude-skills/tree/b93fbf264e79fdd16964494a4e4452e73de15756/plugin/skills/monitoring-expert) at b93fbf264e79
 
 ### LICENSE
 
@@ -6689,7 +6689,7 @@ SOFTWARE.
 - License: MIT
 - Copyright: Copyright (c) 2025 Addy Osmani
 - Skills:
-  - `observability-and-instrumentation` (a derived work, under MIT): from [skills/observability-and-instrumentation](https://github.com/addyosmani/agent-skills/tree/aeac41d4d005999432bb7312f7ff06383a91d59d/skills/observability-and-instrumentation) at aeac41d4d005
+  - `observability-and-instrumentation` (a derived work, under MIT): from [skills/observability-and-instrumentation](https://github.com/addyosmani/agent-skills/tree/57d90c8b288b6d87787e6451f24af6e095ef4488/skills/observability-and-instrumentation) at 57d90c8b288b
 
 ### LICENSE
 
@@ -6723,7 +6723,7 @@ SOFTWARE.
 - License: MIT
 - Copyright: Copyright (c) 2025 Addy Osmani
 - Skills:
-  - `performance-optimization` (a derived work, under MIT): from [skills/performance-optimization](https://github.com/addyosmani/agent-skills/tree/aeac41d4d005999432bb7312f7ff06383a91d59d/skills/performance-optimization) at aeac41d4d005
+  - `performance-optimization` (a derived work, under MIT): from [skills/performance-optimization](https://github.com/addyosmani/agent-skills/tree/57d90c8b288b6d87787e6451f24af6e095ef4488/skills/performance-optimization) at 57d90c8b288b
 
 ### LICENSE
 
@@ -6825,7 +6825,7 @@ SOFTWARE.
 - License: MIT
 - Copyright: Copyright (c) 2026 Matt Pocock
 - Skills:
-  - `setup-matt-pocock-skills` (a derived work, under MIT): from [skills/engineering/setup-matt-pocock-skills](https://github.com/mattpocock/skills/tree/59db609eb1e18aaf59b63284d0e52255aff0c63c/skills/engineering/setup-matt-pocock-skills) at 59db609eb1e1
+  - `setup-matt-pocock-skills` (a derived work, under MIT): from [skills/engineering/setup-matt-pocock-skills](https://github.com/mattpocock/skills/tree/0cf239c83ccd814b53e8d526dd7bef0e9a49aca3/skills/engineering/setup-matt-pocock-skills) at 0cf239c83ccd
 
 ### LICENSE
 
@@ -6893,7 +6893,7 @@ SOFTWARE.
 - License: MIT
 - Copyright: Copyright (c) 2025 Addy Osmani
 - Skills:
-  - `shipping-and-launch` (a derived work, under MIT): from [skills/shipping-and-launch](https://github.com/addyosmani/agent-skills/tree/aeac41d4d005999432bb7312f7ff06383a91d59d/skills/shipping-and-launch) at aeac41d4d005
+  - `shipping-and-launch` (a derived work, under MIT): from [skills/shipping-and-launch](https://github.com/addyosmani/agent-skills/tree/57d90c8b288b6d87787e6451f24af6e095ef4488/skills/shipping-and-launch) at 57d90c8b288b
 
 ### LICENSE
 
@@ -6927,7 +6927,7 @@ SOFTWARE.
 - License: MIT
 - Copyright: Copyright (c) 2025 Jesse Vincent
 - Skills:
-  - `shipping-and-launch` (a derived work, under MIT): from [skills/verification-before-completion](https://github.com/obra/superpowers/tree/22f0b463e7a5e579904dd6211a520321035526f7/skills/verification-before-completion) at 22f0b463e7a5
+  - `shipping-and-launch` (a derived work, under MIT): from [skills/verification-before-completion](https://github.com/obra/superpowers/tree/522986dabe61efd8bee711a6ffe30df679cf6195/skills/verification-before-completion) at 522986dabe61
 
 ### LICENSE
 
@@ -6961,7 +6961,7 @@ SOFTWARE.
 - License: MIT
 - Copyright: Copyright (c) 2025 Jesse Vincent
 - Skills:
-  - `skill-evaluation` (a derived work, under MIT): from [skills/writing-skills](https://github.com/obra/superpowers/tree/22f0b463e7a5e579904dd6211a520321035526f7/skills/writing-skills) at 22f0b463e7a5
+  - `skill-evaluation` (a derived work, under MIT): from [skills/writing-skills](https://github.com/obra/superpowers/tree/522986dabe61efd8bee711a6ffe30df679cf6195/skills/writing-skills) at 522986dabe61
 
 ### LICENSE
 
@@ -6995,7 +6995,7 @@ SOFTWARE.
 - License: MIT
 - Copyright: Copyright (c) 2025 Addy Osmani
 - Skills:
-  - `source-driven-development` (a derived work, under MIT): from [skills/source-driven-development](https://github.com/addyosmani/agent-skills/tree/aeac41d4d005999432bb7312f7ff06383a91d59d/skills/source-driven-development) at aeac41d4d005
+  - `source-driven-development` (a derived work, under MIT): from [skills/source-driven-development](https://github.com/addyosmani/agent-skills/tree/57d90c8b288b6d87787e6451f24af6e095ef4488/skills/source-driven-development) at 57d90c8b288b
 
 ### LICENSE
 
@@ -7063,7 +7063,7 @@ SOFTWARE.
 - License: MIT
 - Copyright: Copyright (c) 2024 Browserbase Inc.
 - Skills:
-  - `stagehand-browse` (a derived work, under MIT): from [packages/cli/skills/browse](https://github.com/browserbase/stagehand/tree/bc45be1ab9bcc196c2519b3f09b7b6a40ac60404/packages/cli/skills/browse) at bc45be1ab9bc
+  - `stagehand-browse` (a derived work, under MIT): from [packages/cli/skills/browse](https://github.com/browserbase/stagehand/tree/46cdc650edb2a7e1fb752fd0daa125a97dd3ebb7/packages/cli/skills/browse) at 46cdc650edb2
 
 ### LICENSE
 
@@ -7097,7 +7097,7 @@ SOFTWARE.
 - License: MIT
 - Copyright: Copyright (c) 2026 Matt Pocock
 - Skills:
-  - `tdd` (a derived work, under MIT): from [skills/engineering/tdd](https://github.com/mattpocock/skills/tree/49dd158d1076134a641b33efb035946536778336/skills/engineering/tdd) at 49dd158d1076
+  - `tdd` (a derived work, under MIT): from [skills/engineering/tdd](https://github.com/mattpocock/skills/tree/0cf239c83ccd814b53e8d526dd7bef0e9a49aca3/skills/engineering/tdd) at 0cf239c83ccd
 
 ### LICENSE
 
@@ -7131,7 +7131,7 @@ SOFTWARE.
 - License: MIT
 - Copyright: Copyright (c) 2025 Jesse Vincent
 - Skills:
-  - `tdd` (a derived work, under MIT): from [skills/test-driven-development](https://github.com/obra/superpowers/tree/22f0b463e7a5e579904dd6211a520321035526f7/skills/test-driven-development) at 22f0b463e7a5
+  - `tdd` (a derived work, under MIT): from [skills/test-driven-development](https://github.com/obra/superpowers/tree/522986dabe61efd8bee711a6ffe30df679cf6195/skills/test-driven-development) at 522986dabe61
 
 ### LICENSE
 

@@ -60,7 +60,15 @@
 - Added the opt-in `enterprise-architecture` pack for design and SDK decisions. Documented
   an Azure review worksheet and composable role recipes for both machine profiles.
 - `setup-machine.sh` offers newer tools: the Azure Developer CLI (`azd`) 1.40.2, with the new
-  archives' SHA-256s, and the Codex CLI 0.178.0.
+  archives' SHA-256s, the Codex CLI 0.178.0 and Stagehand's `browse` CLI 0.12.0.
+- Locally adapted skills merged with their upstream sources. `code-review` starts each reviewer
+  with a fresh context; `tdd` names mock drift as an anti-pattern; `implement-spec` delegates
+  all hands-on work, lists deferred findings in the pull request and asks before removing files
+  that were never committed; `implement`'s execution record branches before the first edit on a
+  default branch; `constraint-driven-development` checks a gate against a known violation and a
+  clean control; `knowledge-graph-extraction` defaults to `claude-haiku-5-5`,
+  `claude-sonnet-5-5` and `claude-opus-5-5`; `mcp-developer`, `monitoring-expert`,
+  `mcp-typescript-sdk-upgrade-to-v2` and `setup-matt-pocock-skills` take small corrections.
 - The `shadcn` skill follows the CLI to 4.24.1, merged from upstream with its local changes
   kept: the UI SDK base (`rules/ui-sdk.md`), `Trace` for assistant activity in chat, and a
   design-system workflow with a showcase page, its helper files and a coverage script.
