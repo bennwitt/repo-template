@@ -1,74 +1,5 @@
 # Changelog
 
-## [docs] Add quick checklist for standards and repo-template workflows
-**2026-11-20** at 20:36 UTC
-
-Add a new QUICK_LIST.md reference guide that documents the standard workflow for verifying machine standards checkout status, syncing a repository with standards, and managing repo-template packs and skills, including key caveats and an interactive shortcut.
-
-### Changes
-
-**Added:**
-- `QUICK_LIST.md`
-
-### Details
-## What was added
-- Created `QUICK_LIST.md` as a step-by-step operator cheat sheet.
-- Documented commands to:
-  - Verify local standards checkout freshness (`setup-machine.sh --check`, `repo-template --version`).
-  - Navigate to a target repository.
-  - Check/update repository standards alignment.
-  - List, preview, add, and remove packs.
-  - List, preview, add, and remove skills.
-
-## Clarifications included
-- Explained that pack/skill names should be used without displayed prefixes (e.g., `pack:cli` -> `--pack cli`).
-- Noted that `--remove-skill` cannot remove skills supplied by a selected pack.
-- Provided guidance to remove the pack first, then re-add desired skills individually.
-- Added interactive shortcut guidance for `repo-template update . --select`.
-- Stated that repo setup mode (`--personal` / `--packs-only`) is remembered by check/update.
-
-## Why
-- Provides a concise, copy-paste-friendly checklist for routine standards maintenance.
-- Reduces operator error by surfacing command nuances and dependency behavior in one place.
-
----
-
-## [docs] Add machine and repo update workflow to cheat sheet
-**2026-11-15** at 23:14 UTC
-
-Document the end-to-end update process for keeping the standards machine checkout and already-adopted repositories in sync, including required commands, restart guidance, and optional selection/preview flows.
-
-### Changes
-
-**Modified:**
-- `CHEAT_SHEET.md`
-
-### Details
-## What changed
-- Added a new step-by-step section to `CHEAT_SHEET.md` covering:
-  - Updating `~/aiDevStandards` from `main` with a clean working tree.
-  - Running `repo-template globals --check` and `repo-template globals`.
-  - Restarting Claude Code and Codex after machine updates.
-- Added per-repository update commands for adopted repos:
-  - `repo-template check .`
-  - `repo-template update .`
-  - Follow-up `repo-template check .`
-- Documented behavior and expectations:
-  - Existing profiles/packs/selections are preserved.
-  - Tracked standards changes should be reviewed on a clean branch and committed.
-  - Personal adoptions do not require a commit.
-- Added optional usage guidance:
-  - Interactive selection via `repo-template update . --select`.
-  - Multi-repo preview checks in a single command.
-- Clarified the relationship between machine updates (shared skills refresh) and repo updates (selection/config reconciliation).
-
-## Why
-- Provides a single, practical reference for routine maintenance.
-- Reduces ambiguity around when to restart clients and when commits are needed.
-- Improves consistency across machines and repositories using the standards tooling.
-
----
-
 ## Unreleased
 
 - **Commit messages and pull requests written from the change.** The GitHub baseline adds
@@ -128,6 +59,10 @@ Document the end-to-end update process for keeping the standards machine checkou
 
 - Added the opt-in `enterprise-architecture` pack for design and SDK decisions. Documented
   an Azure review worksheet and composable role recipes for both machine profiles.
+- MCP servers re-pinned to their newest release at least 1 day old: `playwright`,
+  `playwright-unsafe`.
+
+## 0.9.0 - 2026-12-10
 
 - Added Azure Repos hosting to `new`, `check` and `update`. Copilot/Azure machines default
   to a Python/uv baseline with Azure Pipelines test publishing, scheduled dependency review,
@@ -141,6 +76,8 @@ Document the end-to-end update process for keeping the standards machine checkou
   Azure DevOps. Copilot machines can use an internal mirror or a distributed standards
   folder and get personal skills plus read-only Azure DevOps and Microsoft Learn connections.
   The catalog adds an `azure-devops` pack and the `azure-devops` Copilot MCP selection.
+
+## 0.8.0 - 2026-12-08
 
 - Add opt-in GitHub Copilot support for VS Code with `--add-copilot` on `new`, `check`,
   and `update`. Full repositories can publish three starter skills and explicitly select
@@ -237,6 +174,28 @@ Document the end-to-end update process for keeping the standards machine checkou
   and the disabled plugin's name) instead of by glob, and asked for on the allowing server.
   `globals` replaces the old glob on each machine.
 
+- Make Playwright a complete pack of its own instead of a global: the `playwright` MCP server
+  and the `playwright-cli` skill join the `playwright` pack, and the server now runs with every
+  optional capability (`--caps=vision,pdf,devtools,network,storage,testing,config`: coordinate
+  input, PDF, devtools tracing and video, network routing, storage and cookies, test assertions
+  and config). `browser_run_code_unsafe` stays denied in both clients. `globals` removes the
+  global copies an earlier release installed (Claude Code's user-scope entry, Codex's table and
+  the skill link), leaving entries changed by hand. **Migration:** a repository that used the
+  global Playwright server or skill adds the pack: `repo-template update . --pack playwright`.
+- Add `QUICK_LIST.md`, a short checklist for checking the standards checkout, bringing a
+  repository up to standard, and adding or removing packs and skills.
+- Skills added from upstream: `agent-architecture`, `ann-algorithms`, `bm25-tuning`,
+  `complexity-analyzer`, `data-structure-selector`, `dspy-evaluation-harness`, `dspy-fundamentals`,
+  `dspy-gepa-optimizer`, `evaluate-rag`, `gepa-optimize-anything`, `graphrag`, `hybrid-search`,
+  `impeccable`, `kg-builder`, `librechat`, `librechat-docs`, `lightrag`, `llama-cpp`,
+  `mongodb-query-optimizer`, `mongodb-schema-design`, `mongodb-search-and-ai`, `neo4j-cypher-skill`,
+  `neo4j-document-import-skill`, `neo4j-gds-skill`, `neo4j-graphrag-skill`, `neo4j-modeling-skill`,
+  `neo4j-vector-index-skill`, `ontology-building`, `pgvector-semantic-search`,
+  `postgres-hybrid-text-search`, `promptfoo-evals`, `rag-evaluation`, `reranking`, `ui-ux-pro-max`,
+  `vector-quantization`.
+
+## 0.7.0 - 2026-11-16
+
 - Add the self-hosted `stagehand` pack, for Stagehand browser automation with no Browserbase
   account: the `stagehand` skill (Stagehand v4 code with act, extract and observe on your own
   Chrome and an OpenAI-compatible model you host, through a model callback), `stagehand-browse`
@@ -255,14 +214,6 @@ Document the end-to-end update process for keeping the standards machine checkou
   baseline tracks the Python `stagehand` 4.4.0 pin.
 - 0.7.0: the generated `docs/agents/workflow.md` (a seed file) gains a browser automation row:
   the playwright or stagehand pack (they exclude each other). Existing repositories keep their copy.
-- Make Playwright a complete pack of its own instead of a global: the `playwright` MCP server
-  and the `playwright-cli` skill join the `playwright` pack, and the server now runs with every
-  optional capability (`--caps=vision,pdf,devtools,network,storage,testing,config`: coordinate
-  input, PDF, devtools tracing and video, network routing, storage and cookies, test assertions
-  and config). `browser_run_code_unsafe` stays denied in both clients. `globals` removes the
-  global copies an earlier release installed (Claude Code's user-scope entry, Codex's table and
-  the skill link), leaving entries changed by hand. **Migration:** a repository that used the
-  global Playwright server or skill adds the pack: `repo-template update . --pack playwright`.
 
 - Modernize the existing updater with a complete inventory, atomic local freshness evidence,
   source filtering, force/max-age controls, JSON reports, dry runs and explicit automatic admission.
@@ -294,6 +245,13 @@ Document the end-to-end update process for keeping the standards machine checkou
 - Track every source of a locally adapted skill through `additionalSources`, including license
   validation, generated attribution and read-only upstream drift reporting. Changed inputs
   require a reviewed merge; automatic upgrades do not replace local adaptations.
+- `CHEAT_SHEET.md` gains the steps for updating a machine's standards checkout and the
+  repositories already adopted: the commands, when to restart Claude Code and Codex, and the
+  optional selection and preview.
+- Skills refreshed from upstream: `grilling`, `improve-codebase-architecture`, `research`,
+  `wayfinder`.
+
+## 0.6.1 - 2026-11-02
 
 - MCP development baseline 0.6.1: target protocol 2026-07-28, with explicit legacy-client
   compatibility. Repair conflicting Python/TypeScript guidance, add the official FastMCP
@@ -310,6 +268,9 @@ Document the end-to-end update process for keeping the standards machine checkou
   relevant packs and individual skills before substantial implementation or when capabilities
   are missing. The workflow guide documents scripted discovery, preview, apply and verification;
   the terminal picker remains a human workflow. Existing seed files require a manual merge.
+
+## 0.6.0 - 2026-10-27
+
 - Add read-only `globals --list [packs|skills|all]`, JSON output and repository selection
   markers. Add `update --select`, a searchable terminal picker with a full-update preview,
   explicit apply confirmation and cancellation without writes.
@@ -398,20 +359,8 @@ Document the end-to-end update process for keeping the standards machine checkou
     with) and in `fastapi-expert`, `fullstack-guardian`, `security-reviewer` and `test-master`
     (placeholder passwords in examples) were reviewed and are recorded under `allowFindings`.
 - Skills refreshed from upstream: `atlassian-mcp`, `azure-prepare`, `fastapi`, `golang-pro`,
-  `grilling`, `improve-codebase-architecture`, `microsoft-foundry`, `model-recipes`,
-  `playwright-trace`, `research`, `wayfinder`.
+  `microsoft-foundry`, `model-recipes`, `playwright-trace`.
 - MCP servers re-pinned to their newest release at least 7 days old: `shadcn`.
-- Skills added from upstream: `agent-architecture`, `ann-algorithms`, `bm25-tuning`,
-  `complexity-analyzer`, `data-structure-selector`, `dspy-evaluation-harness`, `dspy-fundamentals`,
-  `dspy-gepa-optimizer`, `evaluate-rag`, `gepa-optimize-anything`, `graphrag`, `hybrid-search`,
-  `impeccable`, `kg-builder`, `librechat`, `librechat-docs`, `lightrag`, `llama-cpp`,
-  `mongodb-query-optimizer`, `mongodb-schema-design`, `mongodb-search-and-ai`, `neo4j-cypher-skill`,
-  `neo4j-document-import-skill`, `neo4j-gds-skill`, `neo4j-graphrag-skill`, `neo4j-modeling-skill`,
-  `neo4j-vector-index-skill`, `ontology-building`, `pgvector-semantic-search`,
-  `postgres-hybrid-text-search`, `promptfoo-evals`, `rag-evaluation`, `reranking`, `ui-ux-pro-max`,
-  `vector-quantization`.
-- MCP servers re-pinned to their newest release at least 1 day old: `playwright`,
-  `playwright-unsafe`.
 
 ## 0.5.4 - 2026-10-14
 
