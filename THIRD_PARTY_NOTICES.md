@@ -3396,7 +3396,7 @@ SOFTWARE
 - License: Apache-2.0
 - Copyright: Portions Copyright (c) Microsoft Corporation.
 - Skills:
-  - `playwright-trace`: [packages/playwright-core/src/tools/skills/playwright-trace](https://github.com/microsoft/playwright/tree/cfe490d941f992655948eee8fd4fd94e1c4234bf/packages/playwright-core/src/tools/skills/playwright-trace) at cfe490d941f9
+  - `playwright-trace`: [packages/playwright-core/src/tools/skills/playwright-trace](https://github.com/microsoft/playwright/tree/3c14ce782706e0a5c474a7034e5eafbd4fe0b7a4/packages/playwright-core/src/tools/skills/playwright-trace) at 3c14ce782706
 
 ### LICENSE
 
@@ -6880,7 +6880,7 @@ SOFTWARE.
 - License: MIT
 - Copyright: Copyright (c) 2023 shadcn
 - Skills:
-  - `shadcn` (a derived work, under MIT): from [skills/shadcn](https://github.com/shadcn-ui/ui/tree/d51870f66fd13cc975d82ecbb9eace3cff066878/skills/shadcn) at d51870f66fd1
+  - `shadcn` (a derived work, under MIT): from [skills/shadcn](https://github.com/shadcn-ui/ui/tree/a934a52d241f9c6648a153680ea52bd13eb924a1/skills/shadcn) at a934a52d241f
 
 ### LICENSE.md
 

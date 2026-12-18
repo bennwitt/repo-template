@@ -597,9 +597,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/microsoft/playwright.git",
       "skillPath": "packages/playwright-core/src/tools/skills/playwright-trace/SKILL.md",
-      "skillFolderHash": "a1d5f43906b95c995da460dac32ccf1996223388",
+      "skillFolderHash": "37865b9d6be8bea4176b1a14d81e0a029e4aaa33",
       "installedAt": "2026-10-14T06:25:01.108Z",
-      "updatedAt": "2026-10-26T17:28:33.777Z"
+      "updatedAt": "2026-12-17T05:50:20.203Z"
     },
     "frontend-design": {
       "source": "anthropics/skills",
