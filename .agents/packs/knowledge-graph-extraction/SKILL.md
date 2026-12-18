@@ -23,10 +23,10 @@ Measured on a five-document incident corpus, the typed edges caught an extractor
 
 | Stage | Model | Why |
 |---|---|---|
-| 1. Extract | `claude-haiku-4-5` | Once per document; the schema carries precision, so volume and cost dominate |
-| 2. Resolve | `claude-sonnet-5` | Weighing evidence across documents; runs per entity type, not per document |
+| 1. Extract | `claude-haiku-5-5` | Once per document; the schema carries precision, so volume and cost dominate |
+| 2. Resolve | `claude-sonnet-5-5` | Weighing evidence across documents; runs per entity type, not per document |
 | 3. Assemble | none | Pure Python: alias map → `MultiDiGraph`, typed-edge validation, health |
-| 4. Query / profile | `claude-opus-5` / `claude-sonnet-5` | Grounded answers with edge citations; hub profiles |
+| 4. Query / profile | `claude-opus-5-5` / `claude-sonnet-5-5` | Grounded answers with edge citations; hub profiles |
 
 Adapt `scripts/kg_pipeline.py` rather than writing from scratch — it already handles every failure mode below and caches stages 1 and 2 so re-running anything downstream is free.
 

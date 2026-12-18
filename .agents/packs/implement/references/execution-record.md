@@ -32,7 +32,9 @@ uncommitted verified work from committed work instead of repeating either after 
 For interrupted work, inspect partial output before retrying actions. Confirm external actions
 from authoritative state before repeating them. Record significant plan corrections and continue
 within existing authority. Ask only when a material unresolved decision or new authorization
-is required. If isolation fails, preserve the active checkout and resolve access or use another
+is required. A request to do the work is not consent to commit it on the default branch:
+when the checkout is on it, create a task branch before the first edit unless the user said to
+work there, and name the branch in the final report. If isolation fails, preserve the active checkout and resolve access or use another
 isolated location; do not fall back to editing unrelated staged work.
 
 ## Finish with evidence
@@ -41,7 +43,9 @@ Associate each claim with the check that proves it: tests for exercised behavior
 for a build, requirement review for scope, and environment-specific evidence for deployment.
 A passing subset proves that subset. Reuse passing evidence when tested contents and relevant
 inputs/environment remain valid; rerun affected checks after changes and all policy-required
-checks. Another message alone does not invalidate evidence.
+checks. Another message alone does not invalidate evidence. Before the final review, run the
+checks a plan names in its closing sections, which belong to no single task's brief, and
+record each command's exit status with its result.
 
 Keep important decisions and unresolved findings in the final report or project-owned record.
 A review budget limit never resolves a defect. Remove only scratch/worktrees created for this

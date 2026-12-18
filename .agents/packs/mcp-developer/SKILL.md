@@ -29,6 +29,7 @@ Adapted from Jeffallan/claude-skills (MIT); provenance and license are recorded 
 | Tool contracts, errors and security | [tools.md](references/tools.md) |
 | Resources and prompts | [resources.md](references/resources.md) |
 | Requested TypeScript v1 migration | `mcp-typescript-sdk-upgrade-to-v2` skill |
+| An API or behaviour not covered here | The official docs at https://modelcontextprotocol.io/, for the version the project pins |
 
 For executable fixtures and their locks, use the standards repository's
 [examples/mcp](https://github.com/bennwitt/repo-template/tree/main/examples/mcp).

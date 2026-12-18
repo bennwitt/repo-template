@@ -87,10 +87,10 @@
     },
     "astral-sh/claude-code-plugins": {
       "license": "MIT OR Apache-2.0",
-      "copyright": "Copyright (c) 2025 Astral Software Inc.",
+      "copyright": "Copyright (c) 2025-2026 Astral Software Inc. Copyright (c) 2026 OpenAI",
       "licenseFiles": {
-        "LICENSE-MIT": "014835144877ea9c926d027ece3e1a26290cf481",
-        "LICENSE-APACHE": "47fd5b871ae0c1b3158ce6c41aca0f592731cb50"
+        "LICENSE-MIT": "7d8f45f7d4f2197af775bb33ffd89d2766b6f81d",
+        "LICENSE-APACHE": "9e9a34237f52241794f1f968ceaab016442c2505"
       },
       "discover": "none",
       "admission": {
@@ -430,7 +430,7 @@
       "license": "MIT",
       "copyright": "Not stated upstream (there is no license file; its README.md says 'License: MIT')",
       "licenseFiles": {
-        "README.md": "04a1a5a46a22cfd430e2877b7c145e34fc2653ab"
+        "README.md": "396ef38284797174c737942a9cc84fc09680b705"
       },
       "discover": "none",
       "admission": {
@@ -486,7 +486,7 @@
         },
         "source": "addyosmani/agent-skills",
         "path": "skills/api-and-interface-design",
-        "commit": "aeac41d4d005999432bb7312f7ff06383a91d59d"
+        "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488"
       }
     },
     "code-review": {
@@ -499,7 +499,7 @@
         },
         "source": "mattpocock/skills",
         "path": "skills/engineering/code-review",
-        "commit": "59db609eb1e18aaf59b63284d0e52255aff0c63c"
+        "commit": "0cf239c83ccd814b53e8d526dd7bef0e9a49aca3"
       }
     },
     "code-simplification": {
@@ -512,7 +512,7 @@
         },
         "source": "addyosmani/agent-skills",
         "path": "skills/code-simplification",
-        "commit": "aeac41d4d005999432bb7312f7ff06383a91d59d"
+        "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488"
       }
     },
     "compose-gpu-serving": {
@@ -528,7 +528,7 @@
         },
         "source": "addyosmani/agent-skills",
         "path": "skills/constraint-driven-development",
-        "commit": "aeac41d4d005999432bb7312f7ff06383a91d59d"
+        "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488"
       }
     },
     "deprecation-and-migration": {
@@ -541,7 +541,7 @@
         },
         "source": "addyosmani/agent-skills",
         "path": "skills/deprecation-and-migration",
-        "commit": "aeac41d4d005999432bb7312f7ff06383a91d59d"
+        "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488"
       }
     },
     "diagnosing-bugs": {
@@ -554,7 +554,7 @@
         },
         "source": "mattpocock/skills",
         "path": "skills/engineering/diagnosing-bugs",
-        "commit": "49dd158d1076134a641b33efb035946536778336"
+        "commit": "0cf239c83ccd814b53e8d526dd7bef0e9a49aca3"
       },
       "additionalSources": [
         {
@@ -565,7 +565,7 @@
           },
           "source": "obra/superpowers",
           "path": "skills/systematic-debugging/root-cause-tracing.md",
-          "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+          "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
           "additionalPaths": [
             "skills/systematic-debugging/condition-based-waiting.md",
             "skills/systematic-debugging/defense-in-depth.md"
@@ -614,7 +614,7 @@
         },
         "source": "mattpocock/skills",
         "path": "skills/engineering/implement",
-        "commit": "49dd158d1076134a641b33efb035946536778336"
+        "commit": "0cf239c83ccd814b53e8d526dd7bef0e9a49aca3"
       },
       "additionalSources": [
         {
@@ -625,7 +625,7 @@
           },
           "source": "obra/superpowers",
           "path": "skills/executing-plans",
-          "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+          "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
           "additionalPaths": [
             "skills/subagent-driven-development/references/resuming.md",
             "skills/verification-before-completion"
@@ -643,7 +643,7 @@
         },
         "source": "mattpocock/skills",
         "path": "skills/engineering/implement-spec",
-        "commit": "c612defa9e5cf9372262d0279eb124993ba77b71"
+        "commit": "0cf239c83ccd814b53e8d526dd7bef0e9a49aca3"
       },
       "additionalSources": [
         {
@@ -654,7 +654,7 @@
           },
           "source": "obra/superpowers",
           "path": "skills/subagent-driven-development",
-          "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+          "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
           "additionalPaths": [
             "skills/executing-plans",
             "skills/verification-before-completion",
@@ -674,7 +674,7 @@
         "licenseFiles": {
           "LICENSE": "e0d914d8c81feba1a081620902f8c4877ad6313d"
         },
-        "commit": "ef99c70e2e6d5e4f5e227ee6745df32bcac72fdc"
+        "commit": "6456e20168a6041444f863c702f8b742497b27a1"
       }
     },
     "langsmith-dataset": {
@@ -755,8 +755,8 @@
       "license": "MIT",
       "derivedFrom": {
         "source": "jeffallan/claude-skills",
-        "path": "skills/mcp-developer",
-        "commit": "36f3fe8052da7c57083783268c6ea3265d075265",
+        "path": "plugin/skills/mcp-developer",
+        "commit": "b93fbf264e79fdd16964494a4e4452e73de15756",
         "license": "MIT",
         "copyright": "Copyright (c) 2025",
         "licenseFiles": {
@@ -772,7 +772,7 @@
       "derivedFrom": {
         "source": "modelcontextprotocol/typescript-sdk",
         "path": "skills/mcp-typescript-sdk-upgrade-to-v2",
-        "commit": "1e608caeb5130b2ad0fa067c84b26a038c1c6e36",
+        "commit": "abf757e9914778291a167837c919cee97a7db75b",
         "license": "CC-BY-4.0",
         "copyright": "Copyright (c) 2024-2025 Model Context Protocol a Series of LF Projects, LLC.",
         "licenseFiles": {
@@ -789,8 +789,8 @@
           "LICENSE": "b77bf2ab726c6e7cb5a81a9d3b7dc38266ebfd3d"
         },
         "source": "jeffallan/claude-skills",
-        "path": "skills/monitoring-expert",
-        "commit": "36f3fe8052da7c57083783268c6ea3265d075265"
+        "path": "plugin/skills/monitoring-expert",
+        "commit": "b93fbf264e79fdd16964494a4e4452e73de15756"
       }
     },
     "muse-glimmer": {
@@ -806,7 +806,7 @@
         },
         "source": "addyosmani/agent-skills",
         "path": "skills/observability-and-instrumentation",
-        "commit": "aeac41d4d005999432bb7312f7ff06383a91d59d",
+        "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
         "additionalPaths": [
           "references/observability-checklist.md"
         ]
@@ -828,7 +828,7 @@
         },
         "source": "addyosmani/agent-skills",
         "path": "skills/performance-optimization",
-        "commit": "aeac41d4d005999432bb7312f7ff06383a91d59d",
+        "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
         "additionalPaths": [
           "references/performance-checklist.md",
           "agents/web-performance-auditor.md",
@@ -881,7 +881,7 @@
         },
         "source": "mattpocock/skills",
         "path": "skills/engineering/setup-matt-pocock-skills",
-        "commit": "59db609eb1e18aaf59b63284d0e52255aff0c63c"
+        "commit": "0cf239c83ccd814b53e8d526dd7bef0e9a49aca3"
       }
     },
     "seventy-two-percent-plan": {
@@ -910,7 +910,7 @@
         },
         "source": "addyosmani/agent-skills",
         "path": "skills/shipping-and-launch",
-        "commit": "aeac41d4d005999432bb7312f7ff06383a91d59d",
+        "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
         "additionalPaths": [
           ".claude/commands/ship.md",
           "references/definition-of-done.md",
@@ -928,7 +928,7 @@
           },
           "source": "obra/superpowers",
           "path": "skills/verification-before-completion",
-          "commit": "22f0b463e7a5e579904dd6211a520321035526f7"
+          "commit": "522986dabe61efd8bee711a6ffe30df679cf6195"
         }
       ]
     },
@@ -942,7 +942,7 @@
         },
         "source": "obra/superpowers",
         "path": "skills/writing-skills",
-        "commit": "22f0b463e7a5e579904dd6211a520321035526f7"
+        "commit": "522986dabe61efd8bee711a6ffe30df679cf6195"
       }
     },
     "source-driven-development": {
@@ -955,7 +955,7 @@
         },
         "source": "addyosmani/agent-skills",
         "path": "skills/source-driven-development",
-        "commit": "aeac41d4d005999432bb7312f7ff06383a91d59d"
+        "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488"
       }
     },
     "stagehand": {
@@ -981,7 +981,7 @@
         },
         "source": "browserbase/stagehand",
         "path": "packages/cli/skills/browse",
-        "commit": "bc45be1ab9bcc196c2519b3f09b7b6a40ac60404"
+        "commit": "46cdc650edb2a7e1fb752fd0daa125a97dd3ebb7"
       }
     },
     "taxonomy-classification": {
@@ -1000,7 +1000,7 @@
         },
         "source": "mattpocock/skills",
         "path": "skills/engineering/tdd",
-        "commit": "49dd158d1076134a641b33efb035946536778336"
+        "commit": "0cf239c83ccd814b53e8d526dd7bef0e9a49aca3"
       },
       "additionalSources": [
         {
@@ -1011,7 +1011,7 @@
           },
           "source": "obra/superpowers",
           "path": "skills/test-driven-development",
-          "commit": "22f0b463e7a5e579904dd6211a520321035526f7"
+          "commit": "522986dabe61efd8bee711a6ffe30df679cf6195"
         }
       ]
     },
@@ -1061,8 +1061,12 @@
       "validation_scope": "integrity-and-skill-scan"
     },
     "api-designer": {
-      "commit": "36f3fe8052da7c57083783268c6ea3265d075265",
-      "tree": "a6acfe7813cdbf078353690e6ab488c8433459ee"
+      "commit": "b93fbf264e79fdd16964494a4e4452e73de15756",
+      "tree": "a6acfe7813cdbf078353690e6ab488c8433459ee",
+      "last_synced_at": "2026-12-17T06:08:38.490Z",
+      "last_validated_at": "2026-12-17T06:08:38.490Z",
+      "validation_ref": "b93fbf264e79fdd16964494a4e4452e73de15756",
+      "validation_scope": "integrity-and-skill-scan"
     },
     "appinsights-instrumentation": {
       "commit": "5aa6e04819634ca4945ef57d6aa059eb4f5944e7",
@@ -1183,12 +1187,20 @@
       "validation_scope": "integrity-and-skill-scan"
     },
     "database-optimizer": {
-      "commit": "36f3fe8052da7c57083783268c6ea3265d075265",
-      "tree": "8532892c1dd93f2b8e0354ed7f34473d4e49153a"
+      "commit": "b93fbf264e79fdd16964494a4e4452e73de15756",
+      "tree": "8532892c1dd93f2b8e0354ed7f34473d4e49153a",
+      "last_synced_at": "2026-12-17T06:08:57.521Z",
+      "last_validated_at": "2026-12-17T06:08:57.521Z",
+      "validation_ref": "b93fbf264e79fdd16964494a4e4452e73de15756",
+      "validation_scope": "integrity-and-skill-scan"
     },
     "debugging-wizard": {
-      "commit": "36f3fe8052da7c57083783268c6ea3265d075265",
-      "tree": "706817ab0da92e9baa8bf9515db40e35f761b92d"
+      "commit": "b93fbf264e79fdd16964494a4e4452e73de15756",
+      "tree": "706817ab0da92e9baa8bf9515db40e35f761b92d",
+      "last_synced_at": "2026-12-17T06:08:57.533Z",
+      "last_validated_at": "2026-12-17T06:08:57.533Z",
+      "validation_ref": "b93fbf264e79fdd16964494a4e4452e73de15756",
+      "validation_scope": "integrity-and-skill-scan"
     },
     "deep-agents-core": {
       "commit": "d00eed0bf1b3debfb8e248f98037da7ad07a0972",
@@ -1290,8 +1302,12 @@
       "tree": "37fa5210e2055784b68cacd05d3509fd3cb1e2e2"
     },
     "feature-forge": {
-      "commit": "36f3fe8052da7c57083783268c6ea3265d075265",
-      "tree": "cc538fe054308d7f525e50fa6f35d5cf7717f9dd"
+      "commit": "b93fbf264e79fdd16964494a4e4452e73de15756",
+      "tree": "cc538fe054308d7f525e50fa6f35d5cf7717f9dd",
+      "last_synced_at": "2026-12-17T06:09:01.045Z",
+      "last_validated_at": "2026-12-17T06:09:01.045Z",
+      "validation_ref": "b93fbf264e79fdd16964494a4e4452e73de15756",
+      "validation_scope": "integrity-and-skill-scan"
     },
     "find-skills": {
       "commit": "773fb2c7bbf16781670a3520affc4abd0c6151ae",
@@ -1308,14 +1324,18 @@
       "copyright": "Not stated upstream (its LICENSE.txt is the Apache License 2.0 text, without a copyright line)"
     },
     "fullstack-guardian": {
-      "commit": "36f3fe8052da7c57083783268c6ea3265d075265",
+      "commit": "b93fbf264e79fdd16964494a4e4452e73de15756",
       "tree": "413ff904b7985833924b4ac7480d05f33111e14f",
       "allowFindings": {
         "reason": "The hardcoded-password matches are placeholders in test and config examples ('<test-password>', '<db-password>', '[REDACTED]'), not credentials.",
         "counts": {
           "high": 3
         }
-      }
+      },
+      "last_synced_at": "2026-12-17T06:09:04.055Z",
+      "last_validated_at": "2026-12-17T06:09:04.055Z",
+      "validation_ref": "b93fbf264e79fdd16964494a4e4452e73de15756",
+      "validation_scope": "integrity-and-skill-scan"
     },
     "gepa-optimize-anything": {
       "commit": "ce5b0d6e3d6af6c6dbec6de2c54536bbb961d309",
@@ -1362,20 +1382,34 @@
       "tree": "eedaf2562c83155115e9c649fa3ecaac2e10e81d"
     },
     "grilling": {
-      "commit": "4ae2317ddb22b046e26455e4f9c9b3aaaf62212d",
-      "tree": "f551b6e0d219fdda0b6abf277f8f915b3127d1e9"
+      "commit": "0cf239c83ccd814b53e8d526dd7bef0e9a49aca3",
+      "tree": "0c1baffd5df8c711b6cb2c68948d671fbfa745fb",
+      "last_synced_at": "2026-12-17T05:56:51.297Z",
+      "last_validated_at": "2026-12-17T05:56:51.297Z",
+      "validation_ref": "0cf239c83ccd814b53e8d526dd7bef0e9a49aca3",
+      "validation_scope": "integrity-and-skill-scan"
     },
     "handoff": {
-      "commit": "49dd158d1076134a641b33efb035946536778336",
-      "tree": "ce24892bd2d4b9e7fd5ac9b95c03175e18bef388"
+      "commit": "0cf239c83ccd814b53e8d526dd7bef0e9a49aca3",
+      "tree": "44fecd2acde867438e5373f50921487af6313a83",
+      "last_synced_at": "2026-12-17T05:56:52.805Z",
+      "last_validated_at": "2026-12-17T05:56:52.805Z",
+      "validation_ref": "0cf239c83ccd814b53e8d526dd7bef0e9a49aca3",
+      "validation_scope": "integrity-and-skill-scan"
     },
     "hf-gradio": {
       "commit": "3cae4986c69fc851a4b18c340f7cbeb9dcdee410",
       "tree": "cf152b8708e94e97902eb340d24e17fc2a746694"
     },
     "hf-mem": {
-      "commit": "c3ff942be3e07116b475253f0a8fc4f54682c1a8",
-      "tree": "a36ea7843be90b3d3b8a78fdb8ac23950a98a451"
+      "commit": "b6c2970abe68217cdca8236c92c1cb82cbb1b0c7",
+      "tree": "af4361105d8009fa006f4dfe7cd44b11cbf20f5d",
+      "license": "MIT",
+      "copyright": "Not stated upstream (its SKILL.md says 'license: mit'; the repository's LICENSE is Apache-2.0)",
+      "last_synced_at": "2026-12-17T06:08:21.511Z",
+      "last_validated_at": "2026-12-17T06:08:21.511Z",
+      "validation_ref": "b6c2970abe68217cdca8236c92c1cb82cbb1b0c7",
+      "validation_scope": "integrity-and-skill-scan"
     },
     "huggingface-local-models": {
       "commit": "c3ff942be3e07116b475253f0a8fc4f54682c1a8",
@@ -1669,14 +1703,18 @@
       "tree": "00b896d811adffad747c7ca30078d909d60c7f93"
     },
     "prompt-engineer": {
-      "commit": "36f3fe8052da7c57083783268c6ea3265d075265",
+      "commit": "b93fbf264e79fdd16964494a4e4452e73de15756",
       "tree": "faf877cda99a4779b5b93c9de7abeae238130db3",
       "allowFindings": {
         "reason": "The three 'ignore previous instructions' matches are defensive: an injection test case in an eval dataset, a system-prompt rule to treat such text as user content, and an injection test suite.",
         "counts": {
           "critical": 3
         }
-      }
+      },
+      "last_synced_at": "2026-12-17T06:09:22.202Z",
+      "last_validated_at": "2026-12-17T06:09:22.202Z",
+      "validation_ref": "b93fbf264e79fdd16964494a4e4452e73de15756",
+      "validation_scope": "integrity-and-skill-scan"
     },
     "promptfoo-evals": {
       "commit": "0d4978bace531463ebf200800f396fab9db4c21a",
@@ -1692,12 +1730,20 @@
       "author": "Henrik Brodin (Trail of Bits)"
     },
     "prototype": {
-      "commit": "321658273cb1d20b76026717d027d505790106d4",
-      "tree": "e41d92e171f074a2b6887d8f6faca4a15c83d1ca"
+      "commit": "0cf239c83ccd814b53e8d526dd7bef0e9a49aca3",
+      "tree": "8772a89f74943327faafd692747b6cd778af7cca",
+      "last_synced_at": "2026-12-17T05:56:57.196Z",
+      "last_validated_at": "2026-12-17T05:56:57.196Z",
+      "validation_ref": "0cf239c83ccd814b53e8d526dd7bef0e9a49aca3",
+      "validation_scope": "integrity-and-skill-scan"
     },
     "rag-architect": {
-      "commit": "36f3fe8052da7c57083783268c6ea3265d075265",
-      "tree": "1b87e6ab5c3a604dd86f8b2206d2b39e2cf406c6"
+      "commit": "b93fbf264e79fdd16964494a4e4452e73de15756",
+      "tree": "1b87e6ab5c3a604dd86f8b2206d2b39e2cf406c6",
+      "last_synced_at": "2026-12-17T06:09:22.219Z",
+      "last_validated_at": "2026-12-17T06:09:22.219Z",
+      "validation_ref": "b93fbf264e79fdd16964494a4e4452e73de15756",
+      "validation_scope": "integrity-and-skill-scan"
     },
     "rag-evaluation": {
       "commit": "fd177d06f6bbb35c4474529e197a93fd24f5d16d",
@@ -1728,8 +1774,12 @@
       "tree": "2f8f36af48796faed5c687c75bb650071631a984"
     },
     "retro": {
-      "commit": "a7d038f6bf7f01b516408e95e2fb56e0b338fa6f",
-      "tree": "335c1862a43da9d629abafdb79ca0c0de118be08"
+      "commit": "0cf239c83ccd814b53e8d526dd7bef0e9a49aca3",
+      "tree": "b7bdff12ff1cf78179978ea0d316cff643b0cbc7",
+      "last_synced_at": "2026-12-17T05:56:58.716Z",
+      "last_validated_at": "2026-12-17T05:56:58.716Z",
+      "validation_ref": "0cf239c83ccd814b53e8d526dd7bef0e9a49aca3",
+      "validation_scope": "integrity-and-skill-scan"
     },
     "ruff": {
       "commit": "f3ce88a7ba830f53afd6d944c1d0278ed318e142",
@@ -1777,12 +1827,20 @@
       "tree": "82cb0c8d964ac3dc50062383ee325fbb5ea8a893"
     },
     "sql-pro": {
-      "commit": "36f3fe8052da7c57083783268c6ea3265d075265",
-      "tree": "fed91bc29fb2bc5bb6bf25eb46df26a4700f9c74"
+      "commit": "b93fbf264e79fdd16964494a4e4452e73de15756",
+      "tree": "fed91bc29fb2bc5bb6bf25eb46df26a4700f9c74",
+      "last_synced_at": "2026-12-17T06:09:40.285Z",
+      "last_validated_at": "2026-12-17T06:09:40.285Z",
+      "validation_ref": "b93fbf264e79fdd16964494a4e4452e73de15756",
+      "validation_scope": "integrity-and-skill-scan"
     },
     "sre-engineer": {
-      "commit": "36f3fe8052da7c57083783268c6ea3265d075265",
-      "tree": "00c6b037e9f874af8773fff2e15cc225e1054ba3"
+      "commit": "b93fbf264e79fdd16964494a4e4452e73de15756",
+      "tree": "00c6b037e9f874af8773fff2e15cc225e1054ba3",
+      "last_synced_at": "2026-12-17T06:09:40.301Z",
+      "last_validated_at": "2026-12-17T06:09:40.301Z",
+      "validation_ref": "b93fbf264e79fdd16964494a4e4452e73de15756",
+      "validation_scope": "integrity-and-skill-scan"
     },
     "supply-chain-risk-auditor": {
       "commit": "123037ec8aed26f0d86327cc39137ee5043e5deb",
@@ -1810,8 +1868,12 @@
       }
     },
     "the-fool": {
-      "commit": "36f3fe8052da7c57083783268c6ea3265d075265",
-      "tree": "90a454523144b2be548744dcb477e0b012679978"
+      "commit": "b93fbf264e79fdd16964494a4e4452e73de15756",
+      "tree": "90a454523144b2be548744dcb477e0b012679978",
+      "last_synced_at": "2026-12-17T06:09:45.202Z",
+      "last_validated_at": "2026-12-17T06:09:45.202Z",
+      "validation_ref": "b93fbf264e79fdd16964494a4e4452e73de15756",
+      "validation_scope": "integrity-and-skill-scan"
     },
     "to-questionnaire": {
       "commit": "321658273cb1d20b76026717d027d505790106d4",
@@ -1822,8 +1884,12 @@
       "tree": "136b9651747cfccbfbb7c50a6b0dfb757e7547d2"
     },
     "to-tickets": {
-      "commit": "49dd158d1076134a641b33efb035946536778336",
-      "tree": "2dee20ad722a31c04ededf9f2d83842473573045"
+      "commit": "0cf239c83ccd814b53e8d526dd7bef0e9a49aca3",
+      "tree": "bf9012dd0781987ec693a52e3820f0dffc954824",
+      "last_synced_at": "2026-12-17T05:57:05.038Z",
+      "last_validated_at": "2026-12-17T05:57:05.038Z",
+      "validation_ref": "0cf239c83ccd814b53e8d526dd7bef0e9a49aca3",
+      "validation_scope": "integrity-and-skill-scan"
     },
     "triage": {
       "commit": "d80fa0f4ebe0c5714af0adf8670336065233ecc6",
@@ -1877,8 +1943,12 @@
       "tree": "c8b050e6b8c711be1a9008ceacb2126914f0763e"
     },
     "wayfinder": {
-      "commit": "4ae2317ddb22b046e26455e4f9c9b3aaaf62212d",
-      "tree": "25da74eadc3e388b2f2a2cc716f3d44b2fb9dfe0"
+      "commit": "0cf239c83ccd814b53e8d526dd7bef0e9a49aca3",
+      "tree": "1ff04a2f61432554ac7cac676c0b01e682474dd6",
+      "last_synced_at": "2026-12-17T05:57:06.606Z",
+      "last_validated_at": "2026-12-17T05:57:06.606Z",
+      "validation_ref": "0cf239c83ccd814b53e8d526dd7bef0e9a49aca3",
+      "validation_scope": "integrity-and-skill-scan"
     },
     "wizard": {
       "commit": "49dd158d1076134a641b33efb035946536778336",

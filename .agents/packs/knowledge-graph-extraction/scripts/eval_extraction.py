@@ -167,7 +167,7 @@ def main() -> None:
     e.add_argument("corpus", type=Path); e.add_argument("--gold", type=Path, required=True)
     e.add_argument("--variant", default="baseline"); e.add_argument("--replicates", type=int, default=1)
     e.add_argument("--prompt-file", type=Path); e.add_argument("--ontology", default="generic")
-    e.add_argument("--model", default="claude-haiku-4-5"); e.add_argument("--runs-dir", type=Path, default=Path("runs"))
+    e.add_argument("--model", default="claude-haiku-5-5"); e.add_argument("--runs-dir", type=Path, default=Path("runs"))
     e.set_defaults(fn=cmd_extract)
     s = sub.add_parser("score", help="score every cached run against the current gold/aliases (free)")
     s.add_argument("--gold", type=Path, required=True); s.add_argument("--aliases", type=Path)

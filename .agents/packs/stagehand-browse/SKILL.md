@@ -151,4 +151,4 @@ browse stop --force
 ## Source
 
 Adapted from the `browse` skill in browserbase/stagehand (`packages/cli/skills/browse` at
-`browse@0.11.3`, MIT, Copyright (c) 2024 Browserbase Inc.), keeping the local and CDP parts.
+`browse@0.12.0`, MIT, Copyright (c) 2024 Browserbase Inc.), keeping the local and CDP parts.

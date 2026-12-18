@@ -968,7 +968,7 @@ SOFTWARE.
 
 - Source: https://github.com/astral-sh/claude-code-plugins
 - License: MIT OR Apache-2.0
-- Copyright: Copyright (c) 2025 Astral Software Inc.
+- Copyright: Copyright (c) 2025-2026 Astral Software Inc. Copyright (c) 2026 OpenAI
 - Skills:
   - `ruff`: [plugins/astral/skills/ruff](https://github.com/astral-sh/claude-code-plugins/tree/f3ce88a7ba830f53afd6d944c1d0278ed318e142/plugins/astral/skills/ruff) at f3ce88a7ba83
   - `uv`: [plugins/astral/skills/uv](https://github.com/astral-sh/claude-code-plugins/tree/f3ce88a7ba830f53afd6d944c1d0278ed318e142/plugins/astral/skills/uv) at f3ce88a7ba83
@@ -978,7 +978,8 @@ SOFTWARE.
 ```text
 MIT License
 
-Copyright (c) 2025 Astral Software Inc.
+Copyright (c) 2025-2026 Astral Software Inc.
+Copyright (c) 2026 OpenAI
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -1190,7 +1191,8 @@ SOFTWARE.
       same "printed page" as the copyright notice for easier
       identification within third-party archives.
 
-   Copyright 2025 Astral Software Inc.
+   Copyright (c) 2025-2026 Astral Software Inc.
+   Copyright (c) 2026 OpenAI
 
    Licensed under the Apache License, Version 2.0 (the "License");
    you may not use this file except in compliance with the License.
@@ -2054,7 +2056,7 @@ SOFTWARE.
 - License: Apache-2.0
 - Copyright: Not stated upstream (its LICENSE has no copyright line)
 - Skills:
-  - `hf-mem`: [skills/hf-mem](https://github.com/huggingface/skills/tree/c3ff942be3e07116b475253f0a8fc4f54682c1a8/skills/hf-mem) at c3ff942be3e0
+  - `hf-mem`: [skills/hf-mem](https://github.com/huggingface/skills/tree/b6c2970abe68217cdca8236c92c1cb82cbb1b0c7/skills/hf-mem) at b6c2970abe68; under its own license, MIT (Not stated upstream (its SKILL.md says 'license: mit'; the repository's LICENSE is Apache-2.0))
   - `huggingface-local-models`: [skills/huggingface-local-models](https://github.com/huggingface/skills/tree/c3ff942be3e07116b475253f0a8fc4f54682c1a8/skills/huggingface-local-models) at c3ff942be3e0
 
 ### LICENSE
@@ -2305,37 +2307,37 @@ SOFTWARE.
 - License: MIT
 - Copyright: Copyright (c) 2025
 - Skills:
-  - `api-designer`: [skills/api-designer](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/api-designer) at 36f3fe8052da
+  - `api-designer`: [plugin/skills/api-designer](https://github.com/jeffallan/claude-skills/tree/b93fbf264e79fdd16964494a4e4452e73de15756/plugin/skills/api-designer) at b93fbf264e79
   - `architecture-designer`: [skills/architecture-designer](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/architecture-designer) at 36f3fe8052da
   - `atlassian-mcp`: [skills/atlassian-mcp](https://github.com/jeffallan/claude-skills/tree/63a6720222acfe0311422568ed9e65262107c64d/skills/atlassian-mcp) at 63a6720222ac
   - `chaos-engineer`: [skills/chaos-engineer](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/chaos-engineer) at 36f3fe8052da
   - `cli-developer`: [skills/cli-developer](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/cli-developer) at 36f3fe8052da
   - `code-documenter`: [skills/code-documenter](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/code-documenter) at 36f3fe8052da
   - `code-reviewer`: [skills/code-reviewer](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/code-reviewer) at 36f3fe8052da
-  - `database-optimizer`: [skills/database-optimizer](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/database-optimizer) at 36f3fe8052da
-  - `debugging-wizard`: [skills/debugging-wizard](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/debugging-wizard) at 36f3fe8052da
+  - `database-optimizer`: [plugin/skills/database-optimizer](https://github.com/jeffallan/claude-skills/tree/b93fbf264e79fdd16964494a4e4452e73de15756/plugin/skills/database-optimizer) at b93fbf264e79
+  - `debugging-wizard`: [plugin/skills/debugging-wizard](https://github.com/jeffallan/claude-skills/tree/b93fbf264e79fdd16964494a4e4452e73de15756/plugin/skills/debugging-wizard) at b93fbf264e79
   - `fastapi-expert`: [skills/fastapi-expert](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/fastapi-expert) at 36f3fe8052da
-  - `feature-forge`: [skills/feature-forge](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/feature-forge) at 36f3fe8052da
+  - `feature-forge`: [plugin/skills/feature-forge](https://github.com/jeffallan/claude-skills/tree/b93fbf264e79fdd16964494a4e4452e73de15756/plugin/skills/feature-forge) at b93fbf264e79
   - `fine-tuning-expert`: [skills/fine-tuning-expert](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/fine-tuning-expert) at 36f3fe8052da
-  - `fullstack-guardian`: [skills/fullstack-guardian](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/fullstack-guardian) at 36f3fe8052da
+  - `fullstack-guardian`: [plugin/skills/fullstack-guardian](https://github.com/jeffallan/claude-skills/tree/b93fbf264e79fdd16964494a4e4452e73de15756/plugin/skills/fullstack-guardian) at b93fbf264e79
   - `golang-pro`: [skills/golang-pro](https://github.com/jeffallan/claude-skills/tree/63a6720222acfe0311422568ed9e65262107c64d/skills/golang-pro) at 63a6720222ac
   - `graphql-architect`: [skills/graphql-architect](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/graphql-architect) at 36f3fe8052da
   - `legacy-modernizer`: [skills/legacy-modernizer](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/legacy-modernizer) at 36f3fe8052da
   - `ml-pipeline`: [skills/ml-pipeline](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/ml-pipeline) at 36f3fe8052da
   - `playwright-expert`: [skills/playwright-expert](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/playwright-expert) at 36f3fe8052da
   - `postgres-pro`: [skills/postgres-pro](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/postgres-pro) at 36f3fe8052da
-  - `prompt-engineer`: [skills/prompt-engineer](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/prompt-engineer) at 36f3fe8052da
-  - `rag-architect`: [skills/rag-architect](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/rag-architect) at 36f3fe8052da
+  - `prompt-engineer`: [plugin/skills/prompt-engineer](https://github.com/jeffallan/claude-skills/tree/b93fbf264e79fdd16964494a4e4452e73de15756/plugin/skills/prompt-engineer) at b93fbf264e79
+  - `rag-architect`: [plugin/skills/rag-architect](https://github.com/jeffallan/claude-skills/tree/b93fbf264e79fdd16964494a4e4452e73de15756/plugin/skills/rag-architect) at b93fbf264e79
   - `react-expert`: [skills/react-expert](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/react-expert) at 36f3fe8052da
   - `react-native-expert`: [skills/react-native-expert](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/react-native-expert) at 36f3fe8052da
   - `secure-code-guardian`: [skills/secure-code-guardian](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/secure-code-guardian) at 36f3fe8052da
   - `security-reviewer`: [skills/security-reviewer](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/security-reviewer) at 36f3fe8052da
   - `spec-miner`: [skills/spec-miner](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/spec-miner) at 36f3fe8052da
   - `spring-boot-engineer`: [skills/spring-boot-engineer](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/spring-boot-engineer) at 36f3fe8052da
-  - `sql-pro`: [skills/sql-pro](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/sql-pro) at 36f3fe8052da
-  - `sre-engineer`: [skills/sre-engineer](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/sre-engineer) at 36f3fe8052da
+  - `sql-pro`: [plugin/skills/sql-pro](https://github.com/jeffallan/claude-skills/tree/b93fbf264e79fdd16964494a4e4452e73de15756/plugin/skills/sql-pro) at b93fbf264e79
+  - `sre-engineer`: [plugin/skills/sre-engineer](https://github.com/jeffallan/claude-skills/tree/b93fbf264e79fdd16964494a4e4452e73de15756/plugin/skills/sre-engineer) at b93fbf264e79
   - `test-master`: [skills/test-master](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/test-master) at 36f3fe8052da
-  - `the-fool`: [skills/the-fool](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/the-fool) at 36f3fe8052da
+  - `the-fool`: [plugin/skills/the-fool](https://github.com/jeffallan/claude-skills/tree/b93fbf264e79fdd16964494a4e4452e73de15756/plugin/skills/the-fool) at b93fbf264e79
   - `typescript-pro`: [skills/typescript-pro](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/typescript-pro) at 36f3fe8052da
 
 ### LICENSE
@@ -2464,23 +2466,23 @@ SOFTWARE.
   - `git-guardrails-claude-code`: [skills/misc/git-guardrails-claude-code](https://github.com/mattpocock/skills/tree/321658273cb1d20b76026717d027d505790106d4/skills/misc/git-guardrails-claude-code) at 321658273cb1
   - `grill-me`: [skills/productivity/grill-me](https://github.com/mattpocock/skills/tree/fcf0071560d32913c9d4f820e0d7ca467c881619/skills/productivity/grill-me) at fcf0071560d3
   - `grill-with-docs`: [skills/engineering/grill-with-docs](https://github.com/mattpocock/skills/tree/447ca70872026d5b79d6073a546dac082117fed7/skills/engineering/grill-with-docs) at 447ca7087202
-  - `grilling`: [skills/productivity/grilling](https://github.com/mattpocock/skills/tree/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d/skills/productivity/grilling) at 4ae2317ddb22
-  - `handoff`: [skills/productivity/handoff](https://github.com/mattpocock/skills/tree/49dd158d1076134a641b33efb035946536778336/skills/productivity/handoff) at 49dd158d1076
+  - `grilling`: [skills/productivity/grilling](https://github.com/mattpocock/skills/tree/0cf239c83ccd814b53e8d526dd7bef0e9a49aca3/skills/productivity/grilling) at 0cf239c83ccd
+  - `handoff`: [skills/productivity/handoff](https://github.com/mattpocock/skills/tree/0cf239c83ccd814b53e8d526dd7bef0e9a49aca3/skills/productivity/handoff) at 0cf239c83ccd
   - `improve-codebase-architecture`: [skills/engineering/improve-codebase-architecture](https://github.com/mattpocock/skills/tree/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d/skills/engineering/improve-codebase-architecture) at 4ae2317ddb22
   - `loop-me`: [skills/in-progress/loop-me](https://github.com/mattpocock/skills/tree/321658273cb1d20b76026717d027d505790106d4/skills/in-progress/loop-me) at 321658273cb1
   - `migrate-to-shoehorn`: [skills/misc/migrate-to-shoehorn](https://github.com/mattpocock/skills/tree/697d4ce9742da558fd1ba6697c8e9775e2e302dd/skills/misc/migrate-to-shoehorn) at 697d4ce9742d
   - `pr`: [skills/engineering/pr](https://github.com/mattpocock/skills/tree/e484a8095543718ced436b9b49a8160ed4554000/skills/engineering/pr) at e484a8095543
-  - `prototype`: [skills/engineering/prototype](https://github.com/mattpocock/skills/tree/321658273cb1d20b76026717d027d505790106d4/skills/engineering/prototype) at 321658273cb1
+  - `prototype`: [skills/engineering/prototype](https://github.com/mattpocock/skills/tree/0cf239c83ccd814b53e8d526dd7bef0e9a49aca3/skills/engineering/prototype) at 0cf239c83ccd
   - `research`: [skills/engineering/research](https://github.com/mattpocock/skills/tree/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d/skills/engineering/research) at 4ae2317ddb22
-  - `retro`: [skills/engineering/retro](https://github.com/mattpocock/skills/tree/a7d038f6bf7f01b516408e95e2fb56e0b338fa6f/skills/engineering/retro) at a7d038f6bf7f
+  - `retro`: [skills/engineering/retro](https://github.com/mattpocock/skills/tree/0cf239c83ccd814b53e8d526dd7bef0e9a49aca3/skills/engineering/retro) at 0cf239c83ccd
   - `setup-ts-deep-modules`: [skills/in-progress/setup-ts-deep-modules](https://github.com/mattpocock/skills/tree/321658273cb1d20b76026717d027d505790106d4/skills/in-progress/setup-ts-deep-modules) at 321658273cb1
   - `teach`: [skills/productivity/teach](https://github.com/mattpocock/skills/tree/49dd158d1076134a641b33efb035946536778336/skills/productivity/teach) at 49dd158d1076
   - `to-questionnaire`: [skills/productivity/to-questionnaire](https://github.com/mattpocock/skills/tree/321658273cb1d20b76026717d027d505790106d4/skills/productivity/to-questionnaire) at 321658273cb1
   - `to-spec`: [skills/engineering/to-spec](https://github.com/mattpocock/skills/tree/5c89081d4bbeb3d039a42093653f90bb698d780e/skills/engineering/to-spec) at 5c89081d4bbe
-  - `to-tickets`: [skills/engineering/to-tickets](https://github.com/mattpocock/skills/tree/49dd158d1076134a641b33efb035946536778336/skills/engineering/to-tickets) at 49dd158d1076
+  - `to-tickets`: [skills/engineering/to-tickets](https://github.com/mattpocock/skills/tree/0cf239c83ccd814b53e8d526dd7bef0e9a49aca3/skills/engineering/to-tickets) at 0cf239c83ccd
   - `triage`: [skills/engineering/triage](https://github.com/mattpocock/skills/tree/d80fa0f4ebe0c5714af0adf8670336065233ecc6/skills/engineering/triage) at d80fa0f4ebe0
   - `wait-what`: [skills/productivity/wait-what](https://github.com/mattpocock/skills/tree/d80fa0f4ebe0c5714af0adf8670336065233ecc6/skills/productivity/wait-what) at d80fa0f4ebe0
-  - `wayfinder`: [skills/engineering/wayfinder](https://github.com/mattpocock/skills/tree/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d/skills/engineering/wayfinder) at 4ae2317ddb22
+  - `wayfinder`: [skills/engineering/wayfinder](https://github.com/mattpocock/skills/tree/0cf239c83ccd814b53e8d526dd7bef0e9a49aca3/skills/engineering/wayfinder) at 0cf239c83ccd
   - `wizard`: [skills/engineering/wizard](https://github.com/mattpocock/skills/tree/49dd158d1076134a641b33efb035946536778336/skills/engineering/wizard) at 49dd158d1076
   - `writing-beats`: [skills/in-progress/writing-beats](https://github.com/mattpocock/skills/tree/321658273cb1d20b76026717d027d505790106d4/skills/in-progress/writing-beats) at 321658273cb1
   - `writing-for-agents`: [skills/productivity/writing-for-agents](https://github.com/mattpocock/skills/tree/321658273cb1d20b76026717d027d505790106d4/skills/productivity/writing-for-agents) at 321658273cb1
@@ -5250,39 +5252,16 @@ React composition patterns that scale. Helps avoid boolean prop proliferation th
 - Composing internals for flexibility
 - Avoiding prop drilling
 
-### vercel-deploy-claimable
+### deploy-to-vercel
 
-Deploy applications and websites to Vercel instantly. Designed for use with claude.ai and Claude Desktop to enable deployments directly from conversations. Deployments are "claimable" - users can transfer ownership to their own Vercel account.
+Deploy applications and websites to Vercel. Prefers git-push deploys on a linked project, falls back to the Vercel CLI, and uses `vercel deploy --temporary` when no login is available. Temporary deployments return a claim URL so users can keep them.
 
 **Use when:**
 
 - "Deploy my app"
-- "Deploy this to production"
 - "Push this live"
 - "Deploy and give me the link"
-
-**Features:**
-
-- Auto-detects 40+ frameworks from `package.json`
-- Returns preview URL (live site) and claim URL (transfer ownership)
-- Handles static HTML projects automatically
-- Excludes `node_modules` and `.git` from uploads
-
-**How it works:**
-
-1. Packages your project into a tarball
-2. Detects framework (Next.js, Vite, Astro, etc.)
-3. Uploads to deployment service
-4. Returns preview URL and claim URL
-
-**Output:**
-
-```
-Deployment successful!
-
-Preview URL: https://skill-deploy-abc123.vercel.app
-Claim URL:   https://vercel.com/claim-deployment?code=...
-```
+- "Create a preview deployment"
 
 ## Installation
 
@@ -5801,7 +5780,7 @@ SOFTWARE.
 - License: MIT
 - Copyright: Copyright (c) 2025 Addy Osmani
 - Skills:
-  - `api-and-interface-design` (a derived work, under MIT): from [skills/api-and-interface-design](https://github.com/addyosmani/agent-skills/tree/aeac41d4d005999432bb7312f7ff06383a91d59d/skills/api-and-interface-design) at aeac41d4d005
+  - `api-and-interface-design` (a derived work, under MIT): from [skills/api-and-interface-design](https://github.com/addyosmani/agent-skills/tree/57d90c8b288b6d87787e6451f24af6e095ef4488/skills/api-and-interface-design) at 57d90c8b288b
 
 ### LICENSE
 
@@ -5835,7 +5814,7 @@ SOFTWARE.
 - License: MIT
 - Copyright: Copyright (c) 2026 Matt Pocock
 - Skills:
-  - `code-review` (a derived work, under MIT): from [skills/engineering/code-review](https://github.com/mattpocock/skills/tree/59db609eb1e18aaf59b63284d0e52255aff0c63c/skills/engineering/code-review) at 59db609eb1e1
+  - `code-review` (a derived work, under MIT): from [skills/engineering/code-review](https://github.com/mattpocock/skills/tree/0cf239c83ccd814b53e8d526dd7bef0e9a49aca3/skills/engineering/code-review) at 0cf239c83ccd
 
 ### LICENSE
 
@@ -5869,7 +5848,7 @@ SOFTWARE.
 - License: MIT
 - Copyright: Copyright (c) 2025 Addy Osmani
 - Skills:
-  - `code-simplification` (a derived work, under MIT): from [skills/code-simplification](https://github.com/addyosmani/agent-skills/tree/aeac41d4d005999432bb7312f7ff06383a91d59d/skills/code-simplification) at aeac41d4d005
+  - `code-simplification` (a derived work, under MIT): from [skills/code-simplification](https://github.com/addyosmani/agent-skills/tree/57d90c8b288b6d87787e6451f24af6e095ef4488/skills/code-simplification) at 57d90c8b288b
 
 ### LICENSE
 
@@ -5903,7 +5882,7 @@ SOFTWARE.
 - License: MIT
 - Copyright: Copyright (c) 2025 Addy Osmani
 - Skills:
-  - `constraint-driven-development` (a derived work, under MIT): from [skills/constraint-driven-development](https://github.com/addyosmani/agent-skills/tree/aeac41d4d005999432bb7312f7ff06383a91d59d/skills/constraint-driven-development) at aeac41d4d005
+  - `constraint-driven-development` (a derived work, under MIT): from [skills/constraint-driven-development](https://github.com/addyosmani/agent-skills/tree/57d90c8b288b6d87787e6451f24af6e095ef4488/skills/constraint-driven-development) at 57d90c8b288b
 
 ### LICENSE
 
@@ -5937,7 +5916,7 @@ SOFTWARE.
 - License: MIT
 - Copyright: Copyright (c) 2025 Addy Osmani
 - Skills:
-  - `deprecation-and-migration` (a derived work, under MIT): from [skills/deprecation-and-migration](https://github.com/addyosmani/agent-skills/tree/aeac41d4d005999432bb7312f7ff06383a91d59d/skills/deprecation-and-migration) at aeac41d4d005
+  - `deprecation-and-migration` (a derived work, under MIT): from [skills/deprecation-and-migration](https://github.com/addyosmani/agent-skills/tree/57d90c8b288b6d87787e6451f24af6e095ef4488/skills/deprecation-and-migration) at 57d90c8b288b
 
 ### LICENSE
 
@@ -5971,7 +5950,7 @@ SOFTWARE.
 - License: MIT
 - Copyright: Copyright (c) 2026 Matt Pocock
 - Skills:
-  - `diagnosing-bugs` (a derived work, under MIT): from [skills/engineering/diagnosing-bugs](https://github.com/mattpocock/skills/tree/49dd158d1076134a641b33efb035946536778336/skills/engineering/diagnosing-bugs) at 49dd158d1076
+  - `diagnosing-bugs` (a derived work, under MIT): from [skills/engineering/diagnosing-bugs](https://github.com/mattpocock/skills/tree/0cf239c83ccd814b53e8d526dd7bef0e9a49aca3/skills/engineering/diagnosing-bugs) at 0cf239c83ccd
 
 ### LICENSE
 
@@ -6005,7 +5984,7 @@ SOFTWARE.
 - License: MIT
 - Copyright: Copyright (c) 2025 Jesse Vincent
 - Skills:
-  - `diagnosing-bugs` (a derived work, under MIT): from [skills/systematic-debugging/root-cause-tracing.md](https://github.com/obra/superpowers/tree/22f0b463e7a5e579904dd6211a520321035526f7/skills/systematic-debugging/root-cause-tracing.md) at 22f0b463e7a5
+  - `diagnosing-bugs` (a derived work, under MIT): from [skills/systematic-debugging/root-cause-tracing.md](https://github.com/obra/superpowers/tree/522986dabe61efd8bee711a6ffe30df679cf6195/skills/systematic-debugging/root-cause-tracing.md) at 522986dabe61
 
 ### LICENSE
 
@@ -6073,7 +6052,7 @@ SOFTWARE.
 - License: MIT
 - Copyright: Copyright (c) 2026 Matt Pocock
 - Skills:
-  - `implement` (a derived work, under MIT): from [skills/engineering/implement](https://github.com/mattpocock/skills/tree/49dd158d1076134a641b33efb035946536778336/skills/engineering/implement) at 49dd158d1076
+  - `implement` (a derived work, under MIT): from [skills/engineering/implement](https://github.com/mattpocock/skills/tree/0cf239c83ccd814b53e8d526dd7bef0e9a49aca3/skills/engineering/implement) at 0cf239c83ccd
 
 ### LICENSE
 
@@ -6107,7 +6086,7 @@ SOFTWARE.
 - License: MIT
 - Copyright: Copyright (c) 2025 Jesse Vincent
 - Skills:
-  - `implement` (a derived work, under MIT): from [skills/executing-plans](https://github.com/obra/superpowers/tree/22f0b463e7a5e579904dd6211a520321035526f7/skills/executing-plans) at 22f0b463e7a5
+  - `implement` (a derived work, under MIT): from [skills/executing-plans](https://github.com/obra/superpowers/tree/522986dabe61efd8bee711a6ffe30df679cf6195/skills/executing-plans) at 522986dabe61
 
 ### LICENSE
 
@@ -6141,7 +6120,7 @@ SOFTWARE.
 - License: MIT
 - Copyright: Copyright (c) 2026 Matt Pocock
 - Skills:
-  - `implement-spec` (a derived work, under MIT): from [skills/engineering/implement-spec](https://github.com/mattpocock/skills/tree/c612defa9e5cf9372262d0279eb124993ba77b71/skills/engineering/implement-spec) at c612defa9e5c
+  - `implement-spec` (a derived work, under MIT): from [skills/engineering/implement-spec](https://github.com/mattpocock/skills/tree/0cf239c83ccd814b53e8d526dd7bef0e9a49aca3/skills/engineering/implement-spec) at 0cf239c83ccd
 
 ### LICENSE
 
@@ -6175,7 +6154,7 @@ SOFTWARE.
 - License: MIT
 - Copyright: Copyright (c) 2025 Jesse Vincent
 - Skills:
-  - `implement-spec` (a derived work, under MIT): from [skills/subagent-driven-development](https://github.com/obra/superpowers/tree/22f0b463e7a5e579904dd6211a520321035526f7/skills/subagent-driven-development) at 22f0b463e7a5
+  - `implement-spec` (a derived work, under MIT): from [skills/subagent-driven-development](https://github.com/obra/superpowers/tree/522986dabe61efd8bee711a6ffe30df679cf6195/skills/subagent-driven-development) at 522986dabe61
 
 ### LICENSE
 
@@ -6209,7 +6188,7 @@ SOFTWARE.
 - License: MIT
 - Copyright: Copyright (c) 2023 Anthropic
 - Skills:
-  - `knowledge-graph-extraction` (a derived work, under MIT): from [capabilities/knowledge_graph](https://github.com/anthropics/claude-cookbooks/tree/ef99c70e2e6d5e4f5e227ee6745df32bcac72fdc/capabilities/knowledge_graph) at ef99c70e2e6d
+  - `knowledge-graph-extraction` (a derived work, under MIT): from [capabilities/knowledge_graph](https://github.com/anthropics/claude-cookbooks/tree/6456e20168a6041444f863c702f8b742497b27a1/capabilities/knowledge_graph) at 6456e20168a6
 
 ### LICENSE
 
@@ -6413,7 +6392,7 @@ SOFTWARE.
 - License: MIT
 - Copyright: Copyright (c) 2025
 - Skills:
-  - `mcp-developer` (a derived work, under MIT): from [skills/mcp-developer](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/mcp-developer) at 36f3fe8052da
+  - `mcp-developer` (a derived work, under MIT): from [plugin/skills/mcp-developer](https://github.com/jeffallan/claude-skills/tree/b93fbf264e79fdd16964494a4e4452e73de15756/plugin/skills/mcp-developer) at b93fbf264e79
 
 ### LICENSE
 
@@ -6447,7 +6426,7 @@ SOFTWARE.
 - License: CC-BY-4.0
 - Copyright: Copyright (c) 2024-2025 Model Context Protocol a Series of LF Projects, LLC.
 - Skills:
-  - `mcp-typescript-sdk-upgrade-to-v2` (a derived work, under CC-BY-4.0): from [skills/mcp-typescript-sdk-upgrade-to-v2](https://github.com/modelcontextprotocol/typescript-sdk/tree/1e608caeb5130b2ad0fa067c84b26a038c1c6e36/skills/mcp-typescript-sdk-upgrade-to-v2) at 1e608caeb513
+  - `mcp-typescript-sdk-upgrade-to-v2` (a derived work, under CC-BY-4.0): from [skills/mcp-typescript-sdk-upgrade-to-v2](https://github.com/modelcontextprotocol/typescript-sdk/tree/abf757e9914778291a167837c919cee97a7db75b/skills/mcp-typescript-sdk-upgrade-to-v2) at abf757e99147
 
 ### LICENSE
 
@@ -6676,7 +6655,7 @@ the full license text.
 - License: MIT
 - Copyright: Copyright (c) 2025
 - Skills:
-  - `monitoring-expert` (a derived work, under MIT): from [skills/monitoring-expert](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/monitoring-expert) at 36f3fe8052da
+  - `monitoring-expert` (a derived work, under MIT): from [plugin/skills/monitoring-expert](https://github.com/jeffallan/claude-skills/tree/b93fbf264e79fdd16964494a4e4452e73de15756/plugin/skills/monitoring-expert) at b93fbf264e79
 
 ### LICENSE
 
@@ -6710,7 +6689,7 @@ SOFTWARE.
 - License: MIT
 - Copyright: Copyright (c) 2025 Addy Osmani
 - Skills:
-  - `observability-and-instrumentation` (a derived work, under MIT): from [skills/observability-and-instrumentation](https://github.com/addyosmani/agent-skills/tree/aeac41d4d005999432bb7312f7ff06383a91d59d/skills/observability-and-instrumentation) at aeac41d4d005
+  - `observability-and-instrumentation` (a derived work, under MIT): from [skills/observability-and-instrumentation](https://github.com/addyosmani/agent-skills/tree/57d90c8b288b6d87787e6451f24af6e095ef4488/skills/observability-and-instrumentation) at 57d90c8b288b
 
 ### LICENSE
 
@@ -6744,7 +6723,7 @@ SOFTWARE.
 - License: MIT
 - Copyright: Copyright (c) 2025 Addy Osmani
 - Skills:
-  - `performance-optimization` (a derived work, under MIT): from [skills/performance-optimization](https://github.com/addyosmani/agent-skills/tree/aeac41d4d005999432bb7312f7ff06383a91d59d/skills/performance-optimization) at aeac41d4d005
+  - `performance-optimization` (a derived work, under MIT): from [skills/performance-optimization](https://github.com/addyosmani/agent-skills/tree/57d90c8b288b6d87787e6451f24af6e095ef4488/skills/performance-optimization) at 57d90c8b288b
 
 ### LICENSE
 
@@ -6846,7 +6825,7 @@ SOFTWARE.
 - License: MIT
 - Copyright: Copyright (c) 2026 Matt Pocock
 - Skills:
-  - `setup-matt-pocock-skills` (a derived work, under MIT): from [skills/engineering/setup-matt-pocock-skills](https://github.com/mattpocock/skills/tree/59db609eb1e18aaf59b63284d0e52255aff0c63c/skills/engineering/setup-matt-pocock-skills) at 59db609eb1e1
+  - `setup-matt-pocock-skills` (a derived work, under MIT): from [skills/engineering/setup-matt-pocock-skills](https://github.com/mattpocock/skills/tree/0cf239c83ccd814b53e8d526dd7bef0e9a49aca3/skills/engineering/setup-matt-pocock-skills) at 0cf239c83ccd
 
 ### LICENSE
 
@@ -6914,7 +6893,7 @@ SOFTWARE.
 - License: MIT
 - Copyright: Copyright (c) 2025 Addy Osmani
 - Skills:
-  - `shipping-and-launch` (a derived work, under MIT): from [skills/shipping-and-launch](https://github.com/addyosmani/agent-skills/tree/aeac41d4d005999432bb7312f7ff06383a91d59d/skills/shipping-and-launch) at aeac41d4d005
+  - `shipping-and-launch` (a derived work, under MIT): from [skills/shipping-and-launch](https://github.com/addyosmani/agent-skills/tree/57d90c8b288b6d87787e6451f24af6e095ef4488/skills/shipping-and-launch) at 57d90c8b288b
 
 ### LICENSE
 
@@ -6948,7 +6927,7 @@ SOFTWARE.
 - License: MIT
 - Copyright: Copyright (c) 2025 Jesse Vincent
 - Skills:
-  - `shipping-and-launch` (a derived work, under MIT): from [skills/verification-before-completion](https://github.com/obra/superpowers/tree/22f0b463e7a5e579904dd6211a520321035526f7/skills/verification-before-completion) at 22f0b463e7a5
+  - `shipping-and-launch` (a derived work, under MIT): from [skills/verification-before-completion](https://github.com/obra/superpowers/tree/522986dabe61efd8bee711a6ffe30df679cf6195/skills/verification-before-completion) at 522986dabe61
 
 ### LICENSE
 
@@ -6982,7 +6961,7 @@ SOFTWARE.
 - License: MIT
 - Copyright: Copyright (c) 2025 Jesse Vincent
 - Skills:
-  - `skill-evaluation` (a derived work, under MIT): from [skills/writing-skills](https://github.com/obra/superpowers/tree/22f0b463e7a5e579904dd6211a520321035526f7/skills/writing-skills) at 22f0b463e7a5
+  - `skill-evaluation` (a derived work, under MIT): from [skills/writing-skills](https://github.com/obra/superpowers/tree/522986dabe61efd8bee711a6ffe30df679cf6195/skills/writing-skills) at 522986dabe61
 
 ### LICENSE
 
@@ -7016,7 +6995,7 @@ SOFTWARE.
 - License: MIT
 - Copyright: Copyright (c) 2025 Addy Osmani
 - Skills:
-  - `source-driven-development` (a derived work, under MIT): from [skills/source-driven-development](https://github.com/addyosmani/agent-skills/tree/aeac41d4d005999432bb7312f7ff06383a91d59d/skills/source-driven-development) at aeac41d4d005
+  - `source-driven-development` (a derived work, under MIT): from [skills/source-driven-development](https://github.com/addyosmani/agent-skills/tree/57d90c8b288b6d87787e6451f24af6e095ef4488/skills/source-driven-development) at 57d90c8b288b
 
 ### LICENSE
 
@@ -7084,7 +7063,7 @@ SOFTWARE.
 - License: MIT
 - Copyright: Copyright (c) 2024 Browserbase Inc.
 - Skills:
-  - `stagehand-browse` (a derived work, under MIT): from [packages/cli/skills/browse](https://github.com/browserbase/stagehand/tree/bc45be1ab9bcc196c2519b3f09b7b6a40ac60404/packages/cli/skills/browse) at bc45be1ab9bc
+  - `stagehand-browse` (a derived work, under MIT): from [packages/cli/skills/browse](https://github.com/browserbase/stagehand/tree/46cdc650edb2a7e1fb752fd0daa125a97dd3ebb7/packages/cli/skills/browse) at 46cdc650edb2
 
 ### LICENSE
 
@@ -7118,7 +7097,7 @@ SOFTWARE.
 - License: MIT
 - Copyright: Copyright (c) 2026 Matt Pocock
 - Skills:
-  - `tdd` (a derived work, under MIT): from [skills/engineering/tdd](https://github.com/mattpocock/skills/tree/49dd158d1076134a641b33efb035946536778336/skills/engineering/tdd) at 49dd158d1076
+  - `tdd` (a derived work, under MIT): from [skills/engineering/tdd](https://github.com/mattpocock/skills/tree/0cf239c83ccd814b53e8d526dd7bef0e9a49aca3/skills/engineering/tdd) at 0cf239c83ccd
 
 ### LICENSE
 
@@ -7152,7 +7131,7 @@ SOFTWARE.
 - License: MIT
 - Copyright: Copyright (c) 2025 Jesse Vincent
 - Skills:
-  - `tdd` (a derived work, under MIT): from [skills/test-driven-development](https://github.com/obra/superpowers/tree/22f0b463e7a5e579904dd6211a520321035526f7/skills/test-driven-development) at 22f0b463e7a5
+  - `tdd` (a derived work, under MIT): from [skills/test-driven-development](https://github.com/obra/superpowers/tree/522986dabe61efd8bee711a6ffe30df679cf6195/skills/test-driven-development) at 522986dabe61
 
 ### LICENSE
 

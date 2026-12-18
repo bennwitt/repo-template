@@ -42,9 +42,9 @@ import networkx as nx
 import numpy as np
 from pydantic import BaseModel, ConfigDict, Field, create_model
 
-EXTRACTION_MODEL = "claude-haiku-4-5"   # once per document: volume, the schema carries precision
-SYNTHESIS_MODEL = "claude-sonnet-5"     # resolution + profiles: judgment across documents
-ANSWER_MODEL = "claude-opus-5"          # grounded answers
+EXTRACTION_MODEL = "claude-haiku-5-5"   # once per document: volume, the schema carries precision
+SYNTHESIS_MODEL = "claude-sonnet-5-5"   # resolution + profiles: judgment across documents
+ANSWER_MODEL = "claude-opus-5-5"        # grounded answers
 
 # --------------------------------------------------------------------------
 # helpers

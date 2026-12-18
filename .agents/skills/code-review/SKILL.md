@@ -53,7 +53,8 @@ suggesting a change; project conventions win over a preferred style. Don't repea
 ## Review and report
 
 When subagents are available, run the two axes independently in parallel with the identical
-scope, requirements and standards. Reviewers return findings only; they don't edit or delegate.
+scope, requirements and standards, each reviewer started with a fresh context window. Reviewers
+return findings only; they don't edit or delegate.
 Otherwise run both passes sequentially and state that they were not independent. Skip only the
 Spec pass when requirements are unavailable, with that gap explicit.
 

@@ -26,8 +26,8 @@ SOFTWARE.
 ---
 
 It adapts material from anthropics/claude-cookbooks (capabilities/knowledge_graph at
-ef99c70e2e6d5e4f5e227ee6745df32bcac72fdc,
-https://github.com/anthropics/claude-cookbooks/tree/ef99c70e2e6d5e4f5e227ee6745df32bcac72fdc/capabilities/knowledge_graph),
+6456e20168a6041444f863c702f8b742497b27a1,
+https://github.com/anthropics/claude-cookbooks/tree/6456e20168a6041444f863c702f8b742497b27a1/capabilities/knowledge_graph),
 which is under this license:
 
 MIT License

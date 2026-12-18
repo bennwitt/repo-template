@@ -58,8 +58,11 @@ or exception needs a documented reason and equivalent protection where applicabl
 against the agreed base and inspect the actual behavior rather than counting tokens with regexes.
 
 Finish by running the chosen checks and recording measured values, failures and unavailable
-checks. Validate a failing example for any new gate so a command that silently does nothing
-cannot be mistaken for enforcement. Writing a policy alone does not enforce it.
+checks. Before calling a gate enforced, run its actual command against a known violation and a
+clean control: the violation fails, the control passes and a scanner error fails too. Some
+scanners exit zero on findings, so a command that silently does nothing cannot be mistaken for
+enforcement. For a severity threshold, confirm a finding below it passes. Writing a policy alone
+does not enforce it.
 
 Adapted from Addy Osmani's `constraint-driven-development` (MIT), with project-tooling and
 nonblocking session-hook requirements preserved. Provenance is in the standards catalog.
