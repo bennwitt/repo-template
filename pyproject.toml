@@ -18,7 +18,7 @@ build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
-    "mypy>=1.18",
+    "mypy>=2.5.0",
     "pytest>=8.4",
     "ruff>=0.13",
     "pytest-cov>=7.0",
