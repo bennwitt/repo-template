@@ -94,7 +94,7 @@ class Session:
     def __init__(self, settings: Settings) -> None:
         self.settings = settings
         self._lock = asyncio.Lock()
-        self._client = httpx.AsyncClient()
+        self._client = httpx.AsyncClient(trust_env=False)  # keep local prompts off ambient proxies
         self._browser: StagehandBrowser | None = None
         self._stagehand: Stagehand | None = None
 
