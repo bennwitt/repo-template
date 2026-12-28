@@ -28,7 +28,7 @@ jobs:
           persist-credentials: false
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
-          version: "0.11.15"
+          version: "0.13.15"
       - run: uv sync --locked --dev
       - run: google-chrome --version # the live test needs it; fail here rather than skip
       - run: uv run --locked pytest -rs
@@ -72,11 +72,15 @@ jobs:
           persist-credentials: false
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
-          version: "0.11.15"
+          version: "0.13.15"
       - run: uv python install 3.12
       - run: uv sync --locked --dev --python 3.12
       - run: uv run pytest
   typescript-mcp:
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ["22.24.0", "26.15.1"]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     defaults:
@@ -88,8 +92,8 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: '22.22.0'
+          node-version: ${{ matrix.node }}
       - run: npm ci --ignore-scripts
       - run: npm run build
       - run: npm test
-      - run: npx --no-install @modelcontextprotocol/inspector --help
+      - run: ./node_modules/.bin/inspector --help
