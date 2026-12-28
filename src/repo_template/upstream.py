@@ -1320,7 +1320,7 @@ CHANGELOG_NOTES = {
     "applied": "- Skills refreshed from upstream: ",
     "added": "- Skills added from upstream: ",
     "removed": "- Skills removed (gone upstream): ",
-    "repinned": "- MCP servers re-pinned to their newest release at least 1 day old: ",
+    "repinned": "- MCP servers re-pinned to their newest final release: ",
 }
 
 
@@ -1777,9 +1777,7 @@ def _repin_servers(
             )
             continue
         if plan is None:
-            outcome.result.notes.append(
-                f"{name}: already pinned to its newest release past the cooldown"
-            )
+            outcome.result.notes.append(f"{name}: already pinned to its newest final release")
             continue
         if prompt is not None:
             prompt.say(

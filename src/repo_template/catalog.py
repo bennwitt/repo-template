@@ -693,10 +693,10 @@ def _check_mcp(root: Path, problems: _Problems) -> None:
     denied for Claude Code too (Codex gets them as disabled_tools)."""
     from repo_template.mcp import (
         ask_rules,
-        cooldown_problem,
         deny_rules,
         load_mcp_servers,
         pack_servers,
+        publication_problem,
     )
 
     try:
@@ -714,7 +714,7 @@ def _check_mcp(root: Path, problems: _Problems) -> None:
         return  # the settings merge reports it
     now = datetime.now(UTC)
     for _name, server in sorted(servers.items()):
-        problem = cooldown_problem(server, now)
+        problem = publication_problem(server, now)
         if problem:
             problems.add(None, problem)
     denied = set(portable.get("permissions", {}).get("deny", []))

@@ -331,7 +331,7 @@ def _parser() -> argparse.ArgumentParser:
         action="store_true",
         help="vendor skills from upstream, each verified, scanned and shown before it goes live: "
         "the SKILLs named, or every changed one; a name that is an MCP server (or mcp:NAME) "
-        "re-pins it to its newest release at least 1 day old",
+        "re-pins it to its newest final release",
     )
     globals_parser.add_argument(
         "skills",
