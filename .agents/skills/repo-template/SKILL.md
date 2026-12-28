@@ -330,8 +330,8 @@ The `mcp` pack covers Python and TypeScript clients/servers. `mcp-developer` rou
 a requested migration. Inspect application lockfiles first; skill updates do not migrate them.
 
 The standards checkout's `.agents/mcp-development.json` and `examples/mcp/` define validated
-pins and locked compatibility fixtures. `globals --upstream` reports development drift under
-the one-day policy; update fixtures and verify them before accepting a new baseline. Preserve
+pins and locked compatibility fixtures. `globals --upstream` reports development drift immediately.
+Update fixtures and verify them before accepting a new baseline. Preserve
 personal profiles and individual selections during rollout. Use clean worktrees for shared
 updates when active repositories contain user work. Format project-owned files only, avoiding
 installed skill symlinks that point into the machine catalog.
