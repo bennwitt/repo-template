@@ -165,22 +165,19 @@ To do these steps by hand instead, see [Appendix A](#appendix-a-setting-up-a-mac
 
 ### 1.1 Optional tools
 
-The script offers each of these, at the versions `.agents/machine-tools.json` pins: each the
-newest release at least one day old, except `typescript-language-server` 5.3 and TypeScript 6,
-held back on purpose (6 needs Node 22.22, and TypeScript 7 has no `tsserver`). See the
-[per-machine tool notes](docs/machine-settings.md#per-machine-tools). The commands below
-are for installing one by hand; `--before` (the day
-after the newest pin in the command was published) keeps each package's dependencies to
-releases that old too.
+The script installs the exact versions in `.agents/machine-tools.json`. Machine tooling retains
+compatibility bounds for `typescript-language-server` and TypeScript because TypeScript 7
+has no `tsserver`. See the [per-machine tool notes](docs/machine-settings.md#per-machine-tools).
+The commands below install each tool by hand.
 
 | Tool | For | macOS | Linux |
 | --- | --- | --- | --- |
-| Language servers, Playwright CLI | the `typescript-lsp` and `pyright-lsp` plugins; the `playwright-cli` skill (`playwright` pack) | `npm install -g --ignore-scripts --before=2026-09-29T00:00:00Z typescript-language-server@5.3.0 typescript@6.0.3 pyright@1.1.414 @playwright/cli@0.1.22`, then `playwright-cli install-browser chromium` | the same |
+| Language servers, Playwright CLI | the `typescript-lsp` and `pyright-lsp` plugins; the `playwright-cli` skill (`playwright` pack) | `npm install -g --ignore-scripts typescript-language-server@5.3.0 typescript@6.0.3 pyright@1.1.414 @playwright/cli@0.1.22`, then `playwright-cli install-browser chromium` | the same |
 | Azure CLI (`az`) | the `azure` and `foundry` packs | `brew install azure-cli` | Microsoft's packages: [install the Azure CLI on Linux](https://learn.microsoft.com/cli/azure/install-azure-cli-linux) |
 | Azure Developer CLI (`azd`) 1.40.2 | the same packs | from [its release](https://github.com/Azure/azure-dev/releases): `azd-darwin-arm64.zip` (Apple silicon) or `azd-darwin-amd64.zip` | from the same release: `azd-linux-amd64.tar.gz` or `azd-linux-arm64.tar.gz` |
 | GitHub token | the optional GitHub MCP server | a fine-grained, read-only token in the Keychain (the script stores it and reads it from your profile) | a file only you can read, sourced by your profile (below) |
-| Codex CLI | Codex | `npm install -g --ignore-scripts --before=2026-12-16T00:00:00Z @openai/codex@0.178.0` | the same |
-| Stagehand `browse` CLI | the `stagehand` pack's `stagehand-browse` skill (Node 22.18 or later) | `npm install -g --ignore-scripts --before=2026-11-20T00:00:00Z browse@0.12.0` | the same |
+| Codex CLI | Codex | `npm install -g --ignore-scripts @openai/codex@0.178.0` | the same |
+| Stagehand `browse` CLI | the `stagehand` pack's `stagehand-browse` skill (Node 22.18 or later) | `npm install -g --ignore-scripts browse@0.12.0` | the same |
 
 - **Azure:** after installing `az`, run `az login` and pick the subscription with
   `az account set --subscription "<name>"`. On a Mac the script installs `az` with Homebrew
@@ -650,8 +647,8 @@ avoiding installed skill symlinks.
 Before catalog maintenance, read [the maintenance guide](docs/maintenance.md). Inspect with
 `repo-template globals --upstream --force --json --standards-root .`; preview application with
 `repo-template globals --upgrade --auto --dry-run --catalog-only --standards-root .`.
-The default freshness threshold is 24 hours, independent of the one-day executable-release
-cooldown. Missing evidence warns while allowing validated local assets to be used offline.
+The default freshness threshold is 24 hours.
+Missing evidence warns while allowing validated local assets to be used offline.
 
 Native plugins are optional and client-qualified, for example
 `repo-template globals --check --plugin codex:langchain-mcp@langchain-plugins`.

@@ -248,9 +248,7 @@ pins_readable() {
 }
 
 # pin CHECKOUT KIND NAME...: from the checkout's .agents/machine-tools.json, by KIND:
-#   npm      npm install's arguments for these npm tools: --before the end of the day the newest
-#            of them was published (UTC), so their dependencies wait out the cooldown too, then
-#            each package@version
+#   npm      one exact package@version per line
 #   asset    a GitHub tool's "file sha256 url" for this platform
 #   version  the version pinned
 pin() {
@@ -258,7 +256,6 @@ pin() {
   shift 2
   uv_python -c '
 import json, sys
-from datetime import datetime, timedelta, timezone
 tools = json.load(open(sys.argv[1]))["tools"]
 kind, platform, picked = sys.argv[2], sys.argv[3], [tools[name] for name in sys.argv[4:]]
 if kind == "version":
@@ -272,9 +269,6 @@ elif kind == "asset":
 else:
     if not picked or any(tool["registry"] != "npm" for tool in picked):
         sys.exit("not npm tools")
-    day = max(datetime.fromisoformat(tool["publishedAt"].replace("Z", "+00:00"))
-              .astimezone(timezone.utc).date() for tool in picked)
-    print("--before=" + (day + timedelta(days=1)).isoformat() + "T00:00:00Z")
     for tool in picked:
         print(tool["package"] + "@" + tool["version"])
 ' "$checkout/.agents/machine-tools.json" "$kind" "$platform" "$@"
@@ -856,7 +850,7 @@ if [ "$run_tools" = 1 ] && ! copilot_machine; then
   fi
   if confirm "Set up the Azure CLI and azd, for the azure and foundry packs?" n; then
     if ! have az; then
-      if [ "$os" = mac ] && have brew; then # Homebrew's current release: the one exception to the 7-day rule
+      if [ "$os" = mac ] && have brew; then
         optional "Installing the Azure CLI" brew install azure-cli
       else
         note "Install the Azure CLI: see section 1.1 of $dir/HOW_TO_UPDATE_MACHINE_AND_ITS_REPOS.md (on a Mac, install Homebrew first: https://brew.sh)"
@@ -885,15 +879,13 @@ if [ "$run_tools" = 1 ] && ! copilot_machine; then
     if have azd; then optional "azd's sign-in setting" azd config set auth.useAzCliAuth true; fi
     azure_mcp=$(uv_python -c '
 import json, sys
-from datetime import datetime, timedelta, timezone
 pin = json.load(open(sys.argv[1]))["servers"]["azure"]["pin"]
-day = datetime.fromisoformat(pin["publishedAt"].replace("Z", "+00:00")).astimezone(timezone.utc).date()
-print((day + timedelta(days=1)).isoformat() + "T00:00:00Z", pin["package"] + "==" + pin["version"])
+print(pin["package"] + "==" + pin["version"])
 ' "$dir/.agents/mcp-servers.json" 2>/dev/null) || azure_mcp=""
-    if [ -n "$azure_mcp" ]; then # as the server runs: its dependencies wait out the cooldown too
-      read -r cutoff package <<<"$azure_mcp"
+    if [ -n "$azure_mcp" ]; then
+      package=$azure_mcp
       note "fetching the Azure MCP server ($package) once, so its first start doesn't time out"
-      optional "Fetching $package" uvx --quiet --exclude-newer "$cutoff" --from "$package" azmcp --version
+      optional "Fetching $package" uvx --quiet --from "$package" azmcp --version
     fi
   fi
   if [ "$os" = mac ] && confirm "Store a GitHub token in the Keychain for the optional GitHub MCP server in Claude Code and Codex?" n; then

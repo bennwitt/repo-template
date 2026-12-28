@@ -7,6 +7,13 @@ This repository owns the standard used to create and update other repositories.
 `repo-template` is the single maintained source for repository engineering defaults and portable
 AI-development configuration across machines. Domain terms are defined in `GLOSSARY.md`.
 
+## Release selection
+
+Across all projects, tools and packs, consider supported final releases as soon as published.
+This overrides release-age waiting periods in historical plans or imported skill examples.
+Retain compatibility bounds, integrity checks, authorization and the 24-hour maintenance cache.
+The trusted scanner uses its own committed revision date to reproduce its environment.
+
 ## Boundaries
 
 The CLI creates and updates Python/uv repository scaffolding (or, with `--packs-only`, only a
