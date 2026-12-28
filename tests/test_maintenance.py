@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 
 from repo_template.maintenance import CheckCache, automatic_reason, freshness_warning, read_json
-from repo_template.release_policy import COOLDOWN
+from repo_template.release_policy import FRESHNESS
 
 NOW = datetime(2026, 11, 5, 12, tzinfo=UTC)
 
@@ -68,10 +68,8 @@ def test_invalid_freshness_threshold(tmp_path: Path, age: float) -> None:
         CheckCache(tmp_path, max_age_hours=age)
 
 
-def test_release_cooldown_is_one_day_everywhere() -> None:
-    from repo_template import mcp, pins
-
-    assert mcp.COOLDOWN == pins.COOLDOWN == COOLDOWN == timedelta(days=1)
+def test_successful_check_freshness_remains_one_day() -> None:
+    assert timedelta(days=1) == FRESHNESS
 
 
 def test_automatic_policy_is_not_just_a_publisher_allowlist() -> None:

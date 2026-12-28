@@ -5,7 +5,6 @@ from __future__ import annotations
 
 import argparse
 import re
-from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import pytest
@@ -161,7 +160,7 @@ def test_the_guide_installs_each_tool_at_its_pin() -> None:
                 assert f"`{asset.file}`" in guide, f"{GUIDE} doesn't name {asset.file}"
 
 
-def test_the_guides_npm_installs_wait_out_the_cooldown_as_the_script_does() -> None:
+def test_the_guides_npm_installs_use_exact_versions_without_a_date_filter() -> None:
     tools = load_machine_tools(ROOT / ".agents")
     by_package = {tool.package: tool for tool in tools.values() if tool.registry == "npm"}
     installs = [c for c in _commands(_text(GUIDE)) if c.startswith("npm install -g") and "@" in c]
@@ -169,9 +168,8 @@ def test_the_guides_npm_installs_wait_out_the_cooldown_as_the_script_does() -> N
     assert len(installs) >= 2
     for install in installs:
         named = [by_package[p] for p in re.findall(r"(\S+)@[0-9]", install) if p in by_package]
-        newest = max(datetime.fromisoformat(t.published_at.replace("Z", "+00:00")) for t in named)
-        cutoff = f"{(newest.astimezone(UTC) + timedelta(days=1)).date()}T00:00:00Z"
-        assert f" --before={cutoff} " in install, f"{GUIDE}: `{install}` needs --before={cutoff}"
+        assert named and all(f"{tool.package}@{tool.version}" in install for tool in named)
+        assert " --before" not in install and "--ignore-scripts" in install
 
 
 def test_documented_commands_use_flags_that_exist() -> None:

@@ -614,14 +614,12 @@ def test_the_tools_install_at_their_pins_and_azd_only_with_its_checksum(
 
     assert code == 0, shown
     npm, codex, browse, download, *rest = _tool_calls(home)
-    assert npm == (  # dependencies too: none newer than the end of the newest pin's day
-        "npm install -g --ignore-scripts --before=2026-09-10T00:00:00Z "
+    assert npm == (
+        "npm install -g --ignore-scripts "
         "typescript-language-server@5.3.0 typescript@6.0.3 pyright@1.1.4 @playwright/cli@0.1.2"
     )
-    assert codex == (
-        "npm install -g --ignore-scripts --before=2026-09-21T00:00:00Z @openai/codex@0.1.0"
-    )
-    assert browse == "npm install -g --ignore-scripts --before=2026-10-21T00:00:00Z browse@0.11.3"
+    assert codex == ("npm install -g --ignore-scripts @openai/codex@0.1.0")
+    assert browse == "npm install -g --ignore-scripts browse@0.11.3"
     assert download.startswith("curl -fsSL -o ") and download.endswith(
         " https://github.com/Azure/azure-dev/releases/download/azure-dev-cli_1.2.3/"
         "azd-linux-amd64.tar.gz"
@@ -792,7 +790,10 @@ def test_python_never_imports_from_the_folder_it_runs_in(machine: dict[str, Path
     )  # fmt: skip
 
     assert not (home / "planted").exists()
-    assert any("--before=" in call for call in _tool_calls(home))  # the pins were read
+    assert any("typescript-language-server@" in call for call in _tool_calls(home))
+    assert all(
+        "--before=" not in call and "--exclude-newer" not in call for call in _tool_calls(home)
+    )
 
 
 def test_another_azd_is_left_alone_when_nothing_replaces_it(machine: dict[str, Path]) -> None:

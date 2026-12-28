@@ -7,35 +7,73 @@ import re
 import tomllib
 from pathlib import Path
 
+import pytest
+
 from repo_template.development import load_development
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def test_fixture_direct_dependencies_match_development_baseline() -> None:
-    pins = load_development(ROOT / ".agents")
-    python_fixtures = []
-    examples = ("python", "langchain", "legacy-langchain")
-    projects = [ROOT / "examples/mcp" / name for name in examples]
-    for path in [*projects, ROOT / "servers/stagehand-mcp"]:  # the repository's own server too
+def _check_python(root: Path) -> None:
+    pins = load_development(root / ".agents")
+    projects = {
+        "examples/mcp/python": ["python-sdk", "fastmcp"],
+        "servers/stagehand-mcp": ["stagehand", "fastmcp"],
+        "examples/mcp/langchain": ["langchain", "langgraph", "langchain-azure-ai", "fastmcp"],
+        "examples/mcp/legacy-langchain": ["langchain-mcp-adapters"],
+    }
+    assert {k for k, v in pins.items() if v.registry == "pypi"} == {
+        key for group in projects.values() for key in group
+    }
+    for directory, keys in projects.items():
+        path = root / directory
         py = tomllib.loads((path / "pyproject.toml").read_text())
-        dependencies = {re.sub(r"\[.*?\]", "", dep) for dep in py["project"]["dependencies"]}
+        deps = py["project"]["dependencies"]
         lock = tomllib.loads((path / "uv.lock").read_text())
         locked = {entry["name"]: entry["version"] for entry in lock["package"]}
-        python_fixtures.append((dependencies, locked))
-    npm = json.loads((ROOT / "examples/mcp/typescript/package.json").read_text())
-    npm_lock = json.loads((ROOT / "examples/mcp/typescript/package-lock.json").read_text())
-    for pin in pins.values():
-        if pin.registry == "pypi":
-            assert any(
-                f"{pin.package}=={pin.version}" in dependencies
-                and locked[pin.package] == pin.version
-                for dependencies, locked in python_fixtures
-            )
+        assert "exclude-newer" not in py.get("tool", {}).get("uv", {})
+        assert "exclude-newer" not in lock.get("options", {})
+        for key in keys:
+            pin = pins[key]
+            extra = {"langchain": "[mcp]", "langchain-azure-ai": "[hosting]"}.get(key, "")
+            assert f"{pin.package}{extra}=={pin.version}" in deps, directory
+            assert locked[pin.package] == pin.version, directory
+        if "langchain-mcp-adapters" in keys:
+            assert locked["mcp"].startswith("1.") and f"mcp=={locked['mcp']}" in deps
+            assert "fastmcp" not in locked
         else:
-            dependencies = npm["dependencies"] | npm["devDependencies"]
-            assert dependencies[pin.package] == pin.version
-            assert npm_lock["packages"]["node_modules/" + pin.package]["version"] == pin.version
+            assert locked["mcp"] == locked["mcp-types"] == pins["python-sdk"].version, directory
+
+
+def test_fixture_direct_dependencies_match_development_baseline() -> None:
+    _check_python(ROOT)
+    npm = json.loads((ROOT / "examples/mcp/typescript/package.json").read_text())
+    packages = json.loads((ROOT / "examples/mcp/typescript/package-lock.json").read_text())[
+        "packages"
+    ]
+    for group in ("dependencies", "devDependencies"):
+        assert packages[""][group] == npm[group]
+        for name, version in npm[group].items():
+            assert packages["node_modules/" + name]["version"] == version
+    for pin in load_development(ROOT / ".agents").values():
+        if pin.registry == "npm":
+            assert (npm["dependencies"] | npm["devDependencies"])[pin.package] == pin.version
+
+
+def test_one_stale_fastmcp_declaration_cannot_hide_behind_a_current_fixture(tmp_path: Path) -> None:
+    import shutil
+
+    for name in ("python", "langchain", "legacy-langchain", "stagehand-mcp"):
+        folder = Path("servers" if name == "stagehand-mcp" else "examples/mcp") / name
+        (tmp_path / folder).mkdir(parents=True)
+        for file in ("uv.lock", "pyproject.toml"):
+            shutil.copyfile(ROOT / folder / file, tmp_path / folder / file)
+    (tmp_path / ".agents").mkdir()
+    shutil.copy(ROOT / ".agents/mcp-development.json", tmp_path / ".agents")
+    path = tmp_path / "servers/stagehand-mcp/pyproject.toml"
+    path.write_text(re.sub(r"fastmcp==[0-9.]+", "fastmcp==0.0.1", path.read_text()))
+    with pytest.raises(AssertionError, match="servers/stagehand-mcp"):
+        _check_python(tmp_path)
 
 
 def test_skills_keep_modern_and_legacy_guidance_separate() -> None:

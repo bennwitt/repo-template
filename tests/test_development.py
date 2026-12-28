@@ -44,15 +44,15 @@ class Registry:
         }
 
 
-def test_development_drift_is_read_only_and_respects_cooldown(tmp_path: Path) -> None:
+def test_development_drift_is_read_only_and_immediate(tmp_path: Path) -> None:
     baseline(tmp_path)
     before = (tmp_path / "mcp-development.json").read_bytes()
     report = Report()
     check_development(tmp_path, Registry(), NOW, report)
     assert report.exit_code == 1
-    assert "2.4.0" in report.changed[0] and "compatibility tests" in report.changed[0]
+    assert "2.5.0" in report.changed[0] and "compatibility tests" in report.changed[0]
     assert "--upgrade" not in report.changed[0]
-    assert "2.5.0" in report.notes[0]
+    assert report.notes == []
     assert report.pin_changes == 1
     assert (tmp_path / "mcp-development.json").read_bytes() == before
 
