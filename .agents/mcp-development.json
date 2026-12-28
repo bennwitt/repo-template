@@ -5,68 +5,68 @@
     "python-sdk": {
       "registry": "pypi",
       "package": "mcp",
-      "version": "2.3.0",
-      "publishedAt": "2026-10-02T22:06:52.119073Z"
+      "version": "2.4.1",
+      "publishedAt": "2026-12-23T00:59:11.540554Z"
     },
     "fastmcp": {
       "registry": "pypi",
       "package": "fastmcp",
-      "version": "4.1.4",
-      "publishedAt": "2026-10-26T06:25:17.760303Z"
+      "version": "4.2.11",
+      "publishedAt": "2026-12-22T05:11:42.295256Z"
     },
     "typescript-server": {
       "registry": "npm",
       "package": "@modelcontextprotocol/server",
-      "version": "2.4.0",
-      "publishedAt": "2026-10-23T18:20:13.773Z"
+      "version": "2.6.0",
+      "publishedAt": "2026-12-17T18:55:56.646Z"
     },
     "typescript-client": {
       "registry": "npm",
       "package": "@modelcontextprotocol/client",
-      "version": "2.4.0",
-      "publishedAt": "2026-10-23T18:21:05.614Z"
+      "version": "2.6.0",
+      "publishedAt": "2026-12-17T18:55:57.356Z"
     },
     "typescript-core": {
       "registry": "npm",
       "package": "@modelcontextprotocol/core",
-      "version": "2.4.0",
-      "publishedAt": "2026-10-23T18:19:54.299Z"
+      "version": "2.6.0",
+      "publishedAt": "2026-12-17T18:52:54.216Z"
     },
     "typescript-node": {
       "registry": "npm",
       "package": "@modelcontextprotocol/node",
-      "version": "2.1.2",
-      "publishedAt": "2026-10-23T18:19:50.364Z"
+      "version": "2.1.3",
+      "publishedAt": "2026-12-17T18:54:51.340Z"
     },
     "typescript-codemod": {
       "registry": "npm",
       "package": "@modelcontextprotocol/codemod",
-      "version": "2.4.0",
-      "publishedAt": "2026-10-23T18:19:52.385Z"
+      "version": "2.6.0",
+      "publishedAt": "2026-12-17T18:53:21.085Z"
     },
     "inspector": {
       "registry": "npm",
       "package": "@modelcontextprotocol/inspector",
-      "version": "2.12.0",
-      "publishedAt": "2026-10-21T18:35:58.828Z"
+      "version": "2.21.0",
+      "publishedAt": "2026-12-26T07:10:59.870Z"
     },
     "langchain": {
       "registry": "pypi",
       "package": "langchain",
-      "version": "1.4.9",
-      "publishedAt": "2026-11-04T17:07:20.201103Z"
+      "version": "1.7.1",
+      "publishedAt": "2026-12-21T06:49:43.033900Z"
     },
     "langgraph": {
       "registry": "pypi",
       "package": "langgraph",
-      "version": "1.2.19",
-      "publishedAt": "2026-10-30T22:23:31.334338Z"
+      "version": "1.3.6",
+      "publishedAt": "2026-12-22T18:54:26.540190Z"
     },
     "langchain-azure-ai": {
       "registry": "pypi",
       "package": "langchain-azure-ai",
-      "version": "1.3.0",
-      "publishedAt": "2026-11-04T08:27:37.067882Z"
+      "version": "1.4.3",
+      "publishedAt": "2026-12-10T02:56:18.139331Z"
     },
     "langchain-mcp-adapters": {
       "registry": "pypi",
@@ -77,8 +77,8 @@
     "stagehand": {
       "registry": "pypi",
       "package": "stagehand",
-      "version": "4.4.0",
-      "publishedAt": "2026-11-04T17:06:39.095709Z"
+      "version": "4.5.0",
+      "publishedAt": "2026-11-25T18:57:25.775160Z"
     }
   }
 }
