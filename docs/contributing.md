@@ -135,11 +135,9 @@ a manual comparison and merge that preserves local corrections. Adopted source p
 reported as new skills, and `--upgrade` does not overwrite local adaptations.
 
 It also checks each MCP server's pin (`.agents/mcp-servers.json`) against npm or PyPI. A newer
-final release at least one day old is reported as a change; a younger one is a note with the day
-its cooldown ends. Pre-releases, and releases yanked or deprecated, are never offered. A pin
-younger than one day needs a `pinException` giving the reason, and `--upstream` says when it no
-longer does. `globals --upgrade mcp:<name>` (or the bare name, when no vendored skill has it)
-re-pins a server to its newest final release past the cooldown: the version in its args, its
+published final release is reported immediately. Pre-releases, yanked versions and deprecated
+packages are excluded. `globals --upgrade mcp:<name>` (or the bare name, when no vendored skill has it)
+re-pins a server to its newest final release. The version in its args, its
 `version` and `publishedAt` move together and a `pinException` goes, after it shows the change
 and asks (`--no-input` applies it: you named it). It notes the server in `CHANGELOG.md`, and names any
 catalog file still holding the old version (a skill from the same package) for you to update.

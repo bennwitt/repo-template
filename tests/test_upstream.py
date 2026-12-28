@@ -2071,7 +2071,7 @@ def test_a_pack_skill_is_staged_with_the_ignore_rules_of_its_folder(tmp_path: Pa
     assert any(".gitignore would hide run.log" in refusal for refusal in outcome.refused)
 
 
-# --upgrade for MCP servers: re-pinning to the newest release past the cooldown
+# --upgrade for MCP servers: re-pinning to the newest final release
 
 
 class FakeRegistry:
@@ -2117,7 +2117,7 @@ def _servers(root: Path) -> dict[str, Any]:
     return json.loads((root / ".agents/mcp-servers.json").read_text())["servers"]
 
 
-def test_a_named_server_is_repinned_to_its_newest_release_past_the_cooldown(
+def test_a_named_server_is_repinned_to_its_newest_published_release(
     tmp_path: Path,
 ) -> None:
     github = FakeGitHub()
@@ -2133,10 +2133,10 @@ def test_a_named_server_is_repinned_to_its_newest_release_past_the_cooldown(
 
     entry = _servers(root)["x"]
     assert outcome.repinned == ["x"] and outcome.exit_code == 0, outcome
-    assert entry["args"] == ["-y", "@x/mcp@1.0.10", "mcp"]
-    assert entry["pin"]["version"] == "1.0.10" and "pinException" not in entry["pin"]
-    assert entry["pin"]["publishedAt"] == (now - 9 * DAY).strftime("%Y-%m-%dT%H:%M:%SZ")
-    assert "- MCP servers re-pinned to their newest release at least 1 day old: `x`." in (
+    assert entry["args"] == ["-y", "@x/mcp@1.1.0", "mcp"]
+    assert entry["pin"]["version"] == "1.1.0" and "pinException" not in entry["pin"]
+    assert entry["pin"]["publishedAt"] == (now - DAY / 2).strftime("%Y-%m-%dT%H:%M:%SZ")
+    assert "- MCP servers re-pinned to their newest final release: `x`." in (
         (root / "CHANGELOG.md").read_text()
     )
     assert scanner.scanned == []  # no skill was touched
@@ -2155,7 +2155,7 @@ def test_a_server_already_current_is_left_alone(tmp_path: Path) -> None:
 
     assert outcome.repinned == [] and outcome.exit_code == 0
     assert (root / ".agents/mcp-servers.json").read_text() == before
-    assert "x: already pinned to its newest release past the cooldown" in outcome.result.notes
+    assert "x: already pinned to its newest final release" in outcome.result.notes
 
 
 def test_source_filter_prevents_unselected_named_mcp_repin(tmp_path):

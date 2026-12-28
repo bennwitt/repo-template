@@ -1,8 +1,6 @@
 """Newer releases of the packages MCP servers pin, for `globals --upstream`.
 
-A release is offered once it is a day old (COOLDOWN), so a bad release has time to be caught
-and pulled first; pre-releases, and releases yanked or deprecated, never are. A pin younger than
-that needs a `pinException` saying why, and is reported once the exception is no longer needed.
+Offer published final releases immediately. Skip yanked and deprecated versions.
 Versions are plain final releases (1.2.3; 1.2 and 1.2.0 are the same one); a post-release or
 local version isn't offered or pinned.
 """
@@ -20,7 +18,6 @@ from datetime import UTC, datetime, timedelta
 from typing import Any, Protocol
 
 from repo_template.mcp import MCP_SERVERS_NAME, Server
-from repo_template.release_policy import COOLDOWN
 from repo_template.upstream import NetworkError, NotFound, Report, clean
 
 FINAL = re.compile(r"\d+(?:\.\d+)*")  # 1.2.3: a final release, the only kind offered
@@ -109,8 +106,7 @@ def _stamp(when: datetime) -> str:
 def check_pins(
     servers: Mapping[str, Server], registry: Registry, now: datetime, report: Report
 ) -> None:
-    """Add each pin's state to `report`: a newer release past its cooldown is a change; a pin
-    that is gone, recorded wrongly or younger than the cooldown without a reason is for review."""
+    """Report newer releases and flag invalid or misrecorded pins."""
     for name, server in sorted(servers.items()):
         pin = server.pin
         if pin is None:
@@ -137,7 +133,6 @@ def check_pins(
             report,
             record=MCP_SERVERS_NAME,
             move=f"re-pin it with `repo-template globals --upgrade mcp:{name}`",
-            exception=pin.exception,
         )
 
 
@@ -152,7 +147,6 @@ def check_pin(
     *,
     record: str,
     move: str,
-    exception: str | None = None,
     below: str | None = None,
 ) -> None:
     """One pin against its package's final releases (`releases`, version -> published): `record`
@@ -167,33 +161,23 @@ def check_pin(
     elif (
         abs(published - recorded) > timedelta(minutes=1)
         or recorded.astimezone(UTC).date() != published.astimezone(UTC).date()
-    ):  # the cutoff a pin runs with is the UTC midnight after its recorded day
+    ):
         report.review.append(
             f"{label}@{version} was published {_stamp(published)}, not {published_at} as "
             f"{record} records"
         )
-    elif now - published < COOLDOWN and not exception:
-        report.review.append(
-            f"{label}@{version} is inside its cooldown until {_stamp(published + COOLDOWN)}; pin "
-            f"an older release or give a pinException"
-        )
-    elif now - published >= COOLDOWN and exception:
-        report.review.append(f"{label}@{version} is past its cooldown; its pinException can go")
-    newer = {
-        release: when
+    elif published > now or recorded > now:
+        report.review.append(f"{label}@{version} has a future publication time")
+    newer = [
+        release
         for release, when in releases.items()
-        if _key(release) > _key(version) and (below is None or _key(release) < _key(below))
-    }
-    ripe = [release for release, when in newer.items() if now - when >= COOLDOWN]
-    best = max(ripe, key=_key) if ripe else version
-    if ripe:
+        if when <= now
+        and _key(release) > _key(version)
+        and (below is None or _key(release) < _key(below))
+    ]
+    if newer:
+        best = max(newer, key=_key)
         report.changed.append(f"{label} {best} is newer than the pinned {version}; {move}")
         report.pin_changes += 1
     else:
         report.pins.append(f"{name}: {label.split(' ', 2)[-1]}@{version}")
-    waiting = [release for release in newer if _key(release) > _key(best)]  # all still young
-    if waiting:
-        soon = max(waiting, key=_key)
-        report.notes.append(
-            f"{label} {soon} is in its cooldown until {_stamp(newer[soon] + COOLDOWN)}"
-        )

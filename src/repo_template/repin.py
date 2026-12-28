@@ -1,9 +1,7 @@
-"""globals --upgrade for MCP servers: move a server's pin to its newest final release that is at
-least a week old (pins.COOLDOWN), in .agents/mcp-servers.json.
+"""Move a named MCP server to its newest published final release.
 
-The pin, its publishedAt and the version in the server's args move together, and a pinException
-goes once the new release no longer needs it. A catalog file that names the old version (a skill
-derived from the same package, say) is reported, not edited.
+Update the version, args and publishedAt together and retire any legacy pinException.
+Report other catalog references without rewriting them.
 """
 
 from __future__ import annotations
@@ -18,7 +16,6 @@ from typing import Any
 from repo_template.catalog import PACKS_DIR, SKILLS_DIR
 from repo_template.mcp import MCP_SERVERS_NAME, load_mcp_servers
 from repo_template.pins import FINAL, Registry, _key, _stamp
-from repo_template.release_policy import COOLDOWN
 
 SERVER_PREFIX = "mcp:"  # `globals --upgrade mcp:<name>`, when a skill has the same name
 
@@ -68,8 +65,8 @@ def _mentions(root: Path, needle: str) -> list[str]:
 
 
 def plan_repin(root: Path, name: str, registry: Registry, now: datetime) -> Repin | None:
-    """The move for `name`, or None when its pin is already the newest release past the
-    cooldown. Raises ValueError when the server can't be re-pinned, NetworkError (and NotFound)
+    """The move for `name`, or None when its pin is already the newest final release.
+    Raises ValueError when the server can't be re-pinned, NetworkError (and NotFound)
     from `registry`."""
     servers = _catalog(root)["servers"]
     entry = servers.get(name)
@@ -82,16 +79,18 @@ def plan_repin(root: Path, name: str, registry: Registry, now: datetime) -> Repi
     if not (isinstance(kind, str) and isinstance(package, str) and isinstance(old, str)):
         raise ValueError(f"{name}: its pin needs a registry, a package and a version")
     releases = registry.releases(kind, package)
-    ripe = {
+    candidates = {
         version: when
         for version, when in releases.items()
-        if FINAL.fullmatch(version) and now - when >= COOLDOWN
+        if FINAL.fullmatch(version) and when <= now
     }
     if FINAL.fullmatch(old):
-        ripe = {version: when for version, when in ripe.items() if _key(version) > _key(old)}
-    if not ripe:
+        candidates = {
+            version: when for version, when in candidates.items() if _key(version) > _key(old)
+        }
+    if not candidates:
         return None
-    new = max(ripe, key=_key)
+    new = max(candidates, key=_key)
     before, after = _spelling(kind, package, old), _spelling(kind, package, new)
     args = entry.get("args", [])
     holding = [i for i, arg in enumerate(args) if isinstance(arg, str) and before in arg]
@@ -102,8 +101,8 @@ def plan_repin(root: Path, name: str, registry: Registry, now: datetime) -> Repi
     updated = json.loads(json.dumps(entry))
     updated["args"][holding[0]] = args[holding[0]].replace(before, after)
     updated["pin"]["version"] = new
-    updated["pin"]["publishedAt"] = _stamp(ripe[new])
-    updated["pin"].pop("pinException", None)  # past the cooldown: no exception needed
+    updated["pin"]["publishedAt"] = _stamp(candidates[new])
+    updated["pin"].pop("pinException", None)
     diff = list(
         difflib.unified_diff(
             json.dumps(entry, indent=2).splitlines(),
@@ -113,7 +112,9 @@ def plan_repin(root: Path, name: str, registry: Registry, now: datetime) -> Repi
             lineterm="",
         )
     )
-    return Repin(name, package, old, new, _stamp(ripe[new]), updated, diff, _mentions(root, before))
+    return Repin(
+        name, package, old, new, _stamp(candidates[new]), updated, diff, _mentions(root, before)
+    )
 
 
 def apply_repin(root: Path, repin: Repin) -> None:

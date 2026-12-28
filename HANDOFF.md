@@ -1,5 +1,24 @@
 # Handoff
 
+## Immediate release eligibility and local MCP runtimes (2026-12-28)
+
+Supported final releases are eligible when published. Keep publication metadata, integrity
+checks, optional write grants, pack selection and maintenance freshness. The scanner date
+reproduces trusted code from HEAD. It does not filter candidates. Re-render existing managed
+entries on the next normal sync. Review user-owned conflicts instead of overwriting them.
+
+Stagehand 4.5 uses the local model callback and existing browser tools. See the
+[fixture runbook](examples/mcp/README.md) for verification with Chrome, llama.cpp and vLLM.
+Modern Python projects use FastMCP 4.2.11 and MCP 2.4.1. Keep the adapters fixture on MCP
+1.30.0 until its upstream declares v2 support. Preserve the two protocol modes and the
+approval/resume and checkpoint tests. The runtime codemod is 2.6.0. Imported migration
+guidance still illustrates 2.4.0 and belongs to a separate skill review.
+
+Rollback each runtime with its matching manifest entries, project and lock. For the graph,
+stop writers and restore a pre-upgrade SQLite backup if compatibility is uncertain. Retain
+the latest database separately. Never replay a write to test rollback. Revert policy and
+rendering together only for a policy regression. No dependency repair or deployment is included.
+
 ## Upstream refresh: pins, tools, skills and development dependencies (2026-12-17)
 
 **Objective.** Bring the catalog and this repository up to date with upstream after a review
@@ -63,12 +82,6 @@ maintainers, `bin` and file counts, no install scripts) and release notes were r
   packs follow; the five local `langsmith-*` adaptations were left at their recorded commit so
   `--upstream` keeps reporting them.
 - `huggingface-local-models` is gone upstream: keep or remove.
-- MCP development baseline (`.agents/mcp-development.json`, `examples/mcp/*`): fastmcp 4.2.10,
-  langchain 1.7.0, langgraph 1.3.3, the TypeScript SDK 2.5.0, inspector 2.19.0 and Stagehand
-  4.5.0 are out. Not started: it needs fixture locks and the compatibility jobs, and
-  TypeScript 7, `@types/node` 26 and `mcp` 2.x in the legacy fixture are major steps. The
-  `stagehand` skill's upstream docs now describe 4.5 (prompt locators, decision models) and
-  move with that baseline.
 - No version bump. `Unreleased` holds everything since 0.9.0; cut the release after the
   terminal review.
 
@@ -119,7 +132,7 @@ pull request. Made in a separate worktree; the main checkout was not touched.
 
 **Changes.** `repo-template globals --upgrade mcp:playwright mcp:playwright-unsafe
 --catalog-only --no-input` moved both servers from `0.0.83` to `0.0.87` (published
-2026-12-10T23:05:19Z, past the one-day cooldown) in `.agents/mcp-servers.json`, and
+2026-12-10T23:05:19Z) in `.agents/mcp-servers.json`, and
 regenerated the catalog table and the Unreleased changelog line. A repository's rendered
 `npm_config_before` becomes `2026-12-11T00:00:00Z`. `tests/test_mcp.py` names the new version.
 
@@ -202,8 +215,7 @@ supplied plan is preserved with its target, formatting and implementation record
 
 The existing registries, CLI, transactional updater and manual maintenance workflow now cover
 freshness evidence, source filtering, forced checks, maximum age, JSON, dry runs, automatic
-admission and optional native providers. Default freshness is 24 hours; executable cooldown is
-one day. Partial checks cannot claim complete freshness. Ordinary repository commands stay
+admission and optional native providers. Default freshness is 24 hours. Published final releases are eligible immediately. Partial checks cannot claim complete freshness. Ordinary repository commands stay
 offline with warnings and preserve “Standards are current” semantics.
 
 Plugin receipts verify marketplace identity, installed manifest, actual assets, content and

@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- Upgrade self-hosted Stagehand to 4.5.0, FastMCP to 4.2.11, Python MCP to 2.4.1 and the
+  TypeScript SDK to 2.6.0. Refresh Inspector, LangChain, LangGraph and SQLite locks. Add
+  explicit llama.cpp and vLLM routing and keep the legacy adapter on MCP 1.30.0.
+
+- Report new supported final releases immediately for machine tools, MCP servers and development
+  dependencies. Remove publication cutoffs from setup, generated clients and the Stagehand
+  lock. Keep the 24-hour maintenance cache, exact pins, checksums and authorization checks.
+
 - **Commit messages and pull requests written from the change.** The GitHub baseline adds
   three scripts. `.githooks/prepare-commit-msg`: a `git commit` with no message opens the
   editor on a draft that `claude -p`, given the staged diff and no tools, wrote; edit it, or

@@ -2024,7 +2024,6 @@
   },
   "maintenance": {
     "freshnessHours": 24,
-    "releaseCooldownHours": 24,
     "newSources": "review",
     "executableChanges": "review",
     "unsafeContent": "block"

@@ -1,9 +1,9 @@
 """Per-machine tools: the CLIs the skills and plugins drive on each machine, each pinned once in
-.agents/machine-tools.json, to its newest final release at least a day old (pins.COOLDOWN).
+.agents/machine-tools.json, to its newest final release.
 
 setup-machine.sh installs them from this file (an npm package by version; a GitHub release's
-asset only once its SHA-256 matches), and `globals --upstream` reports a newer release past the
-cooldown. `below` keeps a tool under a major version the machines can't run yet.
+asset only once its SHA-256 matches), and `globals --upstream` reports newer releases immediately.
+`below` keeps a tool under a major version the machines can't run yet.
 """
 
 from __future__ import annotations
@@ -44,7 +44,7 @@ class Tool:
     below: str | None = None
     tag: str | None = None  # github: the release tag, with {version}
     assets: Mapping[str, Asset] = field(default_factory=dict)  # github: by platform
-    pin_exception: str | None = None  # why a release inside its cooldown is pinned
+    pin_exception: str | None = None  # legacy catalog metadata
 
 
 class Releases(Protocol):
@@ -190,6 +190,5 @@ def check_machine_tools(
             report,
             record=TOOLS_NAME,
             move=move,
-            exception=tool.pin_exception,
             below=tool.below,
         )
