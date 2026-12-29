@@ -38,6 +38,13 @@ dependency) on it.
   `tests/test_baseline_sync.py` fails until this repository's manifest records the new version.
 - `GLOSSARY.md` defines the domain terms used here, such as standards repository, project
   baseline, managed file, seed file, portable global, machine state and skill receipt.
+- Claude Code sessions here load the skills linked in `.claude/skills/`: the global skills, which
+  `globals` links, and fifteen pack skills for this repository's own work (vetting and writing
+  skills, pins and workflows, the CLI, the MCP fixtures, the glossary, retiring a default).
+  `DEVELOPMENT_SKILLS` in `tests/test_catalog.py` names them, and the links are committed and
+  relative (`../../.agents/packs/NAME`), so every checkout uses its own copy of a skill.
+  `repo-template update . --skill NAME` can't make them: it links only where Git ignores the
+  link, and never into the catalog. To add or drop one, change the set and the link together.
 
 ## Add, update, or remove a skill
 

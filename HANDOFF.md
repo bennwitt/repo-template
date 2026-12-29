@@ -1,5 +1,43 @@
 # Handoff
 
+## Development skills for this repository (2026-12-29)
+
+**Objective.** Give sessions in the standards repository the pack skills that match its own
+work; until now they had only the five global ones.
+
+**Git state.** Branch `chore/repository-development-skills` from `origin/main` at `b00ad3c`,
+one commit, pushed, with a pull request against `main`. `docs/plans/shared-agent-work-ledger.md`
+(empty, untracked, from 2026-12-17) was there before and is untouched.
+
+**Changes.**
+
+- `.claude/skills/`: fifteen relative links to `../../.agents/packs/NAME`, chosen from what the
+  history shows this repository does: `skill-scanner`, `skill-evaluation`, `writing-for-agents`
+  (the catalog); `supply-chain-risk-auditor`, `github-actions-hardening`,
+  `source-driven-development` (pins, generated workflows, client config formats); `uv`, `ruff`,
+  `cli-developer`, `property-based-testing` (the CLI and its tests); `mcp-developer`,
+  `mcp-servers`, `fastmcp-server` (`examples/mcp`, `servers/stagehand-mcp`); `domain-modeling`
+  (`GLOSSARY.md`, `docs/adr`); `deprecation-and-migration` (retiring a default).
+- The links are made by hand: `update --skill` refuses in a standards checkout, because
+  `.claude/skills/` is committed and `.agents/skills/` is the catalog. `.repo-template.json`
+  records no selection, so `globals --list --repo .` marks none of them.
+- `tests/test_catalog.py` names the set (`DEVELOPMENT_SKILLS`) and checks the links;
+  `tests/test_standards.py` checks that `globals` keeps such a link and doesn't make it global.
+- `AGENTS.md`, `docs/contributing.md`, `docs/skill-packs.md`, `docs/machine-settings.md`,
+  `GLOSSARY.md` (Development skill) and `CHANGELOG.md` say so.
+
+**Checks (current, 2026-12-29, on the committed contents).** `uv run pytest` (1339 passed),
+`uv run ruff check .`, `uv run ruff format --check .` and `uv run mypy src` pass.
+`uv run repo-template check . --no-hooks` prints "Standards are current.", and
+`globals --check` with a temporary HOME plans no change to the new links.
+
+**Not done.** Codex sessions here still get the global skills alone. Left out on purpose:
+`find-skills` (its `npx skills add` bypasses admission), `stagehand` (one server, rarely
+changed), `pr` and `github-issues` (the hooks write descriptions; no issues are used).
+
+**Next steps.** Review and merge the pull request. If selecting through the manifest
+matters, the CLI needs a way to link a standards checkout's own selection relatively.
+
 ## Immediate release eligibility and local MCP runtimes (2026-12-28)
 
 Supported final releases are eligible when published. Keep publication metadata, integrity

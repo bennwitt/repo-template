@@ -102,8 +102,10 @@ shared adoption examples, and eight recipes for the two machine profiles.
 The five global skills live in `.agents/skills/<name>/SKILL.md`, pack skills in
 `.agents/packs/<name>/SKILL.md` (see the [catalog](../SKILL_CATALOG.md)). `.claude/skills/` in
 this repository is a mirror of symlinks to the global ones, so they appear when you open this
-repository in Claude Code. The standards repository can't select packs for itself: read a pack
-skill it needs, such as `skill-scanner`, from `.agents/packs/<name>/SKILL.md`.
+repository in Claude Code. The standards repository can't select packs for itself, so the
+mirror also holds committed links to the fifteen pack skills it develops with, such as
+`skill-scanner` and `supply-chain-risk-auditor`; [contributing](contributing.md#developing-this-repository)
+says how to change them. Read any other pack skill from `.agents/packs/<name>/SKILL.md`.
 
 A skill with `disable-model-invocation: true` runs only when you type `/name`, so it costs no
 context until you use it. The others are listed in every session so the agent can pick them up

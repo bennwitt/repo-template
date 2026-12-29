@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- **Development skills in the standards checkout.** Claude Code sessions opened in the
+  standards repository now load fifteen pack skills for its own work beside the five global
+  ones: `skill-scanner`, `skill-evaluation`, `writing-for-agents`, `supply-chain-risk-auditor`,
+  `github-actions-hardening`, `source-driven-development`, `uv`, `ruff`, `cli-developer`,
+  `property-based-testing`, `mcp-developer`, `mcp-servers`, `fastmcp-server`, `domain-modeling`
+  and `deprecation-and-migration`. They are committed relative links in `.claude/skills/`;
+  they stay pack skills, so no other repository and no machine's global set changes.
+
 - Upgrade self-hosted Stagehand to 4.5.0, FastMCP to 4.2.11, Python MCP to 2.4.1 and the
   TypeScript SDK to 2.6.0. Refresh Inspector, LangChain, LangGraph and SQLite locks. Add
   explicit llama.cpp and vLLM routing and keep the legacy adapter on MCP 1.30.0.

@@ -208,8 +208,13 @@ repository-specific configuration is needed. It belongs to the project after cre
 _Avoid_: universal router, installer
 
 **Skill mirror**:
-`.claude/skills/` in the standards repository: one relative link per global skill (pack skills
-aren't mirrored).
+`.claude/skills/` in the standards repository: one relative link per global skill and per
+development skill. Other pack skills aren't mirrored.
+
+**Development skill**:
+A pack skill the standards repository uses for its own work, such as vetting a skill or
+auditing a pin. It stays a pack skill everywhere else.
+_Avoid_: global skill, selected skill
 
 **Receipt policy**:
 `.ai/receipt-policy.json`: whether a repository records skill receipts, and where.
