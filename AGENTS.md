@@ -71,11 +71,17 @@ set up and changes nothing.
 
 ## Agent workflows
 
-Use the `repo-template` skill and CLI to equip this project with relevant packs and individual
-skills. Before substantial implementation, or when the stack or task needs a missing capability,
-read [docs/agents/workflow.md](docs/agents/workflow.md) for discovery, preview, application and
-verification within the user's authorized scope, review scope and workflow setup. Follow this
-repository's temporary-folder and machine-change rules below when exercising the CLI itself.
+This repository's own skills are the committed links in `.claude/skills/`: the global skills,
+and the pack skills that `DEVELOPMENT_SKILLS` in `tests/test_catalog.py` names by the work they
+are for. Read a skill's `SKILL.md` before the work it covers. To add one for work done here
+often, add its name to that set and link it
+(`ln -s ../../.agents/packs/NAME .claude/skills/NAME`). The CLI links pack skills in other
+repositories only: here `.claude/skills/` is committed and `.agents/skills/` is the catalog, so
+Codex sessions in this checkout get the global skills alone.
+
+Before substantial implementation, read [docs/agents/workflow.md](docs/agents/workflow.md) for
+choosing a workflow, review scope and evidence. Follow this repository's temporary-folder and
+machine-change rules below when exercising the CLI itself.
 
 ## Design rules
 

@@ -131,12 +131,47 @@ def test_catalog_files_are_committed_and_caches_are_not(path: str, ignored: bool
     assert done.returncode == (0 if ignored else 1), path
 
 
-def test_repository_mirror_matches_the_global_skills() -> None:
+# The pack skills this repository uses on itself, by the work they are for. `update --skill`
+# can't link them in a standards checkout (.claude/skills is committed here, and .agents/skills
+# is the catalog), so they are committed relative links beside the global ones. Each loads its
+# name and description into every session in this repository: add one for work done here often.
+DEVELOPMENT_SKILLS = {
+    # vetting, writing and comparing the catalog's skills
+    "skill-scanner",
+    "skill-evaluation",
+    "writing-for-agents",
+    # pins, vendored dependencies, the workflows the baseline generates, client config formats
+    "supply-chain-risk-auditor",
+    "github-actions-hardening",
+    "source-driven-development",
+    # the CLI: a uv project with Ruff, argparse and Hypothesis tests
+    "uv",
+    "ruff",
+    "cli-developer",
+    "property-based-testing",
+    # examples/mcp and servers/stagehand-mcp
+    "mcp-developer",
+    "mcp-servers",
+    "fastmcp-server",
+    # GLOSSARY.md and docs/adr; retiring a default that machines and repositories already have
+    "domain-modeling",
+    "deprecation-and-migration",
+}
+PACK_MIRROR_TARGET = Path("../../.agents/packs")
+
+
+def test_repository_mirror_matches_the_global_and_development_skills() -> None:
     mirror = ROOT / ".claude/skills"
     links = {entry.name: Path(os.readlink(entry)) for entry in mirror.iterdir()}
     in_packs = {name for skills in PACKS.values() for name in skills}
 
-    assert links == {name: SKILL_MIRROR_TARGET / name for name in SKILLS if name not in in_packs}
+    assert in_packs >= DEVELOPMENT_SKILLS
+    assert links == {
+        **{name: SKILL_MIRROR_TARGET / name for name in SKILLS if name not in in_packs},
+        **{name: PACK_MIRROR_TARGET / name for name in DEVELOPMENT_SKILLS},
+    }
+    for name in links:
+        assert (mirror / name / "SKILL.md").is_file(), name
 
 
 def test_skill_overrides_are_applied() -> None:

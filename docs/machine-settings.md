@@ -92,7 +92,7 @@ install the current release.
   `~/.claude/skills/<name>` → `<standards>/.agents/skills/<name>`, and removes links to skills
   that were deleted or moved into a pack;
 - keeps this repository's `.claude/skills/` mirror in step with the catalog (relative links, so
-  they work on every machine);
+  they work on every machine), leaving its links to pack skills as committed;
 - adds `.agents/`, `.claude/`, `.codex/`, `.playwright-cli/` and `.playwright-mcp/` to the
   global ignore file Git reads (`core.excludesFile` when set, in the system or global config or
   one they include, and expanded as Git expands it; else `$XDG_CONFIG_HOME/git/ignore`, else
