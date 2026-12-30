@@ -5,9 +5,10 @@
 **Objective.** Give sessions in the standards repository the pack skills that match its own
 work; until now they had only the five global ones.
 
-**Git state.** Branch `chore/repository-development-skills` from `origin/main` at `b00ad3c`,
-one commit, pushed, with a pull request against `main`. `docs/plans/shared-agent-work-ledger.md`
-(empty, untracked, from 2026-12-17) was there before and is untouched.
+**Git state.** Merged: pull request #119, squashed into `main` as `d9eef21`. The branch
+`chore/repository-development-skills` is deleted here and on GitHub, and the installed checkout
+`~/aiDevStandards` is fast-forwarded to `d9eef21`. The empty, untracked
+`docs/plans/shared-agent-work-ledger.md` from 2026-12-17 is deleted.
 
 **Changes.**
 
@@ -26,17 +27,19 @@ one commit, pushed, with a pull request against `main`. `docs/plans/shared-agent
 - `AGENTS.md`, `docs/contributing.md`, `docs/skill-packs.md`, `docs/machine-settings.md`,
   `GLOSSARY.md` (Development skill) and `CHANGELOG.md` say so.
 
-**Checks (current, 2026-12-29, on the committed contents).** `uv run pytest` (1339 passed),
-`uv run ruff check .`, `uv run ruff format --check .` and `uv run mypy src` pass.
+**Checks (2026-12-29).** Before the commit: `uv run pytest` (1339 passed),
+`uv run ruff check .`, `uv run ruff format --check .` and `uv run mypy src` pass;
 `uv run repo-template check . --no-hooks` prints "Standards are current.", and
-`globals --check` with a temporary HOME plans no change to the new links.
+`globals --check` with a temporary HOME plans no change to the new links. On the pull
+request's head `a8b3c11`: CI's `quality` and `tests` pass. After the pull,
+`repo-template globals --check` on this machine prints "Standards are current.".
 
 **Not done.** Codex sessions here still get the global skills alone. Left out on purpose:
 `find-skills` (its `npx skills add` bypasses admission), `stagehand` (one server, rarely
 changed), `pr` and `github-issues` (the hooks write descriptions; no issues are used).
 
-**Next steps.** Review and merge the pull request. If selecting through the manifest
-matters, the CLI needs a way to link a standards checkout's own selection relatively.
+**Next steps.** None required. If selecting through the manifest matters, the CLI needs a
+way to link a standards checkout's own selection relatively.
 
 ## Immediate release eligibility and local MCP runtimes (2026-12-28)
 
