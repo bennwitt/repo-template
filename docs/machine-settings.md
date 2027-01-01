@@ -69,6 +69,10 @@ install the current release.
 - `browse`, Stagehand's CLI for the `stagehand` pack, needs Node 22.18 or later. The portable
   settings and the setup script's shell profile block set `BROWSERBASE_TELEMETRY_DISABLED=1` and
   `BROWSE_DISABLE_UPDATE_CHECK=1`, so it sends no telemetry and doesn't look for updates.
+- `pi`, the agent harness CLI for the `pi` pack, needs Node 22.19 or later. Its pin and the
+  version the pack's skills name move together. npm doesn't pin pi's own dependencies; pi's
+  installer does, and the `pi-cli` skill says how to use it. Pi runs the model's commands
+  without asking: sandbox it for unattended work.
 - `typescript-language-server` 6 needs Node 22.22 or later; 5.3 is the newest that runs on Node
   20, which is past its end of life. TypeScript 7 is the native compiler and has no `tsserver`,
   so the language server needs TypeScript 6.

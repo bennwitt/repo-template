@@ -178,6 +178,7 @@ The commands below install each tool by hand.
 | GitHub token | the optional GitHub MCP server | a fine-grained, read-only token in the Keychain (the script stores it and reads it from your profile) | a file only you can read, sourced by your profile (below) |
 | Codex CLI | Codex | `npm install -g --ignore-scripts @openai/codex@0.178.0` | the same |
 | Stagehand `browse` CLI | the `stagehand` pack's `stagehand-browse` skill (Node 22.18 or later) | `npm install -g --ignore-scripts browse@0.12.0` | the same |
+| pi CLI | the `pi` pack (Node 22.19 or later) | `npm install -g --ignore-scripts @earendil-works/pi-coding-agent@1.12.0` | the same |
 
 - **Azure:** after installing `az`, run `az login` and pick the subscription with
   `az account set --subscription "<name>"`. On a Mac the script installs `az` with Homebrew

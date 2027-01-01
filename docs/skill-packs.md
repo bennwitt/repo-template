@@ -183,6 +183,22 @@ skills). `taxonomy` is for controlled vocabularies: `taxonomy-design` to build a
 (with a SKOS check), `taxonomy-classification` to file content under it with evidence.
 `neo4j` holds Neo4j's own skills for Cypher, modeling, Graph Data Science, vector indexes and
 GraphRAG; no server comes with it.
+`pi` is for building on pi, the minimal agent harness (`earendil-works/pi`): `pi-cli` to
+install, configure and script the `pi` command, `pi-sdk` to build a harness on its SDK, RPC
+mode or agent core, `pi-extensions` for tools, permission gates and packages, and `pi-mcp` for
+MCP servers in pi. The four are written here from pi's documentation and name the release they
+were checked against.
+
+## Use the catalog from pi
+
+Pi reads the Agent Skills folders itself: `~/.agents/skills/` (the global skills) and a
+repository's `.agents/skills/` (its selected pack skills), so both appear in pi with no step
+beyond `globals` and `update`. Pi loads a repository's skills only once the project is
+trusted, and a scripted run (print, JSON or RPC mode) needs `pi --approve` or a saved trust
+decision. MCP servers are separate: `update` writes a pack's servers for Claude Code and Codex,
+and pi reads neither file. Add the ones you want to pi with `pi mcp add`, or copy the entry
+from `.mcp.json` into `.pi/mcp.json` (the `pi-mcp` skill has the conversion and how to hide
+the tools the other clients deny).
 
 ## Try the taxonomy checker
 
