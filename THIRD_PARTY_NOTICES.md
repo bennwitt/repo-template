@@ -38,40 +38,6 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-## LibreChat-AI/docs
-
-- Source: https://github.com/LibreChat-AI/docs
-- License: MIT
-- Copyright: Copyright (c) 2026 LibreChat
-- Skills:
-  - `librechat-docs`: [public/.well-known/agent-skills/librechat-docs](https://github.com/LibreChat-AI/docs/tree/9594a7a7158e6fee41d9f319a1ed59037eab5552/public/.well-known/agent-skills/librechat-docs) at 9594a7a7158e
-
-### LICENSE
-
-```text
-MIT License
-
-Copyright (c) 2026 LibreChat
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-```
-
 ## Mathews-Tom/armory
 
 - Source: https://github.com/Mathews-Tom/armory
@@ -327,7 +293,6 @@ SOFTWARE.
 - Copyright: Copyright 2025 Terminal Skills
 - Skills:
   - `graphrag`: [skills/graphrag](https://github.com/TerminalSkills/skills/tree/42289059901710441bfa8081c08c3a9f36b93f9c/skills/graphrag) at 422890599017
-  - `librechat`: [skills/librechat](https://github.com/TerminalSkills/skills/tree/42289059901710441bfa8081c08c3a9f36b93f9c/skills/librechat) at 422890599017
   - `lightrag`: [skills/lightrag](https://github.com/TerminalSkills/skills/tree/42289059901710441bfa8081c08c3a9f36b93f9c/skills/lightrag) at 422890599017
 
 ### LICENSE
@@ -962,6 +927,111 @@ SOFTWARE.
       of your accepting any such warranty or additional liability.
 
    END OF TERMS AND CONDITIONS
+```
+
+## assistant-ui/skills
+
+- Source: https://github.com/assistant-ui/skills
+- License: MIT
+- Copyright: Not stated upstream (there is no license file; its README.md says 'License: MIT')
+- Skills:
+  - `assistant-ui`: [assistant-ui/skills/assistant-ui](https://github.com/assistant-ui/skills/tree/5ffdbcb1c0f491ba808d2874f1c45851d2739562/assistant-ui/skills/assistant-ui) at 5ffdbcb1c0f4
+  - `elements`: [assistant-ui/skills/elements](https://github.com/assistant-ui/skills/tree/5ffdbcb1c0f491ba808d2874f1c45851d2739562/assistant-ui/skills/elements) at 5ffdbcb1c0f4
+  - `generative-ui`: [assistant-ui/skills/generative-ui](https://github.com/assistant-ui/skills/tree/5ffdbcb1c0f491ba808d2874f1c45851d2739562/assistant-ui/skills/generative-ui) at 5ffdbcb1c0f4
+  - `markdown`: [assistant-ui/skills/markdown](https://github.com/assistant-ui/skills/tree/5ffdbcb1c0f491ba808d2874f1c45851d2739562/assistant-ui/skills/markdown) at 5ffdbcb1c0f4
+  - `primitives`: [assistant-ui/skills/primitives](https://github.com/assistant-ui/skills/tree/5ffdbcb1c0f491ba808d2874f1c45851d2739562/assistant-ui/skills/primitives) at 5ffdbcb1c0f4
+  - `runtime`: [assistant-ui/skills/runtime](https://github.com/assistant-ui/skills/tree/5ffdbcb1c0f491ba808d2874f1c45851d2739562/assistant-ui/skills/runtime) at 5ffdbcb1c0f4
+  - `setup`: [assistant-ui/skills/setup](https://github.com/assistant-ui/skills/tree/5ffdbcb1c0f491ba808d2874f1c45851d2739562/assistant-ui/skills/setup) at 5ffdbcb1c0f4
+  - `streaming`: [assistant-ui/skills/streaming](https://github.com/assistant-ui/skills/tree/5ffdbcb1c0f491ba808d2874f1c45851d2739562/assistant-ui/skills/streaming) at 5ffdbcb1c0f4
+  - `thread-list`: [assistant-ui/skills/thread-list](https://github.com/assistant-ui/skills/tree/5ffdbcb1c0f491ba808d2874f1c45851d2739562/assistant-ui/skills/thread-list) at 5ffdbcb1c0f4
+  - `tools`: [assistant-ui/skills/tools](https://github.com/assistant-ui/skills/tree/5ffdbcb1c0f491ba808d2874f1c45851d2739562/assistant-ui/skills/tools) at 5ffdbcb1c0f4
+  - `update`: [assistant-ui/skills/update](https://github.com/assistant-ui/skills/tree/5ffdbcb1c0f491ba808d2874f1c45851d2739562/assistant-ui/skills/update) at 5ffdbcb1c0f4
+
+### README.md
+
+```text
+# assistant-ui skills
+
+Agent skills that teach Claude Code, Codex, Cursor, and other coding agents to build AI chat interfaces with [assistant-ui](https://www.assistant-ui.com). They are written for the 0.16 release line.
+
+## Install
+
+```bash
+npx skills add assistant-ui/skills
+```
+
+Add a single skill with `--skill`:
+
+```bash
+npx skills add assistant-ui/skills --skill tools
+```
+
+In Antigravity, install them as a plugin:
+
+```bash
+agy plugin install https://github.com/assistant-ui/skills/tree/main/assistant-ui
+```
+
+`npx assistant-ui@latest create` offers to install them with a new project, and `npx assistant-ui@latest agent "add a chat sidebar"` starts Claude Code with them loaded.
+
+## Skills
+
+Agents load the right skill from its description. In Claude Code you can also call one by name, for example `/setup`.
+
+| Skill | What it covers |
+| --- | --- |
+| `/assistant-ui` | Overview: how the parts fit together, choosing a runtime and packages, and which skill to use |
+| `/setup` | Installing with the CLI and connecting a backend: AI SDK, LangGraph, LangChain, Google ADK, A2A, AG-UI, Eve, Flue, OpenCode, Pi, Mastra, Python agents, or your own |
+| `/elements` | The styled components: installing, customizing, and the full catalog |
+| `/primitives` | Unstyled parts for a custom thread, composer, message, or action bar |
+| `/markdown` | Markdown, syntax highlighting, math, and diagrams in messages |
+| `/runtime` | Chat state, actions and events, custom runtimes, attachments, speech, and voice |
+| `/thread-list` | Several conversations: sidebar, switching, and your own storage |
+| `/tools` | Tools the model can call, tool UI, approvals, MCP, MCP Apps, and WebMCP |
+| `/react-mcp` | A settings screen where users connect their own MCP servers |
+| `/generative-ui` | Interfaces the model composes, including Slack, Teams, A2UI, and sandboxed frames |
+| `/copilots` | An assistant that reads and edits the app around it |
+| `/streaming` | Streaming protocols, custom backends, resumable streams, and Python |
+| `/cloud` | Assistant Cloud: saved threads, authorization, run reports, and scores |
+| `/observability` | Tracing with Langfuse, LangSmith, or Helicone, and trace views |
+| `/memory` | Remembering users across threads with supermemory, and a panel to see and forget it |
+| `/vue` | Vue and Nuxt |
+| `/solid` | Solid |
+| `/svelte` | Svelte and SvelteKit |
+| `/react-native` | Expo and React Native |
+| `/ink` | Chat in the terminal |
+| `/update` | Upgrading assistant-ui and the AI SDK |
+
+## Maintain
+
+Each skill is a `SKILL.md` with details in `references/`. The skills describe the current release only. Anything about older versions belongs in `update`.
+
+Before you open a pull request, check the skills against an assistant-ui checkout of the release they describe. Run `pnpm install` and `pnpm build` in the checkout first.
+
+```bash
+node scripts/check-skills.mjs --assistant-ui ../assistant-ui
+```
+
+The script checks frontmatter, links, and docs URLs, compiles every `ts`, `tsx`, `vue`, and `svelte` block against the built packages, parses the JSON, shell, and Python blocks, and rejects retired APIs. Useful flags:
+
+- `--skill <name>` checks one skill.
+- `--fix` formats the code blocks.
+- `--verbose` lists names that a block leaves undefined and packages the checkout does not install.
+- `--extra-modules <node_modules>` adds third-party packages to compile against.
+
+A block that shows old code on purpose starts with `// Before` and is skipped.
+
+The [assistant-ui](https://github.com/assistant-ui/assistant-ui) repository pins a commit of this one for the docs site and for `assistant-ui agent`. Move that pin after a change here lands.
+
+## Links
+
+- [Documentation](https://www.assistant-ui.com/docs)
+- [assistant-ui on GitHub](https://github.com/assistant-ui/assistant-ui)
+- [Discord](https://discord.gg/S9dwgCNEFs)
+
+## License
+
+MIT
 ```
 
 ## astral-sh/claude-code-plugins
@@ -1833,221 +1903,6 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-```
-
-## gradio-app/gradio
-
-- Source: https://github.com/gradio-app/gradio
-- License: Apache-2.0
-- Copyright: Not stated upstream (the LICENSE has no copyright line)
-- Skills:
-  - `gradio`: [.agents/skills/gradio](https://github.com/gradio-app/gradio/tree/b79748e4801ad9a73c6839a637a68dcad9a366b3/.agents/skills/gradio) at b79748e4801a
-  - `hf-gradio`: [.agents/skills/hf-gradio](https://github.com/gradio-app/gradio/tree/3cae4986c69fc851a4b18c340f7cbeb9dcdee410/.agents/skills/hf-gradio) at 3cae4986c69f
-
-### LICENSE
-
-```text
-                                 Apache License
-                           Version 2.0, January 2004
-                        http://www.apache.org/licenses/
-
-   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
-
-   1. Definitions.
-
-      "License" shall mean the terms and conditions for use, reproduction,
-      and distribution as defined by Sections 1 through 9 of this document.
-
-      "Licensor" shall mean the copyright owner or entity authorized by
-      the copyright owner that is granting the License.
-
-      "Legal Entity" shall mean the union of the acting entity and all
-      other entities that control, are controlled by, or are under common
-      control with that entity. For the purposes of this definition,
-      "control" means (i) the power, direct or indirect, to cause the
-      direction or management of such entity, whether by contract or
-      otherwise, or (ii) ownership of fifty percent (50%) or more of the
-      outstanding shares, or (iii) beneficial ownership of such entity.
-
-      "You" (or "Your") shall mean an individual or Legal Entity
-      exercising permissions granted by this License.
-
-      "Source" form shall mean the preferred form for making modifications,
-      including but not limited to software source code, documentation
-      source, and configuration files.
-
-      "Object" form shall mean any form resulting from mechanical
-      transformation or translation of a Source form, including but
-      not limited to compiled object code, generated documentation,
-      and conversions to other media types.
-
-      "Work" shall mean the work of authorship, whether in Source or
-      Object form, made available under the License, as indicated by a
-      copyright notice that is included in or attached to the work
-      (an example is provided in the Appendix below).
-
-      "Derivative Works" shall mean any work, whether in Source or Object
-      form, that is based on (or derived from) the Work and for which the
-      editorial revisions, annotations, elaborations, or other modifications
-      represent, as a whole, an original work of authorship. For the purposes
-      of this License, Derivative Works shall not include works that remain
-      separable from, or merely link (or bind by name) to the interfaces of,
-      the Work and Derivative Works thereof.
-
-      "Contribution" shall mean any work of authorship, including
-      the original version of the Work and any modifications or additions
-      to that Work or Derivative Works thereof, that is intentionally
-      submitted to Licensor for inclusion in the Work by the copyright owner
-      or by an individual or Legal Entity authorized to submit on behalf of
-      the copyright owner. For the purposes of this definition, "submitted"
-      means any form of electronic, verbal, or written communication sent
-      to the Licensor or its representatives, including but not limited to
-      communication on electronic mailing lists, source code control systems,
-      and issue tracking systems that are managed by, or on behalf of, the
-      Licensor for the purpose of discussing and improving the Work, but
-      excluding communication that is conspicuously marked or otherwise
-      designated in writing by the copyright owner as "Not a Contribution."
-
-      "Contributor" shall mean Licensor and any individual or Legal Entity
-      on behalf of whom a Contribution has been received by Licensor and
-      subsequently incorporated within the Work.
-
-   2. Grant of Copyright License. Subject to the terms and conditions of
-      this License, each Contributor hereby grants to You a perpetual,
-      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
-      copyright license to reproduce, prepare Derivative Works of,
-      publicly display, publicly perform, sublicense, and distribute the
-      Work and such Derivative Works in Source or Object form.
-
-   3. Grant of Patent License. Subject to the terms and conditions of
-      this License, each Contributor hereby grants to You a perpetual,
-      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
-      (except as stated in this section) patent license to make, have made,
-      use, offer to sell, sell, import, and otherwise transfer the Work,
-      where such license applies only to those patent claims licensable
-      by such Contributor that are necessarily infringed by their
-      Contribution(s) alone or by combination of their Contribution(s)
-      with the Work to which such Contribution(s) was submitted. If You
-      institute patent litigation against any entity (including a
-      cross-claim or counterclaim in a lawsuit) alleging that the Work
-      or a Contribution incorporated within the Work constitutes direct
-      or contributory patent infringement, then any patent licenses
-      granted to You under this License for that Work shall terminate
-      as of the date such litigation is filed.
-
-   4. Redistribution. You may reproduce and distribute copies of the
-      Work or Derivative Works thereof in any medium, with or without
-      modifications, and in Source or Object form, provided that You
-      meet the following conditions:
-
-      (a) You must give any other recipients of the Work or
-          Derivative Works a copy of this License; and
-
-      (b) You must cause any modified files to carry prominent notices
-          stating that You changed the files; and
-
-      (c) You must retain, in the Source form of any Derivative Works
-          that You distribute, all copyright, patent, trademark, and
-          attribution notices from the Source form of the Work,
-          excluding those notices that do not pertain to any part of
-          the Derivative Works; and
-
-      (d) If the Work includes a "NOTICE" text file as part of its
-          distribution, then any Derivative Works that You distribute must
-          include a readable copy of the attribution notices contained
-          within such NOTICE file, excluding those notices that do not
-          pertain to any part of the Derivative Works, in at least one
-          of the following places: within a NOTICE text file distributed
-          as part of the Derivative Works; within the Source form or
-          documentation, if provided along with the Derivative Works; or,
-          within a display generated by the Derivative Works, if and
-          wherever such third-party notices normally appear. The contents
-          of the NOTICE file are for informational purposes only and
-          do not modify the License. You may add Your own attribution
-          notices within Derivative Works that You distribute, alongside
-          or as an addendum to the NOTICE text from the Work, provided
-          that such additional attribution notices cannot be construed
-          as modifying the License.
-
-      You may add Your own copyright statement to Your modifications and
-      may provide additional or different license terms and conditions
-      for use, reproduction, or distribution of Your modifications, or
-      for any such Derivative Works as a whole, provided Your use,
-      reproduction, and distribution of the Work otherwise complies with
-      the conditions stated in this License.
-
-   5. Submission of Contributions. Unless You explicitly state otherwise,
-      any Contribution intentionally submitted for inclusion in the Work
-      by You to the Licensor shall be under the terms and conditions of
-      this License, without any additional terms or conditions.
-      Notwithstanding the above, nothing herein shall supersede or modify
-      the terms of any separate license agreement you may have executed
-      with Licensor regarding such Contributions.
-
-   6. Trademarks. This License does not grant permission to use the trade
-      names, trademarks, service marks, or product names of the Licensor,
-      except as required for reasonable and customary use in describing the
-      origin of the Work and reproducing the content of the NOTICE file.
-
-   7. Disclaimer of Warranty. Unless required by applicable law or
-      agreed to in writing, Licensor provides the Work (and each
-      Contributor provides its Contributions) on an "AS IS" BASIS,
-      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
-      implied, including, without limitation, any warranties or conditions
-      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
-      PARTICULAR PURPOSE. You are solely responsible for determining the
-      appropriateness of using or redistributing the Work and assume any
-      risks associated with Your exercise of permissions under this License.
-
-   8. Limitation of Liability. In no event and under no legal theory,
-      whether in tort (including negligence), contract, or otherwise,
-      unless required by applicable law (such as deliberate and grossly
-      negligent acts) or agreed to in writing, shall any Contributor be
-      liable to You for damages, including any direct, indirect, special,
-      incidental, or consequential damages of any character arising as a
-      result of this License or out of the use or inability to use the
-      Work (including but not limited to damages for loss of goodwill,
-      work stoppage, computer failure or malfunction, or any and all
-      other commercial damages or losses), even if such Contributor
-      has been advised of the possibility of such damages.
-
-   9. Accepting Warranty or Additional Liability. While redistributing
-      the Work or Derivative Works thereof, You may choose to offer,
-      and charge a fee for, acceptance of support, warranty, indemnity,
-      or other liability obligations and/or rights consistent with this
-      License. However, in accepting such obligations, You may act only
-      on Your own behalf and on Your sole responsibility, not on behalf
-      of any other Contributor, and only if You agree to indemnify,
-      defend, and hold each Contributor harmless for any liability
-      incurred by, or claims asserted against, such Contributor by reason
-      of your accepting any such warranty or additional liability.
-
-   END OF TERMS AND CONDITIONS
-
-   APPENDIX: How to apply the Apache License to your work.
-
-      To apply the Apache License to your work, attach the following
-      boilerplate notice, with the fields enclosed by brackets "[]"
-      replaced with your own identifying information. (Don't include
-      the brackets!)  The text should be enclosed in the appropriate
-      comment syntax for the file format. We also recommend that a
-      file or class name and description of purpose be included on the
-      same "printed page" as the copyright notice for easier
-      identification within third-party archives.
-
-   Copyright [yyyy] [name of copyright owner]
-
-   Licensed under the Apache License, Version 2.0 (the "License");
-   you may not use this file except in compliance with the License.
-   You may obtain a copy of the License at
-
-       http://www.apache.org/licenses/LICENSE-2.0
-
-   Unless required by applicable law or agreed to in writing, software
-   distributed under the License is distributed on an "AS IS" BASIS,
-   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-   See the License for the specific language governing permissions and
-   limitations under the License.
 ```
 
 ## huggingface/skills
@@ -4430,6 +4285,15 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
+## thesysdev/skills
+
+- Source: https://github.com/thesysdev/skills
+- License: none stated upstream
+- Copyright: Not stated upstream (there is no license file; its README.md and SKILL.md state no license)
+- Vendored without a license: Upstream states no license (checked 2027-01-01 at commit 5e5ff43). Vendored on the repository owner's decision, for the owner's own projects; thesysdev publishes the skill for installation with `npx skills add thesysdev/skills`.
+- Skills:
+  - `openui`: [skills/openui](https://github.com/thesysdev/skills/tree/5e5ff43cb69752fbbd930f81325b678a87f93a63/skills/openui) at 5e5ff43cb697
+
 ## timescale/pg-aiguide
 
 - Source: https://github.com/timescale/pg-aiguide
@@ -6731,6 +6595,142 @@ SOFTWARE.
 MIT License
 
 Copyright (c) 2025 Addy Osmani
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+## earendil-works/pi
+
+- Source: https://github.com/earendil-works/pi
+- License: MIT
+- Copyright: Copyright (c) 2026 Earendil Inc.
+- Skills:
+  - `pi-cli` (a derived work, under MIT): from [packages/coding-agent/docs/cli.md](https://github.com/earendil-works/pi/tree/145f6b3a1f9239e82e587ad60a17290227ae1b55/packages/coding-agent/docs/cli.md) at 145f6b3a1f92
+
+### LICENSE
+
+```text
+MIT License
+
+Copyright (c) 2026 Earendil Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+## earendil-works/pi
+
+- Source: https://github.com/earendil-works/pi
+- License: MIT
+- Copyright: Copyright (c) 2026 Earendil Inc.
+- Skills:
+  - `pi-extensions` (a derived work, under MIT): from [packages/coding-agent/docs/extensions.md](https://github.com/earendil-works/pi/tree/145f6b3a1f9239e82e587ad60a17290227ae1b55/packages/coding-agent/docs/extensions.md) at 145f6b3a1f92
+
+### LICENSE
+
+```text
+MIT License
+
+Copyright (c) 2026 Earendil Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+## earendil-works/pi
+
+- Source: https://github.com/earendil-works/pi
+- License: MIT
+- Copyright: Copyright (c) 2026 Earendil Inc.
+- Skills:
+  - `pi-mcp` (a derived work, under MIT): from [packages/coding-agent/docs/mcp.md](https://github.com/earendil-works/pi/tree/145f6b3a1f9239e82e587ad60a17290227ae1b55/packages/coding-agent/docs/mcp.md) at 145f6b3a1f92
+
+### LICENSE
+
+```text
+MIT License
+
+Copyright (c) 2026 Earendil Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+## earendil-works/pi
+
+- Source: https://github.com/earendil-works/pi
+- License: MIT
+- Copyright: Copyright (c) 2026 Earendil Inc.
+- Skills:
+  - `pi-sdk` (a derived work, under MIT): from [packages/coding-agent/docs/sdk.md](https://github.com/earendil-works/pi/tree/145f6b3a1f9239e82e587ad60a17290227ae1b55/packages/coding-agent/docs/sdk.md) at 145f6b3a1f92
+
+### LICENSE
+
+```text
+MIT License
+
+Copyright (c) 2026 Earendil Inc.
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

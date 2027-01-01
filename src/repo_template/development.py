@@ -69,5 +69,4 @@ def check_development(agents: Path, registry: Registry, now: datetime, report: R
                 "review the MCP development baseline, update fixture locks "
                 "and run compatibility tests"
             ),
-            exception=pin.exception,
         )

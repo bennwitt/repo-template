@@ -3,13 +3,14 @@ name = "repo-template-langchain-example"
 version = "0.1.0"
 requires-python = ">=3.12"
 dependencies = [
-  "langchain[mcp]==1.4.9",
-  "langgraph==1.2.19",
-  "langgraph-checkpoint-sqlite==3.1.3",
-  "langchain-azure-ai[hosting]==1.3.0",
+  "langchain[mcp]==1.7.1",
+  "langchain-openai==1.8.11",
+  "langgraph==1.3.6",
+  "langgraph-checkpoint-sqlite==3.2.0",
+  "langchain-azure-ai[hosting]==1.4.3",
   "azure-ai-contentsafety==1.1.0b1",
   "azure-ai-contentunderstanding==1.2.0b2",
-  "fastmcp==4.1.4",
+  "fastmcp==4.2.11",
   "fastapi[standard]==0.142.4",
 ]
 

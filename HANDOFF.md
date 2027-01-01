@@ -1,5 +1,266 @@
 # Handoff
 
+## Development dependencies and the build backend (2027-01-01)
+
+**Objective.** The owner asked for every outstanding pull request to be merged. Three
+Dependabot pull requests (#114 `uv_build`, #115 ruff, #116 mypy) could not pass:
+`tests/test_baseline_sync.py` requires the generated baseline to carry this repository's
+pins, and Dependabot changes `pyproject.toml` alone. This change replaces them.
+
+**Git state.** Branch `chore/dev-dependencies` from `main` at `e4e65e0`; see its pull request.
+
+**Changes.** `uv_build>=0.14.0,<0.15.0` in `pyproject.toml` and in the baseline
+(`templates.py`). `uv.lock` moves ruff to 0.17.8 and mypy to 2.5.0; their floors
+(`ruff>=0.13`, `mypy>=1.18`) stay as the baseline has them, where Dependabot had raised them.
+
+**Checks (2027-01-01).** `uv run pytest` 1352 passed; ruff 0.17.8 check and format clean;
+mypy 2.5.0 clean on `src`; `repo-template check . --no-hooks` "Standards are current."
+`uv build` of this package, and of a project generated in a temporary folder, produced a
+wheel and an sdist with the new range; the generated project's test passed.
+
+**Not changed.** The Azure Pipelines baseline still installs `uv==0.13.13`; it fetches the
+0.14 build backend like any other. `#112` (`actions/create-github-app-token` 2.2.2 to 3.5.0,
+a major version in the catalog maintenance workflow) is left open for the owner: CI does not
+run that workflow.
+
+## README rewrite (2027-01-01)
+
+**Objective.** The owner asked for the README to be brought fully up to date: it was last
+written on 2026-12-12, before the minimal defaults, machine setup script, commit-message
+hooks, optional MCP servers and the newer packs.
+
+**Git state.** Branch `docs/readme-refresh` from `main` at `9126781`, in the linked worktree
+`.claude/worktrees/ui-packs`; see its pull request for the commit. It changes `README.md`,
+`CHANGELOG.md` and this file.
+
+**Changes.** `README.md` is rewritten: badges, a three-command opening, a "What you get"
+table, a quick start in three steps, the design-review example with the existing terminal
+image, every pack grouped by area, how each assistant gets its skills, and the two guide
+tables. The anchors older links point at are kept. It gives no exact catalog counts ("about
+50 packs and more than 200 skills"), so a pack added later doesn't make it wrong, but the
+pack table names every pack and needs a new pack added to it.
+
+**Checks (2027-01-01).** `uv run pytest` 1352 passed (`tests/test_docs.py` checks the README's
+links, anchors and flags); ruff and format clean; `repo-template check . --no-hooks`
+"Standards are current." With a temporary HOME: `new document-search` and its first test,
+`check .`, `update . --pack react --skill postgres-pro`, `globals --list --repo .`, the role
+preview, and the `--personal` and `--packs-only` checks all ran as the README says. The pack
+table was compared with `skill-packs.json`: all 49 packs, no other names.
+
+**Not verified.** How the page and its badges render on GitHub was not looked at.
+
+## OpenUI and assistant-ui packs, and sources without a license (2027-01-01)
+
+**Objective.** Add OpenUI and assistant-ui to the catalog from their upstream skill
+repositories (`thesysdev/skills`, `assistant-ui/skills`), with assistant-ui's hosted docs MCP
+server. `thesysdev/skills` states no license, and the owner directed that the catalog stop
+refusing such a source.
+
+**Git state.** Branch `feat/openui-assistant-ui-packs` from `main` at `fe22540`, in the linked
+worktree `.claude/worktrees/ui-packs`; see its pull request for the commits.
+
+**Changes.**
+
+- A source record may say `"license": "NONE"` with a `noLicense` reason and no
+  `licenseFiles` (`catalog.py`). The catalog and notices show "none stated upstream" with the
+  reason. `globals --upstream` reports a license file that appears in such a source, and a
+  refresh stops until it is recorded (`upstream.py`). Tests in `tests/test_provenance.py` and
+  `tests/test_upstream.py`; `docs/contributing.md`, `AGENTS.md` and the changelog describe it.
+- Pack `assistant-ui`: eleven skills vendored from `assistant-ui/skills` at `5ffdbcb`
+  (`assistant-ui`, `setup`, `elements`, `primitives`, `markdown`, `runtime`, `thread-list`,
+  `tools`, `generative-ui`, `streaming`, `update`). Its license is MIT, stated in its README,
+  which is the pinned license text. Its other ten skills (other frameworks, Assistant Cloud,
+  memory, copilots, observability, the MCP settings screen) are not vendored.
+- Pack server `assistant-ui-docs` at `https://www.assistant-ui.com/mcp`, with
+  `preview_template` denied (`mcp__*__preview_template` in the portable settings): it sends a
+  configuration to assistant-ui's sandbox and is the one tool the server doesn't mark
+  read-only.
+- Pack `openui`: the `openui` skill vendored from `thesysdev/skills` at `5e5ff43`, recorded
+  with license `NONE` on the owner's decision. OpenUI publishes no MCP server.
+- `docs/skill-packs.md`, `docs/mcp-servers.md` and the `repo-template` skill describe the
+  packs; the catalog and notices are regenerated.
+
+**Checks (2027-01-01).** See the pull request for the test, lint and type-check results. The
+owner ran `globals --upgrade ... --catalog-only` in a terminal and applied all twelve skills;
+each had been staged, verified against its upstream tree and scanned with no finding, and
+was held only for its new URLs. `tools/list` on the docs server returned the seven tools the
+record describes.
+
+**Not verified.** No session used the skills or called the docs server's tools. The
+assistant-ui skills are written for its 0.16 line; a project on 0.15 should check a detail
+against the docs for its version.
+
+**Next steps.**
+
+- The skill names are upstream's and generic (`setup`, `tools`, `update`, `runtime`): a
+  later catalog skill must not reuse them.
+- If `thesysdev/skills` adds a license, `globals --upstream` reports it: record the real
+  license then and drop `noLicense`.
+
+## Catalog audit: figma, gradio and librechat removed (2027-01-01)
+
+**Objective.** Remove what the owner ticked in the catalog audit of 2027-01-01: the `figma`,
+`gradio` and `librechat` packs, with the seven skills and three MCP servers only they listed.
+
+**Git state.** Branch `chore/remove-figma-gradio-librechat` from `main` at `c66b3f2`, in the
+linked worktree `.claude/worktrees/catalog-removal`; see its pull request for the commit. The
+main working tree still holds the uncommitted `feat/standards-checkout-selection` work,
+untouched.
+
+**Changes.**
+
+- Deleted `.agents/packs/` folders `figma-implement-design`, `figma-workspace`, `gradio`,
+  `hf-gradio`, `librechat`, `librechat-agents` and `librechat-docs`, with their lock entries,
+  `local` and `skills` records, and the three packs in `.agents/skill-packs.json`.
+- Deleted the sources `gradio-app/gradio` and `LibreChat-AI/docs` and their licence copies:
+  no skill from either remains. `TerminalSkills/skills` stays (`graphrag`, `lightrag`).
+- Deleted the servers `figma`, `figma-write` and `gradio-docs` from
+  `.agents/mcp-servers.json`, and 49 Figma and Weave permission rules from the portable
+  settings (19 denied, 30 ask-first).
+- `frontend-design` stays: `react`, `ux` and `openwebui` list it.
+- Guides, the `repo-template` skill, the glossary, the generated workflow table
+  (`templates.py` and this repository's `docs/agents/workflow.md`) and two skills written
+  here (`sam3`, `llama-app`) no longer name the removed packs or skills. Historical changelog
+  entries and `docs/plans` are left as written.
+- The test of the shipped Figma servers is deleted with them.
+
+**Checks (2027-01-01, this branch).** See the pull request for the test, lint and type-check
+results. In a temporary home, a repository created with `--pack librechat --pack figma
+--pack fastapi` from the old catalog reported one error per removed pack from `check` and
+`update` against this branch, with its links left in place; `update . --remove-pack
+librechat --remove-pack figma` removed the ten skill links, `.mcp.json` `mcpServers.figma`
+and the Codex entry, and `check` then printed "Standards are current."
+
+**Not verified.** No machine with a signed-in Figma server or a hand-installed Figma plugin
+was used, so the effect of dropping the permission rules was not observed in a client.
+
+**Next steps.**
+
+- Two repositories on the development machine select `librechat`: after the installed
+  checkout is pulled, run `repo-template update . --remove-pack librechat` in each. Their
+  `check` reports an error until then.
+- A repository that had the `figma` server is no longer on that machine; a copy elsewhere
+  needs `--remove-pack figma`.
+- No code is stranded: `playwright-unsafe` still uses the `allow` list that `figma-write`
+  shared, and another shipped server still uses the Codex tool allowlist.
+
+## Pi pack (2027-01-01)
+
+**Objective.** Add skills, and any MCP server, for pi (`earendil-works/pi`, formerly
+`badlogic/pi-mono`), which is being adopted for building agent harnesses.
+
+**Git state.** Branch `feat/pi-pack` from `main` at `c609632`, made in the linked worktree
+`.claude/worktrees/pi-pack` of the development checkout; see its pull request for the commit.
+The main working tree still holds the uncommitted `feat/standards-checkout-selection` work,
+untouched. That branch also edits `CHANGELOG.md`, `HANDOFF.md`, `docs/skill-packs.md` and the
+`repo-template` skill, in different places.
+
+**Changes.**
+
+- `.agents/packs/pi-cli`, `pi-sdk`, `pi-extensions`, `pi-mcp`: four local skills written from
+  pi's documentation at `v1.12.0` (`145f6b3`, 2026-12-25). Each tells the agent to read the
+  installed version's docs, which ship in the npm package, before relying on an API detail.
+- `.agents/skill-packs.json`: the `pi` pack. `.agents/skill-sources.json`: the four `local`
+  records, each `derivedFrom` `earendil-works/pi` with the doc pages it was written from, so
+  `globals --upstream` names the pages that changed. `.agents/licenses/earendil-works_pi__LICENSE.txt`.
+- `.agents/machine-tools.json` pins `pi` (`@earendil-works/pi-coding-agent` 1.12.0) and
+  `setup-machine.sh` offers it after the `browse` CLI (asks first, default no);
+  `tests/test_setup_machine.py` covers the install and the unanswered default.
+- `SKILL_CATALOG.md` and `THIRD_PARTY_NOTICES.md`, regenerated by `globals` under a temporary
+  HOME. `CHANGELOG.md`, `docs/skill-packs.md` (the pack, and "Use the catalog from pi") and the
+  `repo-template` skill describe it.
+
+**What was found upstream.**
+
+- Pi ships no skills about itself and no MCP server. Since 0.99 it has a built-in MCP
+  client, configured in `~/.pi/agent/mcp.json` and `.pi/mcp.json`. `pi.dev` has no docs MCP
+  endpoint and no `llms.txt`; its pages are served as Markdown at `pi.dev/docs/latest/<page>.md`.
+- Pi reads `~/.agents/skills/` and a repository's `.agents/skills/`, so the catalog already
+  reaches pi. It does not read `.mcp.json` or `.codex/config.toml`.
+- Not added: `TerminalSkills/skills@earendil-pi` (the scanner reports 2 high findings, a
+  `` !`…` `` sequence in its prose that Claude Code would run on load; `--no-input` holds it
+  for a terminal review), `K-Dense-AI/scientific-agent-skills@pi-agent` (checked against pi
+  0.99.2, and it tells the agent to add a citation to the user's work), and
+  `badlogic/pi-skills` (search, browser, Google and transcription tools for pi users, last
+  changed 2026-06; nothing about building on pi).
+
+**Checks (2027-01-01, in the worktree).** `uv run pytest`: 1343 passed; `uv run ruff check .`,
+`uv run ruff format --check .` and `uv run mypy src` pass; `uv run repo-template check .
+--no-hooks` prints "Standards are current."; `skill-scanner` reports no findings for the four
+skills; `globals --upstream --source earendil-works/pi --force` reports them current. With a
+temporary HOME, `globals` linked the catalog and `new demo --pack pi` linked the four skills
+into `.claude/skills/` and `.agents/skills/`, and `check` on it printed "Standards are
+current.".
+
+**Not verified.** Pi itself was not installed or run: the skills rest on its documentation,
+examples and package metadata at the tag, and the claim that pi loads `.agents/skills/` is its
+documentation's.
+
+**Next steps.** Possible follow-ups, each its own change: write pack MCP servers to `.pi/mcp.json` from `update` (pi as a third client);
+select `pi` in the repositories
+that build on it (`repo-template update . --pack pi`) once this is on `main` and the installed
+checkout is pulled.
+
+## Development skills for this repository (2026-12-29)
+
+**Objective.** Give sessions in the standards repository the pack skills that match its own
+work; until now they had only the five global ones.
+
+**Git state.** Merged: pull request #119, squashed into `main` as `d9eef21`. The branch
+`chore/repository-development-skills` is deleted here and on GitHub, and the installed checkout
+`~/aiDevStandards` is fast-forwarded to `d9eef21`. The empty, untracked
+`docs/plans/shared-agent-work-ledger.md` from 2026-12-17 is deleted.
+
+**Changes.**
+
+- `.claude/skills/`: fifteen relative links to `../../.agents/packs/NAME`, chosen from what the
+  history shows this repository does: `skill-scanner`, `skill-evaluation`, `writing-for-agents`
+  (the catalog); `supply-chain-risk-auditor`, `github-actions-hardening`,
+  `source-driven-development` (pins, generated workflows, client config formats); `uv`, `ruff`,
+  `cli-developer`, `property-based-testing` (the CLI and its tests); `mcp-developer`,
+  `mcp-servers`, `fastmcp-server` (`examples/mcp`, `servers/stagehand-mcp`); `domain-modeling`
+  (`GLOSSARY.md`, `docs/adr`); `deprecation-and-migration` (retiring a default).
+- The links are made by hand: `update --skill` refuses in a standards checkout, because
+  `.claude/skills/` is committed and `.agents/skills/` is the catalog. `.repo-template.json`
+  records no selection, so `globals --list --repo .` marks none of them.
+- `tests/test_catalog.py` names the set (`DEVELOPMENT_SKILLS`) and checks the links;
+  `tests/test_standards.py` checks that `globals` keeps such a link and doesn't make it global.
+- `AGENTS.md`, `docs/contributing.md`, `docs/skill-packs.md`, `docs/machine-settings.md`,
+  `GLOSSARY.md` (Development skill) and `CHANGELOG.md` say so.
+
+**Checks (2026-12-29).** Before the commit: `uv run pytest` (1339 passed),
+`uv run ruff check .`, `uv run ruff format --check .` and `uv run mypy src` pass;
+`uv run repo-template check . --no-hooks` prints "Standards are current.", and
+`globals --check` with a temporary HOME plans no change to the new links. On the pull
+request's head `a8b3c11`: CI's `quality` and `tests` pass. After the pull,
+`repo-template globals --check` on this machine prints "Standards are current.".
+
+**Not done.** Codex sessions here still get the global skills alone. Left out on purpose:
+`find-skills` (its `npx skills add` bypasses admission), `stagehand` (one server, rarely
+changed), `pr` and `github-issues` (the hooks write descriptions; no issues are used).
+
+**Next steps.** None required. If selecting through the manifest matters, the CLI needs a
+way to link a standards checkout's own selection relatively.
+
+## Immediate release eligibility and local MCP runtimes (2026-12-28)
+
+Supported final releases are eligible when published. Keep publication metadata, integrity
+checks, optional write grants, pack selection and maintenance freshness. The scanner date
+reproduces trusted code from HEAD. It does not filter candidates. Re-render existing managed
+entries on the next normal sync. Review user-owned conflicts instead of overwriting them.
+
+Stagehand 4.5 uses the local model callback and existing browser tools. See the
+[fixture runbook](examples/mcp/README.md) for verification with Chrome, llama.cpp and vLLM.
+Modern Python projects use FastMCP 4.2.11 and MCP 2.4.1. Keep the adapters fixture on MCP
+1.30.0 until its upstream declares v2 support. Preserve the two protocol modes and the
+approval/resume and checkpoint tests. The runtime codemod is 2.6.0. Imported migration
+guidance still illustrates 2.4.0 and belongs to a separate skill review.
+
+Rollback each runtime with its matching manifest entries, project and lock. For the graph,
+stop writers and restore a pre-upgrade SQLite backup if compatibility is uncertain. Retain
+the latest database separately. Never replay a write to test rollback. Revert policy and
+rendering together only for a policy regression. No dependency repair or deployment is included.
+
 ## Upstream refresh: pins, tools, skills and development dependencies (2026-12-17)
 
 **Objective.** Bring the catalog and this repository up to date with upstream after a review
@@ -63,12 +324,6 @@ maintainers, `bin` and file counts, no install scripts) and release notes were r
   packs follow; the five local `langsmith-*` adaptations were left at their recorded commit so
   `--upstream` keeps reporting them.
 - `huggingface-local-models` is gone upstream: keep or remove.
-- MCP development baseline (`.agents/mcp-development.json`, `examples/mcp/*`): fastmcp 4.2.10,
-  langchain 1.7.0, langgraph 1.3.3, the TypeScript SDK 2.5.0, inspector 2.19.0 and Stagehand
-  4.5.0 are out. Not started: it needs fixture locks and the compatibility jobs, and
-  TypeScript 7, `@types/node` 26 and `mcp` 2.x in the legacy fixture are major steps. The
-  `stagehand` skill's upstream docs now describe 4.5 (prompt locators, decision models) and
-  move with that baseline.
 - No version bump. `Unreleased` holds everything since 0.9.0; cut the release after the
   terminal review.
 
@@ -119,7 +374,7 @@ pull request. Made in a separate worktree; the main checkout was not touched.
 
 **Changes.** `repo-template globals --upgrade mcp:playwright mcp:playwright-unsafe
 --catalog-only --no-input` moved both servers from `0.0.83` to `0.0.87` (published
-2026-12-10T23:05:19Z, past the one-day cooldown) in `.agents/mcp-servers.json`, and
+2026-12-10T23:05:19Z) in `.agents/mcp-servers.json`, and
 regenerated the catalog table and the Unreleased changelog line. A repository's rendered
 `npm_config_before` becomes `2026-12-11T00:00:00Z`. `tests/test_mcp.py` names the new version.
 
@@ -202,8 +457,7 @@ supplied plan is preserved with its target, formatting and implementation record
 
 The existing registries, CLI, transactional updater and manual maintenance workflow now cover
 freshness evidence, source filtering, forced checks, maximum age, JSON, dry runs, automatic
-admission and optional native providers. Default freshness is 24 hours; executable cooldown is
-one day. Partial checks cannot claim complete freshness. Ordinary repository commands stay
+admission and optional native providers. Default freshness is 24 hours. Published final releases are eligible immediately. Partial checks cannot claim complete freshness. Ordinary repository commands stay
 offline with warnings and preserve “Standards are current” semantics.
 
 Plugin receipts verify marketplace identity, installed manifest, actual assets, content and

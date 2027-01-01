@@ -1843,6 +1843,35 @@ def test_licenses_are_checked_before_a_refresh_and_a_skills_own(tmp_path: Path) 
     assert _git(root, "status", "--porcelain", "--untracked-files=all") == ""
 
 
+def test_a_license_that_appears_in_a_source_recorded_without_one_stops_a_refresh(
+    tmp_path: Path,
+) -> None:
+    github = FakeGitHub()
+    root = _catalog(tmp_path, github, V1)
+    sources = json.loads((root / ".agents/skill-sources.json").read_text())
+    sources["sources"]["o/r"] = {
+        "license": "NONE",
+        "copyright": "Not stated upstream",
+        "noLicense": "Upstream states none; vendored on the owner's decision",
+        "discover": "none",
+    }
+    (root / ".agents/skill-sources.json").write_text(json.dumps(sources, indent=2) + "\n")
+    (root / ".agents/licenses/o_r__LICENSE.txt").unlink()
+    result = sync_globals(root, home=tmp_path / "home")
+    assert result.errors == [], result.errors
+    _git(root, "commit", "-qam", "o/r states no license")
+
+    _publish(github, V2)  # with a LICENSE, as _publish adds one
+    report = upstream_report(root, github)
+    licensed = _run(root, github, ["s"], "a")
+    github.publish("o/r", V2)  # without one again
+    unlicensed = _run(root, github, ["s"], "a")
+
+    assert any("o/r: its LICENSE is new upstream" in line for line in report.review), report
+    assert any("its LICENSE is new upstream" in line for line in licensed.refused), licensed
+    assert unlicensed.applied == ["s"] and not unlicensed.refused, unlicensed
+
+
 def test_code_with_a_nul_byte_is_shown_not_called_binary(tmp_path: Path) -> None:
     github = FakeGitHub()
     root = _catalog(tmp_path, github, V1)
@@ -2071,7 +2100,7 @@ def test_a_pack_skill_is_staged_with_the_ignore_rules_of_its_folder(tmp_path: Pa
     assert any(".gitignore would hide run.log" in refusal for refusal in outcome.refused)
 
 
-# --upgrade for MCP servers: re-pinning to the newest release past the cooldown
+# --upgrade for MCP servers: re-pinning to the newest final release
 
 
 class FakeRegistry:
@@ -2117,7 +2146,7 @@ def _servers(root: Path) -> dict[str, Any]:
     return json.loads((root / ".agents/mcp-servers.json").read_text())["servers"]
 
 
-def test_a_named_server_is_repinned_to_its_newest_release_past_the_cooldown(
+def test_a_named_server_is_repinned_to_its_newest_published_release(
     tmp_path: Path,
 ) -> None:
     github = FakeGitHub()
@@ -2133,10 +2162,10 @@ def test_a_named_server_is_repinned_to_its_newest_release_past_the_cooldown(
 
     entry = _servers(root)["x"]
     assert outcome.repinned == ["x"] and outcome.exit_code == 0, outcome
-    assert entry["args"] == ["-y", "@x/mcp@1.0.10", "mcp"]
-    assert entry["pin"]["version"] == "1.0.10" and "pinException" not in entry["pin"]
-    assert entry["pin"]["publishedAt"] == (now - 9 * DAY).strftime("%Y-%m-%dT%H:%M:%SZ")
-    assert "- MCP servers re-pinned to their newest release at least 1 day old: `x`." in (
+    assert entry["args"] == ["-y", "@x/mcp@1.1.0", "mcp"]
+    assert entry["pin"]["version"] == "1.1.0" and "pinException" not in entry["pin"]
+    assert entry["pin"]["publishedAt"] == (now - DAY / 2).strftime("%Y-%m-%dT%H:%M:%SZ")
+    assert "- MCP servers re-pinned to their newest final release: `x`." in (
         (root / "CHANGELOG.md").read_text()
     )
     assert scanner.scanned == []  # no skill was touched
@@ -2155,7 +2184,7 @@ def test_a_server_already_current_is_left_alone(tmp_path: Path) -> None:
 
     assert outcome.repinned == [] and outcome.exit_code == 0
     assert (root / ".agents/mcp-servers.json").read_text() == before
-    assert "x: already pinned to its newest release past the cooldown" in outcome.result.notes
+    assert "x: already pinned to its newest final release" in outcome.result.notes
 
 
 def test_source_filter_prevents_unselected_named_mcp_repin(tmp_path):

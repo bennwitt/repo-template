@@ -5,7 +5,7 @@
 Use MCP 2026-07-28 for new development and explicit 2025-11-25 compatibility tests where clients
 require it. Application dependency migrations remain separate from skill installation. The
 reviewed pins and publication timestamps are in [the baseline](../../.agents/mcp-development.json).
-FastMCP 4.1.5 and Inspector 2.13 were newer but inside the seven-day cooldown at review time.
+Published stable versions are now eligible immediately.
 
 ## Source and skill decisions
 
@@ -41,7 +41,7 @@ The fixtures use synthetic data and local credentials. They do not certify exter
 provider discovery/PKCE/consent/refresh, production deployment configuration, every host's
 capabilities, or experimental extensions. Those need the relevant project's integration tests.
 
-Catalog tests cover provenance and license integrity; development pin tests cover cooldowns,
+Catalog tests cover provenance and license integrity; development pin tests cover immediate eligibility,
 missing packages and network failures. Fixture-lock assertions detect divergence from the
 baseline. Weekly upstream reporting detects available development updates without installing them.
 

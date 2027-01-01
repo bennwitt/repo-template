@@ -41,6 +41,13 @@
       "publishedAt": "2026-12-15T22:19:09.151Z",
       "why": "The Codex CLI."
     },
+    "pi": {
+      "registry": "npm",
+      "package": "@earendil-works/pi-coding-agent",
+      "version": "1.12.0",
+      "publishedAt": "2026-12-25T18:49:48.034Z",
+      "why": "The pi agent harness CLI, for the pi pack, whose skills were checked against the same version: move both together. Needs Node 22.19 or later."
+    },
     "playwright-cli": {
       "registry": "npm",
       "package": "@playwright/cli",

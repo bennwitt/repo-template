@@ -1,4 +1,4 @@
-"""MCP pins against their registries: only a release past its cooldown is offered."""
+"""MCP pins against their registries: offer published final releases immediately."""
 
 from __future__ import annotations
 
@@ -71,7 +71,7 @@ def test_a_pin_with_nothing_newer_is_current(tmp_path: Path) -> None:
     assert report.changed == report.review == report.notes == []
 
 
-def test_the_newest_release_past_its_cooldown_is_offered(tmp_path: Path) -> None:
+def test_the_newest_published_release_is_offered(tmp_path: Path) -> None:
     releases = {
         "1.0.0": _at(PUBLISHED),
         "1.0.2": NOW - timedelta(days=8),
@@ -82,18 +82,18 @@ def test_the_newest_release_past_its_cooldown_is_offered(tmp_path: Path) -> None
     report = _report(tmp_path, releases)
 
     assert report.changed == [
-        "x: npm @x/mcp 1.0.10 is newer than the pinned 1.0.0; re-pin it with "
+        "x: npm @x/mcp 1.1.0 is newer than the pinned 1.0.0; re-pin it with "
         "`repo-template globals --upgrade mcp:x`"
     ]
-    assert report.notes == ["x: npm @x/mcp 1.1.0 is in its cooldown until 2026-10-15T00:00:00Z"]
+    assert report.notes == []
     assert report.pins == [] and report.exit_code == 1
 
 
-def test_a_release_still_in_its_cooldown_is_only_noted(tmp_path: Path) -> None:
-    report = _report(tmp_path, {"1.0.0": _at(PUBLISHED), "1.0.1": NOW - timedelta(hours=23)})
+def test_future_releases_are_never_offered(tmp_path: Path) -> None:
+    report = _report(tmp_path, {"1.0.0": _at(PUBLISHED), "1.0.1": NOW + timedelta(seconds=1)})
 
     assert report.changed == [] and report.exit_code == 0
-    assert report.notes == ["x: npm @x/mcp 1.0.1 is in its cooldown until 2026-10-14T13:00:00Z"]
+    assert report.notes == []
 
 
 @pytest.mark.parametrize(
@@ -111,16 +111,9 @@ def test_a_release_still_in_its_cooldown_is_only_noted(tmp_path: Path) -> None:
             "as mcp-servers.json records",
         ),
         (
-            {"1.0.0": _at("2026-10-14T06:33:00Z")},
-            {"publishedAt": "2026-10-14T06:33:00Z"},
-            "x: npm @x/mcp@1.0.0 is inside its cooldown until 2026-10-15T06:33:00Z; pin an older "
-            "release "
-            "or give a pinException",
-        ),
-        (
-            {"1.0.0": _at(PUBLISHED)},
-            {"pinException": "fixes the Node 20 crash"},
-            "x: npm @x/mcp@1.0.0 is past its cooldown; its pinException can go",
+            {"1.0.0": _at("2099-10-14T06:33:00Z")},
+            {"publishedAt": "2099-10-14T06:33:00Z", "pinException": "legacy"},
+            "x: npm @x/mcp@1.0.0 has a future publication time",
         ),
         (NotFound("404"), {}, "x: npm @x/mcp isn't on npm any more"),
     ],
@@ -187,18 +180,18 @@ def test_upstream_checks_the_pins_and_a_registry_failure_exits_3(
     assert "timed out" in capsys.readouterr().err
 
 
-def test_two_young_releases_note_the_newest_and_a_boundary_pin_is_ripe(tmp_path: Path) -> None:
+def test_newest_version_is_available_at_publication(tmp_path: Path) -> None:
     releases = {
         "1.0.0": _at(PUBLISHED),
-        "1.0.9": NOW - timedelta(days=1),  # exactly 24 hours: ripe
+        "1.0.9": NOW - timedelta(days=1),
         "1.0.10": NOW - timedelta(hours=12),
-        "1.0.11": NOW - timedelta(hours=1),
+        "1.0.11": NOW,
     }
 
     report = _report(tmp_path, releases)
 
-    assert report.changed[0].startswith("x: npm @x/mcp 1.0.9 is newer")
-    assert report.notes == ["x: npm @x/mcp 1.0.11 is in its cooldown until 2026-10-15T11:00:00Z"]
+    assert report.changed[0].startswith("x: npm @x/mcp 1.0.11 is newer")
+    assert report.notes == []
 
 
 def test_a_pin_spelled_with_trailing_zeros_matches_its_release(tmp_path: Path) -> None:

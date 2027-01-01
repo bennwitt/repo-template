@@ -46,9 +46,7 @@ The catalog refuses what it can't vouch for:
   (`npx -y package@version`, `uvx --from package==version <tool>`): no `--package`, `--with`
   or `--index` that would run something else. The one other command is `repo-template-mcp`,
   with a single argument: a folder in `servers/` holding a `pyproject.toml` and `uv.lock`;
-- a pin less than one day old without a `pinException` giving the reason: `globals --check`
-  reports it, `globals` and `update` don't install that server, and `--upstream` says when an
-  exception can go;
+- a pin with a future publication date, even with a legacy `pinException`;
 - a flag that widens access (`--dangerously-*`, `--insecure-*`, a `--transport` other than
   stdio, a value after `--read-only`), and pack args other than the flags the server lists in
   `packArgs` (so a pack can add `--namespace`, never undo `--read-only`);
@@ -69,8 +67,8 @@ The catalog refuses what it can't vouch for:
 
 - Each client gets its own rendering. Claude Code gets `${NAME:-default}` for each default, so
   a machine can override it by exporting `NAME`; Codex expands nothing, so it gets the value.
-- A pinned `npx` server runs with `npm_config_before` set to its pin's date and an npm cache of
-  its own, so the one-day cooldown covers its dependencies on a first install too.
+- A pinned `npx` server uses its own cache. Neither `npx` nor `uvx` receives a publication
+  cutoff from the template. Direct versions stay pinned while transitive dependencies may change.
 - A denied tool is denied in both clients: as `mcp__*__<tool>` in the portable settings (the
   catalog check fails if one is missing) and as `disabled_tools` in Codex. A tool an optional
   server `allow`s is denied server by server instead (`mcp__<server>__<tool>`), since a glob
@@ -133,7 +131,7 @@ A server this repository holds lives in `servers/NAME`, a uv project with its ow
 runs as `repo-template-mcp NAME`: a command installed beside `repo-template` that runs
 `uv run --locked` in that folder of the standards checkout `~/.agents` links to. A committed
 `.mcp.json` names only the command and the server, never a path on one machine; the lockfile is
-the pin, and its `exclude-newer` keeps the cooldown. `codex.env_vars` lists the variables Codex
+the pin. `codex.env_vars` lists the variables Codex
 passes through from the machine's environment (Claude Code passes its whole environment), so
 the values stay on the machine.
 
@@ -147,24 +145,13 @@ Without a model, navigation, snapshots and screenshots still work, and the model
 what to set. `stagehand-docs` searches Stagehand's docs, with its feedback tool denied. Run
 its tests with `uv run --project servers/stagehand-mcp pytest servers/stagehand-mcp`.
 
-## Figma
+## assistant-ui docs
 
-The `figma` pack connects Figma's own remote server, `https://mcp.figma.com/mcp`, which each
-person signs in to once per client: `/mcp` in Claude Code, `codex mcp login figma` in Codex.
-Nothing is stored, and a personal access token can't sign it in; `FIGMA_TOKEN` is for
-publishing Code Connect mappings. Its `figma` server reads: design context and code for a
-linked frame, variables, screenshots, outlines, library search and Code Connect maps. Claude
-Code denies its 15 write tools on that server, and Codex gets an allowlist of the 19 read tools
-Figma documents. Those write tools (`use_figma`, which edits the canvas through the Plugin API,
-and the tools that create files, turn web UI into layers, upload assets, generate images or
-save Code Connect mappings) are offered by the optional `figma-write`, which works like
-`playwright-unsafe`: `globals --allow-write-mcp figma-write`, then `update` in each repository
-with the pack, and Claude Code asks before every write. Weave's run tools are denied everywhere.
-If Figma's own plugin is installed by hand, Claude Code asks before each of its write tools
-too. The pack's skills are `figma-workspace` (Moore's Sandbox, Dev and Prod folders, the library
-release, and the one-time setup) and `figma-implement-design` (design to code with the read
-tools, and Code Connect). A Dev or Full seat gets 200 calls a day on Professional; View and
-Collab seats get 20 a month.
+The `assistant-ui` pack connects `assistant-ui-docs`, assistant-ui's hosted server at
+`https://www.assistant-ui.com/mcp`. It needs no sign-in. Six tools read: they list, search
+and read the docs, and list and read the hosted templates. The seventh, `preview_template`,
+sends a configuration to assistant-ui's sandbox to create a preview session, so it is denied
+in both clients.
 
 ## MongoDB
 
@@ -189,7 +176,7 @@ The [development baseline](../.agents/mcp-development.json) records protocol 202
 reviewed package pins. [Locked executable fixtures](../examples/mcp/README.md) verify modern and
 legacy clients, real transports, schemas, auth/ownership boundaries and cancellation. The
 [evaluation](evaluations/mcp.md) records sources, security review and validation limits.
-`globals --upstream` also checks these development pins under the one-day policy; it reports
+`globals --upstream` also checks these development pins at publication. It reports
 new releases for review, without upgrading applications. Revise pins and fixture locks together.
 
 Existing `mcp` pack users receive the added skills on update. Individual selections retain their

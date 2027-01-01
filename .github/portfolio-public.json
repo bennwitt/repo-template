@@ -1,0 +1,59 @@
+{
+  "label": "Repo Template",
+  "slug": "repo-template",
+  "overview": "An open-source engineering baseline that gives teams reproducible Python project scaffolding and versioned AI-agent skill packs. It can bring existing projects up to standard without blindly replacing local adaptations.",
+  "design": "Team standards remain the source of truth. Adoption previews managed changes and preserves customized files; professional skills and machine profiles are independent selections.",
+  "architecture": [
+    [
+      "Versioned standards",
+      "CLI and profiles"
+    ],
+    [
+      "CLI and profiles",
+      "New project scaffold"
+    ],
+    [
+      "CLI and profiles",
+      "Existing project adoption"
+    ],
+    [
+      "CLI and profiles",
+      "Agent skill packs"
+    ],
+    [
+      "New project scaffold",
+      "Tests and CI"
+    ],
+    [
+      "Existing project adoption",
+      "Local edit reconciliation"
+    ],
+    [
+      "Agent skill packs",
+      "Coding assistant workflows"
+    ]
+  ],
+  "workflow": [
+    "Choose a machine profile and project adoption mode.",
+    "Preview standards, skills, and affected files.",
+    "Apply approved changes and preserve repository-specific adaptations.",
+    "Run baseline tests and use versioned guidance for future work."
+  ],
+  "use_cases": [
+    "Bootstrap a tested Python service with a repeatable development environment.",
+    "Give a team consistent agent-assisted coding and review workflows.",
+    "Adopt updated conventions without clobbering existing project configurations."
+  ],
+  "stack": [
+    "Python",
+    "uv",
+    "Git",
+    "GitHub Actions",
+    "Azure DevOps",
+    "pytest",
+    "Ruff",
+    "MCP"
+  ],
+  "reviewed_at": "2026-12-27T21:58:00Z",
+  "publish": true
+}
