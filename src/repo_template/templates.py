@@ -113,7 +113,6 @@ Format only project-owned files, never recursively through installed skill symli
 | Verify versioned APIs | source-driven-development | delivery pack |
 | Measure performance | performance-optimization | performance pack |
 | Drive or test a browser | playwright-cli or stagehand-browse | playwright or stagehand pack |
-| Build UI from a Figma design | figma-implement-design | figma pack |
 | Design search or retrieval | hybrid-search, rag-architect | retrieval pack |
 | Decide on and evaluate graph retrieval | graph-rag | knowledge-graph pack |
 | Build a knowledge graph | kg-builder, knowledge-graph-extraction | knowledge-graph pack |

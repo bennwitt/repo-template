@@ -145,25 +145,6 @@ Without a model, navigation, snapshots and screenshots still work, and the model
 what to set. `stagehand-docs` searches Stagehand's docs, with its feedback tool denied. Run
 its tests with `uv run --project servers/stagehand-mcp pytest servers/stagehand-mcp`.
 
-## Figma
-
-The `figma` pack connects Figma's own remote server, `https://mcp.figma.com/mcp`, which each
-person signs in to once per client: `/mcp` in Claude Code, `codex mcp login figma` in Codex.
-Nothing is stored, and a personal access token can't sign it in; `FIGMA_TOKEN` is for
-publishing Code Connect mappings. Its `figma` server reads: design context and code for a
-linked frame, variables, screenshots, outlines, library search and Code Connect maps. Claude
-Code denies its 15 write tools on that server, and Codex gets an allowlist of the 19 read tools
-Figma documents. Those write tools (`use_figma`, which edits the canvas through the Plugin API,
-and the tools that create files, turn web UI into layers, upload assets, generate images or
-save Code Connect mappings) are offered by the optional `figma-write`, which works like
-`playwright-unsafe`: `globals --allow-write-mcp figma-write`, then `update` in each repository
-with the pack, and Claude Code asks before every write. Weave's run tools are denied everywhere.
-If Figma's own plugin is installed by hand, Claude Code asks before each of its write tools
-too. The pack's skills are `figma-workspace` (Moore's Sandbox, Dev and Prod folders, the library
-release, and the one-time setup) and `figma-implement-design` (design to code with the read
-tools, and Code Connect). A Dev or Full seat gets 200 calls a day on Professional; View and
-Collab seats get 20 a month.
-
 ## MongoDB
 
 The `mongodb` pack runs MongoDB's official server, `mongodb-mcp-server`, pinned and started

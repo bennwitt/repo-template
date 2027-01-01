@@ -12,14 +12,6 @@
         "additions": "review"
       }
     },
-    "LibreChat-AI/docs": {
-      "license": "MIT",
-      "copyright": "Copyright (c) 2026 LibreChat",
-      "licenseFiles": {
-        "LICENSE": "5ee6463dee826517754e332444f0acb7b3d106a0"
-      },
-      "discover": "none"
-    },
     "Mathews-Tom/armory": {
       "license": "MIT",
       "copyright": "Copyright (c) 2026 Tom",
@@ -179,18 +171,6 @@
       "copyright": "Copyright GitHub, Inc.",
       "licenseFiles": {
         "LICENSE": "89bc5e962c9944cdb050887062afdaaf89be504a"
-      },
-      "discover": "none",
-      "admission": {
-        "updates": "auto",
-        "additions": "review"
-      }
-    },
-    "gradio-app/gradio": {
-      "license": "Apache-2.0",
-      "copyright": "Not stated upstream (the LICENSE has no copyright line)",
-      "licenseFiles": {
-        "LICENSE": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64"
       },
       "discover": "none",
       "admission": {
@@ -576,12 +556,6 @@
     "fastapi-services": {
       "license": "MIT"
     },
-    "figma-implement-design": {
-      "license": "MIT"
-    },
-    "figma-workspace": {
-      "license": "MIT"
-    },
     "foundry-langchain": {
       "license": "MIT"
     },
@@ -741,9 +715,6 @@
         "path": "config/skills/langsmith-trace",
         "commit": "13c168b28dbc3a7679e8f0358160063ad3329694"
       }
-    },
-    "librechat-agents": {
-      "license": "MIT"
     },
     "llama-app": {
       "license": "MIT"
@@ -1427,10 +1398,6 @@
       "commit": "63a6720222acfe0311422568ed9e65262107c64d",
       "tree": "e1abe3bf71a086f6e6807d8ee058e258dea6febb"
     },
-    "gradio": {
-      "commit": "b79748e4801ad9a73c6839a637a68dcad9a366b3",
-      "tree": "ddda04ac8f9eab50d03cae92e9d5d83fd4a50b39"
-    },
     "graphql-architect": {
       "commit": "36f3fe8052da7c57083783268c6ea3265d075265",
       "tree": "2f52c2781746ab9061abead213bc18375bd01119"
@@ -1466,10 +1433,6 @@
       "last_validated_at": "2026-12-17T05:56:52.805Z",
       "validation_ref": "0cf239c83ccd814b53e8d526dd7bef0e9a49aca3",
       "validation_scope": "integrity-and-skill-scan"
-    },
-    "hf-gradio": {
-      "commit": "3cae4986c69fc851a4b18c340f7cbeb9dcdee410",
-      "tree": "cf152b8708e94e97902eb340d24e17fc2a746694"
     },
     "hf-mem": {
       "commit": "b6c2970abe68217cdca8236c92c1cb82cbb1b0c7",
@@ -1571,22 +1534,6 @@
     "legacy-modernizer": {
       "commit": "36f3fe8052da7c57083783268c6ea3265d075265",
       "tree": "34ee23b80703c9624ba327bc63bf3d0e9d949722"
-    },
-    "librechat": {
-      "commit": "42289059901710441bfa8081c08c3a9f36b93f9c",
-      "tree": "c519bdb1be2c149f6698377be42b850c156ce989",
-      "last_synced_at": "2026-11-18T19:06:00.668Z",
-      "last_validated_at": "2026-11-18T19:06:00.668Z",
-      "validation_ref": "42289059901710441bfa8081c08c3a9f36b93f9c",
-      "validation_scope": "integrity-and-skill-scan"
-    },
-    "librechat-docs": {
-      "commit": "9594a7a7158e6fee41d9f319a1ed59037eab5552",
-      "tree": "59a2363f2376db3d6d1e996abd888484c3618a92",
-      "last_synced_at": "2026-11-18T19:05:52.958Z",
-      "last_validated_at": "2026-11-18T19:05:52.958Z",
-      "validation_ref": "9594a7a7158e6fee41d9f319a1ed59037eab5552",
-      "validation_scope": "integrity-and-skill-scan"
     },
     "lightrag": {
       "commit": "42289059901710441bfa8081c08c3a9f36b93f9c",

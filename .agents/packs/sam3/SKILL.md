@@ -12,8 +12,7 @@ rules and differ in everything else: coordinates, install, cost and license duti
 
 Related skills: `opencv-python` (cv2 I/O, colour order, codecs), `compose-gpu-serving` (SAM in a
 GPU container next to vLLM), `local-model-serving` (sizing vLLM on a shared GPU), `uv` (project
-setup), `gradio`, `hf-gradio` and `fastapi` (demos and APIs), `supply-chain-risk-auditor`
-(before adding a new dependency).
+setup), `fastapi` (APIs), `supply-chain-risk-auditor` (before adding a new dependency).
 
 ## 1. Pick the path
 

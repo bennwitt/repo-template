@@ -520,24 +520,6 @@
       "installedAt": "2026-10-01T20:51:22.661Z",
       "updatedAt": "2026-10-01T20:51:22.661Z"
     },
-    "gradio": {
-      "source": "gradio-app/gradio",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/gradio-app/gradio.git",
-      "skillPath": ".agents/skills/gradio/SKILL.md",
-      "skillFolderHash": "ddda04ac8f9eab50d03cae92e9d5d83fd4a50b39",
-      "installedAt": "2026-10-01T20:51:28.308Z",
-      "updatedAt": "2026-10-01T20:51:28.308Z"
-    },
-    "hf-gradio": {
-      "source": "gradio-app/gradio",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/gradio-app/gradio.git",
-      "skillPath": ".agents/skills/hf-gradio/SKILL.md",
-      "skillFolderHash": "cf152b8708e94e97902eb340d24e17fc2a746694",
-      "installedAt": "2026-10-01T20:51:28.311Z",
-      "updatedAt": "2026-10-01T20:51:28.311Z"
-    },
     "playwright-cli": {
       "source": "microsoft/playwright-cli",
       "sourceType": "github",
@@ -1221,24 +1203,6 @@
       "skillFolderHash": "d49461953d7e4add983fc3c9528e59c81fb74bd9",
       "installedAt": "2026-11-18T19:05:45.676Z",
       "updatedAt": "2026-11-18T19:05:45.676Z"
-    },
-    "librechat-docs": {
-      "source": "LibreChat-AI/docs",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/LibreChat-AI/docs.git",
-      "skillPath": "public/.well-known/agent-skills/librechat-docs/SKILL.md",
-      "skillFolderHash": "59a2363f2376db3d6d1e996abd888484c3618a92",
-      "installedAt": "2026-11-18T19:05:52.958Z",
-      "updatedAt": "2026-11-18T19:05:52.958Z"
-    },
-    "librechat": {
-      "source": "TerminalSkills/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/TerminalSkills/skills.git",
-      "skillPath": "skills/librechat/SKILL.md",
-      "skillFolderHash": "c519bdb1be2c149f6698377be42b850c156ce989",
-      "installedAt": "2026-11-18T19:06:00.668Z",
-      "updatedAt": "2026-11-18T19:06:00.668Z"
     },
     "promptfoo-evals": {
       "source": "promptfoo/promptfoo",

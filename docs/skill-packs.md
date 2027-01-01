@@ -123,7 +123,7 @@ instead:
 
 ```bash
 repo-template new my-agent --pack langchain        # start with a pack
-repo-template update /path/to/repo --pack gradio   # add one later (also applies the baseline)
+repo-template update /path/to/repo --pack fastapi  # add one later (also applies the baseline)
 ```
 
 The pack is recorded under `skill_packs` in `.repo-template.json`, and `update` links each of its
@@ -167,9 +167,7 @@ choice and compression (`ann-algorithms`, `vector-quantization`), Postgres with 
 evals in CI, the DSPy skills and `gepa-optimize-anything` for metric-driven optimization, and
 `reasoning-model-prompting` for choosing and prompting instant versus reasoning models.
 `agent-patterns` holds `agent-architecture`, a framework-neutral design and audit skill;
-`algorithms` holds Big-O analysis and data-structure choice; `librechat` is the LibreChat
-counterpart of `openwebui`, with LibreChat's own docs skill, an operator skill and
-`librechat-agents` for its SDK and tool registries.
+`algorithms` holds Big-O analysis and data-structure choice.
 `pragmatic-design` is for deciding how much to design: `seventy-two-percent-plan` writes a
 one-page plan that settles the one-way doors (runtime, store kind, hosting shape, contract,
 identifiers) with boring choices, declares the data disposable and the downtime tolerance,

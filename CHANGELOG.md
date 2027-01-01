@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- **Removed: the `figma`, `gradio` and `librechat` packs.** A catalog audit found them no
+  longer wanted. Their skills are gone (`figma-implement-design`, `figma-workspace`, `gradio`,
+  `hf-gradio`, `librechat`, `librechat-agents`, `librechat-docs`), and so are the pack MCP
+  servers `figma`, `figma-write` and `gradio-docs`. `frontend-design` stays in `react`, `ux`
+  and `openwebui`. The portable settings drop the Figma rules: the denied write tools on
+  `figma`, the ask-first rules for `figma-write` and for Figma's own plugin, and the denied
+  Weave tools. A machine that connects Figma by hand now sets its own rules. A repository
+  that selected one of these packs gets an error from `check` and `update` naming it, with
+  its links left in place; run `repo-template update . --remove-pack NAME` there, which
+  removes the links and the pack's MCP entries.
 - **Pi pack.** New opt-in `pi` pack for repositories that build on pi, the minimal agent
   harness (`earendil-works/pi`): `pi-cli` (install, models including local OpenAI-compatible
   endpoints, print, JSON and RPC modes, project trust, sandboxing), `pi-sdk` (a harness on

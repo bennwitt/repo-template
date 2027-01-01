@@ -1,5 +1,52 @@
 # Handoff
 
+## Catalog audit: figma, gradio and librechat removed (2027-01-01)
+
+**Objective.** Remove what the owner ticked in the catalog audit of 2027-01-01: the `figma`,
+`gradio` and `librechat` packs, with the seven skills and three MCP servers only they listed.
+
+**Git state.** Branch `chore/remove-figma-gradio-librechat` from `main` at `c66b3f2`, in the
+linked worktree `.claude/worktrees/catalog-removal`; see its pull request for the commit. The
+main working tree still holds the uncommitted `feat/standards-checkout-selection` work,
+untouched.
+
+**Changes.**
+
+- Deleted `.agents/packs/` folders `figma-implement-design`, `figma-workspace`, `gradio`,
+  `hf-gradio`, `librechat`, `librechat-agents` and `librechat-docs`, with their lock entries,
+  `local` and `skills` records, and the three packs in `.agents/skill-packs.json`.
+- Deleted the sources `gradio-app/gradio` and `LibreChat-AI/docs` and their licence copies:
+  no skill from either remains. `TerminalSkills/skills` stays (`graphrag`, `lightrag`).
+- Deleted the servers `figma`, `figma-write` and `gradio-docs` from
+  `.agents/mcp-servers.json`, and 49 Figma and Weave permission rules from the portable
+  settings (19 denied, 30 ask-first).
+- `frontend-design` stays: `react`, `ux` and `openwebui` list it.
+- Guides, the `repo-template` skill, the glossary, the generated workflow table
+  (`templates.py` and this repository's `docs/agents/workflow.md`) and two skills written
+  here (`sam3`, `llama-app`) no longer name the removed packs or skills. Historical changelog
+  entries and `docs/plans` are left as written.
+- The test of the shipped Figma servers is deleted with them.
+
+**Checks (2027-01-01, this branch).** See the pull request for the test, lint and type-check
+results. In a temporary home, a repository created with `--pack librechat --pack figma
+--pack fastapi` from the old catalog reported one error per removed pack from `check` and
+`update` against this branch, with its links left in place; `update . --remove-pack
+librechat --remove-pack figma` removed the ten skill links, `.mcp.json` `mcpServers.figma`
+and the Codex entry, and `check` then printed "Standards are current."
+
+**Not verified.** No machine with a signed-in Figma server or a hand-installed Figma plugin
+was used, so the effect of dropping the permission rules was not observed in a client.
+
+**Next steps.**
+
+- Two repositories on the development machine select `librechat`: after the installed
+  checkout is pulled, run `repo-template update . --remove-pack librechat` in each. Their
+  `check` reports an error until then.
+- A repository that had the `figma` server is no longer on that machine; a copy elsewhere
+  needs `--remove-pack figma`.
+- No code is stranded: `playwright-unsafe` still uses the `allow` list that `figma-write`
+  shared, and another shipped server still uses the Codex tool allowlist.
+
 ## Pi pack (2027-01-01)
 
 **Objective.** Add skills, and any MCP server, for pi (`earendil-works/pi`, formerly

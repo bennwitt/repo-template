@@ -161,17 +161,6 @@
       "fastapi-services"
     ]
   },
-  "figma": {
-    "description": "Figma for designers and developers: Figma's read-only MCP server, an optional write server for the canvas, and Moore's Figma space (Sandbox, Dev, Prod) and design-to-code workflow",
-    "skills": [
-      "figma-implement-design",
-      "figma-workspace"
-    ],
-    "mcp": [
-      "figma",
-      "figma-write"
-    ]
-  },
   "foundry": {
     "description": "Microsoft Foundry: agents, models, evaluation and the Foundry SDK, through the Azure MCP foundry tools.",
     "skills": [
@@ -214,17 +203,6 @@
     "description": "Go services: goroutines and channels, interfaces and generics, gRPC or REST, testing and pprof.",
     "skills": [
       "golang-pro"
-    ]
-  },
-  "gradio": {
-    "description": "Building Gradio apps and calling Gradio apps through their API",
-    "skills": [
-      "frontend-design",
-      "gradio",
-      "hf-gradio"
-    ],
-    "mcp": [
-      "gradio-docs"
     ]
   },
   "implementation": {
@@ -277,14 +255,6 @@
     "plugins": [
       "langchain-skills@langchain-plugins",
       "langchain-mcp@langchain-plugins"
-    ]
-  },
-  "librechat": {
-    "description": "LibreChat as the chat front end: librechat.yaml, custom endpoints, MCP servers, agents and deployment; the @librechat/agents SDK and tool registries.",
-    "skills": [
-      "librechat-docs",
-      "librechat",
-      "librechat-agents"
     ]
   },
   "local-inference": {

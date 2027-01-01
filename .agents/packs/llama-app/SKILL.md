@@ -57,7 +57,7 @@ the OpenAI shapes.
   Admin > Connections, then Verify Connection. The `openwebui` skill has the rest.
 - **LibreChat:** an `endpoints.custom` entry in `librechat.yaml` with `name`, `apiKey` (any
   value), `baseURL`, `models: {default: [<model id>], fetch: true}`, `titleConvo`, `titleModel`
-  and `modelDisplayLabel`, then restart LibreChat. The `librechat` skill has the rest.
+  and `modelDisplayLabel`, then restart LibreChat.
 - **From a container:** on Linux a container cannot reach a host process bound to 127.0.0.1,
   not even through `host.docker.internal`. Either run `llama serve` as a Compose service
   (`compose-gpu-serving`), or bind the host server to a non-loopback address with an API key
