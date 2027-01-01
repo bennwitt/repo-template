@@ -453,6 +453,28 @@
         "updates": "auto",
         "additions": "review"
       }
+    },
+    "assistant-ui/skills": {
+      "license": "MIT",
+      "copyright": "Not stated upstream (there is no license file; its README.md says 'License: MIT')",
+      "licenseFiles": {
+        "README.md": "560ac7d0d57d0aa1a2fabc291581c356a87f61cb"
+      },
+      "discover": "none",
+      "admission": {
+        "updates": "review",
+        "additions": "review"
+      }
+    },
+    "thesysdev/skills": {
+      "license": "NONE",
+      "copyright": "Not stated upstream (there is no license file; its README.md and SKILL.md state no license)",
+      "noLicense": "Upstream states no license (checked 2027-01-01 at commit 5e5ff43). Vendored on the repository owner's decision, for the owner's own projects; thesysdev publishes the skill for installation with `npx skills add thesysdev/skills`.",
+      "discover": "none",
+      "admission": {
+        "updates": "review",
+        "additions": "review"
+      }
     }
   },
   "local": {

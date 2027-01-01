@@ -271,6 +271,12 @@
       "headers": {
         "X-MCP-Readonly": "true"
       }
+    },
+    "assistant-ui-docs": {
+      "scope": "pack",
+      "url": "https://www.assistant-ui.com/mcp",
+      "source": "https://www.assistant-ui.com/docs/llm",
+      "why": "Searches and reads the assistant-ui docs and templates (read-only tools), current to the release, instead of what a model remembers."
     }
   }
 }
