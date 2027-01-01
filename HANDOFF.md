@@ -1,5 +1,31 @@
 # Handoff
 
+## README rewrite (2027-01-01)
+
+**Objective.** The owner asked for the README to be brought fully up to date: it was last
+written on 2026-12-12, before the minimal defaults, machine setup script, commit-message
+hooks, optional MCP servers and the newer packs.
+
+**Git state.** Branch `docs/readme-refresh` from `main` at `9126781`, in the linked worktree
+`.claude/worktrees/ui-packs`; see its pull request for the commit. It changes `README.md`,
+`CHANGELOG.md` and this file.
+
+**Changes.** `README.md` is rewritten: badges, a three-command opening, a "What you get"
+table, a quick start in three steps, the design-review example with the existing terminal
+image, every pack grouped by area, how each assistant gets its skills, and the two guide
+tables. The anchors older links point at are kept. It gives no exact catalog counts ("about
+50 packs and more than 200 skills"), so a pack added later doesn't make it wrong, but the
+pack table names every pack and needs a new pack added to it.
+
+**Checks (2027-01-01).** `uv run pytest` 1352 passed (`tests/test_docs.py` checks the README's
+links, anchors and flags); ruff and format clean; `repo-template check . --no-hooks`
+"Standards are current." With a temporary HOME: `new document-search` and its first test,
+`check .`, `update . --pack react --skill postgres-pro`, `globals --list --repo .`, the role
+preview, and the `--personal` and `--packs-only` checks all ran as the README says. The pack
+table was compared with `skill-packs.json`: all 49 packs, no other names.
+
+**Not verified.** How the page and its badges render on GitHub was not looked at.
+
 ## OpenUI and assistant-ui packs, and sources without a license (2027-01-01)
 
 **Objective.** Add OpenUI and assistant-ui to the catalog from their upstream skill
