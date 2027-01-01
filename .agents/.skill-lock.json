@@ -1374,6 +1374,114 @@
       "skillFolderHash": "c878a1fb5ed180c1b04dca4f133a9250508aff39",
       "installedAt": "2026-12-04T02:41:14.678Z",
       "updatedAt": "2026-12-04T02:41:14.678Z"
+    },
+    "openui": {
+      "source": "thesysdev/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/thesysdev/skills.git",
+      "skillPath": "skills/openui/SKILL.md",
+      "skillFolderHash": "5ed6ea5270609b0c3c01ac259c3ce54ada9ed9af",
+      "installedAt": "2027-01-01T22:20:49.357Z",
+      "updatedAt": "2027-01-01T22:20:49.357Z"
+    },
+    "assistant-ui": {
+      "source": "assistant-ui/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/assistant-ui/skills.git",
+      "skillPath": "assistant-ui/skills/assistant-ui/SKILL.md",
+      "skillFolderHash": "af16e53f060b9eff32199fbee317d63c2658c388",
+      "installedAt": "2027-01-01T22:20:55.055Z",
+      "updatedAt": "2027-01-01T22:20:55.055Z"
+    },
+    "setup": {
+      "source": "assistant-ui/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/assistant-ui/skills.git",
+      "skillPath": "assistant-ui/skills/setup/SKILL.md",
+      "skillFolderHash": "0fb46fed1e6d538d190d60543398ba5516831602",
+      "installedAt": "2027-01-01T22:21:07.328Z",
+      "updatedAt": "2027-01-01T22:21:07.328Z"
+    },
+    "elements": {
+      "source": "assistant-ui/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/assistant-ui/skills.git",
+      "skillPath": "assistant-ui/skills/elements/SKILL.md",
+      "skillFolderHash": "b194a45edb244279525a6e5828db9eaa7a0f3887",
+      "installedAt": "2027-01-01T22:21:17.015Z",
+      "updatedAt": "2027-01-01T22:21:17.015Z"
+    },
+    "primitives": {
+      "source": "assistant-ui/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/assistant-ui/skills.git",
+      "skillPath": "assistant-ui/skills/primitives/SKILL.md",
+      "skillFolderHash": "62f6c18963c9c60e4e718cfe14b347c65d03ec8b",
+      "installedAt": "2027-01-01T22:21:23.703Z",
+      "updatedAt": "2027-01-01T22:21:23.703Z"
+    },
+    "markdown": {
+      "source": "assistant-ui/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/assistant-ui/skills.git",
+      "skillPath": "assistant-ui/skills/markdown/SKILL.md",
+      "skillFolderHash": "19964cb77d406c01b0c58dfdb551cb8cc8bc81d5",
+      "installedAt": "2027-01-01T22:21:27.377Z",
+      "updatedAt": "2027-01-01T22:21:27.377Z"
+    },
+    "runtime": {
+      "source": "assistant-ui/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/assistant-ui/skills.git",
+      "skillPath": "assistant-ui/skills/runtime/SKILL.md",
+      "skillFolderHash": "8bca87da679ce935047864f50230cf8b266bab0c",
+      "installedAt": "2027-01-01T22:21:34.522Z",
+      "updatedAt": "2027-01-01T22:21:34.522Z"
+    },
+    "thread-list": {
+      "source": "assistant-ui/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/assistant-ui/skills.git",
+      "skillPath": "assistant-ui/skills/thread-list/SKILL.md",
+      "skillFolderHash": "c0b4eccff4c8396c51ca1aa1fd8eee254f9b97f1",
+      "installedAt": "2027-01-01T22:21:37.757Z",
+      "updatedAt": "2027-01-01T22:21:37.757Z"
+    },
+    "tools": {
+      "source": "assistant-ui/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/assistant-ui/skills.git",
+      "skillPath": "assistant-ui/skills/tools/SKILL.md",
+      "skillFolderHash": "102de4899fe8f310b861c567a8d20615af93d734",
+      "installedAt": "2027-01-01T22:21:43.144Z",
+      "updatedAt": "2027-01-01T22:21:43.144Z"
+    },
+    "generative-ui": {
+      "source": "assistant-ui/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/assistant-ui/skills.git",
+      "skillPath": "assistant-ui/skills/generative-ui/SKILL.md",
+      "skillFolderHash": "39768e652d07293fef7254857cdc52cce0884e5f",
+      "installedAt": "2027-01-01T22:21:48.172Z",
+      "updatedAt": "2027-01-01T22:21:48.172Z"
+    },
+    "streaming": {
+      "source": "assistant-ui/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/assistant-ui/skills.git",
+      "skillPath": "assistant-ui/skills/streaming/SKILL.md",
+      "skillFolderHash": "5362c35ee9daef885f421f864cc3ec346c7780e5",
+      "installedAt": "2027-01-01T22:21:52.746Z",
+      "updatedAt": "2027-01-01T22:21:52.746Z"
+    },
+    "update": {
+      "source": "assistant-ui/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/assistant-ui/skills.git",
+      "skillPath": "assistant-ui/skills/update/SKILL.md",
+      "skillFolderHash": "efa698021c1b67531157681ff2cfc3db8d71febe",
+      "installedAt": "2027-01-01T22:21:56.541Z",
+      "updatedAt": "2027-01-01T22:21:56.541Z"
     }
   },
   "dismissed": {

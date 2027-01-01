@@ -33,6 +33,7 @@
         "Read(./**/*.key)",
         "mcp__playwright__browser_run_code_unsafe",
         "mcp__plugin_playwright_playwright__browser_run_code_unsafe",
+        "mcp__*__preview_template",
         "mcp__*__submit_feedback"
       ],
       "ask": [

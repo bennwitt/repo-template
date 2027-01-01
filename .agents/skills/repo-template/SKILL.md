@@ -275,7 +275,9 @@ index choice, evaluation); add `databases` too when it's Postgres with pgvector.
 brings MongoDB's skills and its official server in read-only mode, which reads
 `MDB_MCP_CONNECTION_STRING` from the machine. `pi` is for running pi
 (`earendil-works/pi`) or building a harness, extension or MCP setup on it; pi reads
-`.agents/skills/` itself, but not `.mcp.json`. `prompt-optimization` is for
+`.agents/skills/` itself, but not `.mcp.json`. `assistant-ui` is for chat interfaces on
+assistant-ui in React, with its docs server; its skill names are upstream's and generic
+(`setup`, `tools`, `update`). `openui` is for generative UI with OpenUI. `prompt-optimization` is for
 measuring or optimizing prompts (promptfoo, DSPy, GEPA) and choosing instant versus
 reasoning models; `agent-patterns` for designing or auditing an agent's architecture;
 `algorithms` for complexity analysis and data-structure choice. `local-inference` now covers

@@ -186,6 +186,17 @@ install, configure and script the `pi` command, `pi-sdk` to build a harness on i
 mode or agent core, `pi-extensions` for tools, permission gates and packages, and `pi-mcp` for
 MCP servers in pi. The four are written here from pi's documentation and name the release they
 were checked against.
+`assistant-ui` is for chat interfaces built with assistant-ui in React. Its eleven skills come
+from `assistant-ui/skills` as published: `assistant-ui` (how the parts fit), `setup`,
+`elements`, `primitives`, `markdown`, `runtime`, `thread-list`, `tools`, `generative-ui`,
+`streaming` and `update`. The names are upstream's and generic, so in a repository with the
+pack `/setup` and `/update` mean assistant-ui's. They are written for its 0.16 line; its
+skills for other frameworks, Assistant Cloud and memory are not vendored. The pack's
+`assistant-ui-docs` server searches and reads assistant-ui's docs and templates.
+`openui` is for generative UI with OpenUI: one skill, `openui`, from `thesysdev/skills`, for
+OpenUI Lang, component libraries, the `@openuidev` packages and CLI, Gateway and dashboards.
+That repository states no license, and the catalog records it so. OpenUI publishes no MCP
+server.
 
 ## Use the catalog from pi
 

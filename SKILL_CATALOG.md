@@ -19,6 +19,7 @@ itself.
 | `agent-patterns` | Framework-neutral agent design: workflow versus agent, the core patterns, requirements discovery, and auditing an existing agent's architecture. | `agent-architecture` |
 | `algorithms` | Algorithms and data structures: Big-O analysis of code, lowering complexity, and choosing a data structure for the operations needed. | `complexity-analyzer`, `data-structure-selector` |
 | `api` | API contracts, compatibility and retry/idempotency semantics, REST/OpenAPI resources, and GraphQL schemas, resolvers and federation. | `api-and-interface-design`, `api-designer`, `graphql-architect` |
+| `assistant-ui` | assistant-ui chat interfaces in React (assistant-ui/skills): setup and backends, elements and primitives, runtime, tools, generative UI, streaming, thread lists and upgrades, with its docs MCP server. | `assistant-ui`, `elements`, `generative-ui`, `markdown`, `primitives`, `runtime`, `setup`, `streaming`, `thread-list`, `tools`, `update` |
 | `atlassian` | Jira and Confluence through an Atlassian MCP server. It needs a sign-in, so connect one yourself (such as the Atlassian plugin); the pack ships none. | `atlassian-mcp` |
 | `azure` | Azure: prepare, validate and deploy with azd, diagnostics, resource lookup, Storage, App Insights, Entra app registration and azure-identity. | `appinsights-instrumentation`, `azure-deploy`, `azure-diagnostics`, `azure-identity-py`, `azure-identity-ts`, `azure-prepare`, `azure-resource-lookup`, `azure-storage`, `azure-validate`, `entra-app-registration` |
 | `azure-devops` | Copilot workflows for Azure Boards, Azure Repos pull requests and Azure Pipelines. | `azure-boards`, `azure-pipelines-triage`, `azure-repos-review`, `copilot-workspace` |
@@ -41,6 +42,7 @@ itself.
 | `ml-engineering` | Machine-learning engineering: training pipelines and experiment tracking, fine-tuning with LoRA or QLoRA, RAG systems, and prompt design and evaluation. | `fine-tuning-expert`, `ml-pipeline`, `prompt-engineer`, `rag-architect` |
 | `mongodb` | MongoDB: schema design patterns, query and index optimization, Atlas Search, Atlas Vector Search and hybrid search, with the official MCP server in read-only mode. | `mongodb-query-optimizer`, `mongodb-schema-design`, `mongodb-search-and-ai` |
 | `neo4j` | Neo4j, from its official skills: Cypher 25, graph data modeling, Graph Data Science algorithms, vector indexes, GraphRAG retrievers and document import. | `neo4j-cypher-skill`, `neo4j-document-import-skill`, `neo4j-gds-skill`, `neo4j-graphrag-skill`, `neo4j-modeling-skill`, `neo4j-vector-index-skill` |
+| `openui` | OpenUI generative UI (thesysdev/skills): OpenUI Lang, component libraries, the @openuidev packages and CLI, Gateway and dashboards. | `openui` |
 | `openwebui` | Open WebUI as the chat front end for your own agents: connections, Pipes, Tools, Filters, tool servers and deployment. | `frontend-design`, `openwebui` |
 | `performance` | Measured browser, service, database and memory performance: matched baselines, profiling, experiment records and honest source-only audits. Uses available tools; ships no MCP server. | `performance-optimization` |
 | `pi` | Pi, the minimal agent harness (earendil-works/pi): running and scripting the CLI, building a harness on its SDK, RPC mode or agent core, extensions and packages, and MCP servers. | `pi-cli`, `pi-extensions`, `pi-mcp`, `pi-sdk` |
@@ -74,6 +76,7 @@ itself.
 | `appinsights-instrumentation` | pack `azure` | [microsoft/azure-skills](https://github.com/microsoft/azure-skills/tree/5aa6e04819634ca4945ef57d6aa059eb4f5944e7/skills/appinsights-instrumentation) | MIT |  |
 | `architecture-designer` | pack `dev-workflows`, pack `enterprise-architecture` | [jeffallan/claude-skills](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/architecture-designer) | MIT |  |
 | `ask-matt` | pack `planning` | [mattpocock/skills](https://github.com/mattpocock/skills/tree/49dd158d1076134a641b33efb035946536778336/skills/engineering/ask-matt) | MIT | runs only as `/ask-matt` |
+| `assistant-ui` | pack `assistant-ui` | [assistant-ui/skills](https://github.com/assistant-ui/skills/tree/5ffdbcb1c0f491ba808d2874f1c45851d2739562/assistant-ui/skills/assistant-ui) | MIT |  |
 | `atlassian-mcp` | pack `atlassian` | [jeffallan/claude-skills](https://github.com/jeffallan/claude-skills/tree/63a6720222acfe0311422568ed9e65262107c64d/skills/atlassian-mcp) | MIT |  |
 | `azure-ai` | pack `foundry` | [microsoft/azure-skills](https://github.com/microsoft/azure-skills/tree/5aa6e04819634ca4945ef57d6aa059eb4f5944e7/skills/azure-ai) | MIT |  |
 | `azure-ai-projects-ts` | pack `foundry` | [microsoft/skills](https://github.com/microsoft/skills/tree/fc164ba1d7a0c10377dbcc1c9ac07253b9329fdb/.github/plugins/azure-sdk-typescript/skills/azure-ai-projects-ts) | MIT |  |
@@ -119,6 +122,7 @@ itself.
 | `dspy-fundamentals` | pack `prompt-optimization` | [intertwine/dspy-agent-skills](https://github.com/intertwine/dspy-agent-skills/tree/623dca091e43c9c6485ffff066f60639354ec591/skills/dspy-fundamentals) | MIT |  |
 | `dspy-gepa-optimizer` | pack `prompt-optimization` | [intertwine/dspy-agent-skills](https://github.com/intertwine/dspy-agent-skills/tree/623dca091e43c9c6485ffff066f60639354ec591/skills/dspy-gepa-optimizer) | MIT |  |
 | `ecosystem-primer` | pack `langchain` | [langchain-ai/langchain-skills](https://github.com/langchain-ai/langchain-skills/tree/9feb8147562f0f186b081b343e5ccaf53e9e7a18/config/skills/ecosystem-primer) | MIT |  |
+| `elements` | pack `assistant-ui` | [assistant-ui/skills](https://github.com/assistant-ui/skills/tree/5ffdbcb1c0f491ba808d2874f1c45851d2739562/assistant-ui/skills/elements) | MIT |  |
 | `entra-app-registration` | pack `azure` | [microsoft/azure-skills](https://github.com/microsoft/azure-skills/tree/5aa6e04819634ca4945ef57d6aa059eb4f5944e7/skills/entra-app-registration) | MIT | description overridden |
 | `eval-engineering` | pack `agent-evals` | [langchain-ai/langchain-skills](https://github.com/langchain-ai/langchain-skills/tree/fc2010384ddb4f0ccc5317e25c82c246f7bc6bf7/config/skills/eval-engineering) | MIT |  |
 | `evaluate-rag` | pack `retrieval` | [ai-evals-course/evals-skills](https://github.com/ai-evals-course/evals-skills/tree/80d5f7b0127c7572ed9e9339937adbfd7240ffeb/skills/evaluate-rag) | Apache-2.0 |  |
@@ -132,6 +136,7 @@ itself.
 | `foundry-langchain` | pack `foundry` | this repository | MIT |  |
 | `frontend-design` | pack `openwebui`, pack `react`, pack `ux` | [anthropics/skills](https://github.com/anthropics/skills/tree/dbd4588f9e1033efb41dad4bef2f7947c8993d44/skills/frontend-design) | Apache-2.0 |  |
 | `fullstack-guardian` | pack `dev-workflows` | [jeffallan/claude-skills](https://github.com/jeffallan/claude-skills/tree/b93fbf264e79fdd16964494a4e4452e73de15756/plugin/skills/fullstack-guardian) | MIT |  |
+| `generative-ui` | pack `assistant-ui` | [assistant-ui/skills](https://github.com/assistant-ui/skills/tree/5ffdbcb1c0f491ba808d2874f1c45851d2739562/assistant-ui/skills/generative-ui) | MIT |  |
 | `gepa-optimize-anything` | pack `prompt-optimization` | [gepa-ai/gepa](https://github.com/gepa-ai/gepa/tree/ce5b0d6e3d6af6c6dbec6de2c54536bbb961d309/.claude/skills/gepa-optimize-anything) | MIT |  |
 | `git-guardrails-claude-code` | pack `github` | [mattpocock/skills](https://github.com/mattpocock/skills/tree/321658273cb1d20b76026717d027d505790106d4/skills/misc/git-guardrails-claude-code) | MIT |  |
 | `github-actions-hardening` | pack `github` | [github/awesome-copilot](https://github.com/github/awesome-copilot/tree/df566343b3a685e821f8ebe8ea70a2a8eb8b857b/skills/github-actions-hardening) | MIT | description overridden |
@@ -178,6 +183,7 @@ itself.
 | `local-model-serving` | pack `local-inference` | this repository | MIT |  |
 | `loop-me` | pack `productivity` | [mattpocock/skills](https://github.com/mattpocock/skills/tree/321658273cb1d20b76026717d027d505790106d4/skills/in-progress/loop-me) | MIT | runs only as `/loop-me` |
 | `managed-deep-agents` | pack `langchain` | [langchain-ai/langchain-skills](https://github.com/langchain-ai/langchain-skills/tree/16a992f09ab3ccfb642dd4f08d350d833d1990bf/config/skills/managed-deep-agents) | MIT |  |
+| `markdown` | pack `assistant-ui` | [assistant-ui/skills](https://github.com/assistant-ui/skills/tree/5ffdbcb1c0f491ba808d2874f1c45851d2739562/assistant-ui/skills/markdown) | MIT |  |
 | `mcp-developer` | pack `mcp` | this repository | MIT | derived from [jeffallan/claude-skills](https://github.com/jeffallan/claude-skills/tree/b93fbf264e79fdd16964494a4e4452e73de15756/plugin/skills/mcp-developer) |
 | `mcp-servers` | pack `mcp` | this repository | MIT |  |
 | `mcp-typescript-sdk-upgrade-to-v2` | pack `mcp` | this repository | CC-BY-4.0 | derived from [modelcontextprotocol/typescript-sdk](https://github.com/modelcontextprotocol/typescript-sdk/tree/abf757e9914778291a167837c919cee97a7db75b/skills/mcp-typescript-sdk-upgrade-to-v2) |
@@ -199,6 +205,7 @@ itself.
 | `observability-and-instrumentation` | pack `sre` | this repository | MIT | derived from [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills/tree/57d90c8b288b6d87787e6451f24af6e095ef4488/skills/observability-and-instrumentation) |
 | `ontology-building` | pack `knowledge-graph`, pack `taxonomy` | [mgillett43/ontology-skills](https://github.com/mgillett43/ontology-skills/tree/e83dc68c486b21103d128d2e320f3e9b694a7469/plugins/ontology-building/skills/ontology-building) | CC-BY-4.0 | description overridden |
 | `opencv-python` | pack `vision` | this repository | MIT |  |
+| `openui` | pack `openui` | [thesysdev/skills](https://github.com/thesysdev/skills/tree/5e5ff43cb69752fbbd930f81325b678a87f93a63/skills/openui) | none stated upstream |  |
 | `openwebui` | pack `openwebui` | this repository | MIT |  |
 | `performance-optimization` | pack `performance` | this repository | MIT | derived from [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills/tree/57d90c8b288b6d87787e6451f24af6e095ef4488/skills/performance-optimization) |
 | `pgvector-semantic-search` | pack `databases`, pack `retrieval` | [timescale/pg-aiguide](https://github.com/timescale/pg-aiguide/tree/1aef6e452b97fae580d57677a807fd0d601ddc7b/skills/pgvector-semantic-search) | Apache-2.0 |  |
@@ -214,6 +221,7 @@ itself.
 | `postgres-hybrid-text-search` | pack `databases`, pack `retrieval` | [timescale/pg-aiguide](https://github.com/timescale/pg-aiguide/tree/1aef6e452b97fae580d57677a807fd0d601ddc7b/skills/postgres-hybrid-text-search) | Apache-2.0 |  |
 | `postgres-pro` | pack `databases` | [jeffallan/claude-skills](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/postgres-pro) | MIT |  |
 | `pr` | pack `github` | [mattpocock/skills](https://github.com/mattpocock/skills/tree/e484a8095543718ced436b9b49a8160ed4554000/skills/engineering/pr) | MIT |  |
+| `primitives` | pack `assistant-ui` | [assistant-ui/skills](https://github.com/assistant-ui/skills/tree/5ffdbcb1c0f491ba808d2874f1c45851d2739562/assistant-ui/skills/primitives) | MIT |  |
 | `prompt-engineer` | pack `ml-engineering`, pack `prompt-optimization` | [jeffallan/claude-skills](https://github.com/jeffallan/claude-skills/tree/b93fbf264e79fdd16964494a4e4452e73de15756/plugin/skills/prompt-engineer) | MIT |  |
 | `promptfoo-evals` | pack `prompt-optimization` | [promptfoo/promptfoo](https://github.com/promptfoo/promptfoo/tree/0d4978bace531463ebf200800f396fab9db4c21a/.claude/skills/promptfoo-evals) | MIT |  |
 | `property-based-testing` | pack `implementation` | [trailofbits/skills](https://github.com/trailofbits/skills/tree/123037ec8aed26f0d86327cc39137ee5043e5deb/plugins/property-based-testing/skills/property-based-testing) | CC-BY-SA-4.0 | description overridden |
@@ -230,10 +238,12 @@ itself.
 | `retro` | pack `productivity` | [mattpocock/skills](https://github.com/mattpocock/skills/tree/0cf239c83ccd814b53e8d526dd7bef0e9a49aca3/skills/engineering/retro) | MIT | runs only as `/retro` |
 | `review-feedback` | pack `dev-workflows` | this repository | MIT | derived from [obra/superpowers](https://github.com/obra/superpowers/tree/22f0b463e7a5e579904dd6211a520321035526f7/skills/receiving-code-review) |
 | `ruff` | pack `python` | [astral-sh/claude-code-plugins](https://github.com/astral-sh/claude-code-plugins/tree/f3ce88a7ba830f53afd6d944c1d0278ed318e142/plugins/astral/skills/ruff) | MIT OR Apache-2.0 |  |
+| `runtime` | pack `assistant-ui` | [assistant-ui/skills](https://github.com/assistant-ui/skills/tree/5ffdbcb1c0f491ba808d2874f1c45851d2739562/assistant-ui/skills/runtime) | MIT |  |
 | `sam3` | pack `vision` | this repository | MIT |  |
 | `secure-code-guardian` | pack `security` | [jeffallan/claude-skills](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/secure-code-guardian) | MIT |  |
 | `security-audit` | pack `security` | [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill/tree/c1c8a8c1471069fb0e188eeaff69b8e8db6564a8/skills/security-audit) | MIT | description, disable-model-invocation overridden; runs only as `/security-audit` |
 | `security-reviewer` | pack `security` | [jeffallan/claude-skills](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/security-reviewer) | MIT |  |
+| `setup` | pack `assistant-ui` | [assistant-ui/skills](https://github.com/assistant-ui/skills/tree/5ffdbcb1c0f491ba808d2874f1c45851d2739562/assistant-ui/skills/setup) | MIT |  |
 | `setup-matt-pocock-skills` | pack `planning` | this repository | MIT | derived from [mattpocock/skills](https://github.com/mattpocock/skills/tree/0cf239c83ccd814b53e8d526dd7bef0e9a49aca3/skills/engineering/setup-matt-pocock-skills); runs only as `/setup-matt-pocock-skills` |
 | `setup-ts-deep-modules` | pack `typescript` | [mattpocock/skills](https://github.com/mattpocock/skills/tree/321658273cb1d20b76026717d027d505790106d4/skills/in-progress/setup-ts-deep-modules) | MIT | runs only as `/setup-ts-deep-modules` |
 | `seventy-two-percent-plan` | pack `pragmatic-design` | this repository | MIT |  |
@@ -248,6 +258,7 @@ itself.
 | `sre-engineer` | pack `sre` | [jeffallan/claude-skills](https://github.com/jeffallan/claude-skills/tree/b93fbf264e79fdd16964494a4e4452e73de15756/plugin/skills/sre-engineer) | MIT |  |
 | `stagehand` | pack `stagehand` | this repository | MIT | derived from [browserbase/stagehand](https://github.com/browserbase/stagehand/tree/5a5b48acfadf637f2243233745fc5fc277b89b34/packages/docs/v4) |
 | `stagehand-browse` | pack `stagehand` | this repository | MIT | derived from [browserbase/stagehand](https://github.com/browserbase/stagehand/tree/46cdc650edb2a7e1fb752fd0daa125a97dd3ebb7/packages/cli/skills/browse) |
+| `streaming` | pack `assistant-ui` | [assistant-ui/skills](https://github.com/assistant-ui/skills/tree/5ffdbcb1c0f491ba808d2874f1c45851d2739562/assistant-ui/skills/streaming) | MIT |  |
 | `supply-chain-risk-auditor` | pack `security` | [trailofbits/skills](https://github.com/trailofbits/skills/tree/123037ec8aed26f0d86327cc39137ee5043e5deb/plugins/supply-chain-risk-auditor/skills/supply-chain-risk-auditor) | CC-BY-SA-4.0 |  |
 | `taxonomy-classification` | pack `taxonomy` | this repository | MIT |  |
 | `taxonomy-design` | pack `taxonomy` | this repository | MIT |  |
@@ -255,12 +266,15 @@ itself.
 | `teach` | pack `productivity` | [mattpocock/skills](https://github.com/mattpocock/skills/tree/49dd158d1076134a641b33efb035946536778336/skills/productivity/teach) | MIT | runs only as `/teach` |
 | `test-master` | pack `dev-workflows` | [jeffallan/claude-skills](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/test-master) | MIT |  |
 | `the-fool` | pack `dev-workflows`, pack `pragmatic-design` | [jeffallan/claude-skills](https://github.com/jeffallan/claude-skills/tree/b93fbf264e79fdd16964494a4e4452e73de15756/plugin/skills/the-fool) | MIT |  |
+| `thread-list` | pack `assistant-ui` | [assistant-ui/skills](https://github.com/assistant-ui/skills/tree/5ffdbcb1c0f491ba808d2874f1c45851d2739562/assistant-ui/skills/thread-list) | MIT |  |
 | `to-questionnaire` | pack `planning` | [mattpocock/skills](https://github.com/mattpocock/skills/tree/321658273cb1d20b76026717d027d505790106d4/skills/productivity/to-questionnaire) | MIT | runs only as `/to-questionnaire` |
 | `to-spec` | pack `planning` | [mattpocock/skills](https://github.com/mattpocock/skills/tree/5c89081d4bbeb3d039a42093653f90bb698d780e/skills/engineering/to-spec) | MIT | runs only as `/to-spec` |
 | `to-tickets` | pack `planning` | [mattpocock/skills](https://github.com/mattpocock/skills/tree/0cf239c83ccd814b53e8d526dd7bef0e9a49aca3/skills/engineering/to-tickets) | MIT | runs only as `/to-tickets` |
+| `tools` | pack `assistant-ui` | [assistant-ui/skills](https://github.com/assistant-ui/skills/tree/5ffdbcb1c0f491ba808d2874f1c45851d2739562/assistant-ui/skills/tools) | MIT |  |
 | `triage` | pack `planning` | [mattpocock/skills](https://github.com/mattpocock/skills/tree/d80fa0f4ebe0c5714af0adf8670336065233ecc6/skills/engineering/triage) | MIT | runs only as `/triage` |
 | `typescript-pro` | pack `typescript` | [jeffallan/claude-skills](https://github.com/jeffallan/claude-skills/tree/36f3fe8052da7c57083783268c6ea3265d075265/skills/typescript-pro) | MIT |  |
 | `ui-ux-pro-max` | pack `ux` | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/2de1134dc4d1cfe112934611ae5803ae17a1bd7e/.claude/skills/ui-ux-pro-max) | MIT | description overridden |
+| `update` | pack `assistant-ui` | [assistant-ui/skills](https://github.com/assistant-ui/skills/tree/5ffdbcb1c0f491ba808d2874f1c45851d2739562/assistant-ui/skills/update) | MIT |  |
 | `uv` | pack `python` | [astral-sh/claude-code-plugins](https://github.com/astral-sh/claude-code-plugins/tree/f3ce88a7ba830f53afd6d944c1d0278ed318e142/plugins/astral/skills/uv) | MIT OR Apache-2.0 |  |
 | `vector-quantization` | pack `retrieval` | [claude-dev-suite/claude-dev-suite](https://github.com/claude-dev-suite/claude-dev-suite/tree/fd177d06f6bbb35c4474529e197a93fd24f5d16d/skills/vector-stores/vector-quantization) | MIT |  |
 | `vercel-composition-patterns` | pack `react` | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills/tree/063bee94c3f4df8453406c830b0a7df0f2860278/skills/composition-patterns) | MIT |  |
@@ -279,6 +293,7 @@ itself.
 
 | MCP server | Where | Clients | Runs | Denied tools | Why |
 | --- | --- | --- | --- | --- | --- |
+| `assistant-ui-docs` | pack `assistant-ui` | claude, codex | https://www.assistant-ui.com/mcp | `preview_template` | Searches and reads the assistant-ui docs and its hosted templates (six read-only tools), current to the release. Its preview_template tool, which sends a configuration to assistant-ui's sandbox to create a preview session, is denied. |
 | `azure` | pack `azure`, pack `foundry` | claude, codex | `uvx msmcp-azure@3.0.3` |  | Read-only Azure tools through az login; each pack picks its namespaces (no Key Vault). App Service settings, which can hold connection strings, are returned only after a consent prompt. The foundry and arm namespaces proxy Microsoft's hosted servers, so which of their tools count as read-only comes from those services at run time, and foundryextensions can call deployed models, which spends tokens. The first start downloads about 62 MB. |
 | `azure-devops` | global | copilot | https://mcp.dev.azure.com/ |  | Azure DevOps Services for Copilot machines. The client sends X-MCP-Readonly: true and supplies the organization on each call. Sign in with Microsoft Entra ID. |
 | `azure-write` | optional, per machine | claude, codex | `uvx msmcp-azure@3.0.3` |  | Optional infrastructure-changing Azure and Foundry tools. Activate explicitly on this machine; client approvals remain unchanged. |

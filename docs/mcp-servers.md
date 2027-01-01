@@ -145,6 +145,14 @@ Without a model, navigation, snapshots and screenshots still work, and the model
 what to set. `stagehand-docs` searches Stagehand's docs, with its feedback tool denied. Run
 its tests with `uv run --project servers/stagehand-mcp pytest servers/stagehand-mcp`.
 
+## assistant-ui docs
+
+The `assistant-ui` pack connects `assistant-ui-docs`, assistant-ui's hosted server at
+`https://www.assistant-ui.com/mcp`. It needs no sign-in. Six tools read: they list, search
+and read the docs, and list and read the hosted templates. The seventh, `preview_template`,
+sends a configuration to assistant-ui's sandbox to create a preview session, so it is denied
+in both clients.
+
 ## MongoDB
 
 The `mongodb` pack runs MongoDB's official server, `mongodb-mcp-server`, pinned and started

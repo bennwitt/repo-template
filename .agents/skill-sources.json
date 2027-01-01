@@ -77,6 +77,18 @@
         "additions": "review"
       }
     },
+    "assistant-ui/skills": {
+      "license": "MIT",
+      "copyright": "Not stated upstream (there is no license file; its README.md says 'License: MIT')",
+      "licenseFiles": {
+        "README.md": "560ac7d0d57d0aa1a2fabc291581c356a87f61cb"
+      },
+      "discover": "none",
+      "admission": {
+        "updates": "review",
+        "additions": "review"
+      }
+    },
     "astral-sh/claude-code-plugins": {
       "license": "MIT OR Apache-2.0",
       "copyright": "Copyright (c) 2025-2026 Astral Software Inc. Copyright (c) 2026 OpenAI",
@@ -385,6 +397,16 @@
       },
       "discover": "none"
     },
+    "thesysdev/skills": {
+      "license": "NONE",
+      "copyright": "Not stated upstream (there is no license file; its README.md and SKILL.md state no license)",
+      "noLicense": "Upstream states no license (checked 2027-01-01 at commit 5e5ff43). Vendored on the repository owner's decision, for the owner's own projects; thesysdev publishes the skill for installation with `npx skills add thesysdev/skills`.",
+      "discover": "none",
+      "admission": {
+        "updates": "review",
+        "additions": "review"
+      }
+    },
     "timescale/pg-aiguide": {
       "license": "Apache-2.0",
       "copyright": "Copyright 2025 Timescale, Inc., d/b/a Tiger Data",
@@ -451,28 +473,6 @@
       "discover": "none",
       "admission": {
         "updates": "auto",
-        "additions": "review"
-      }
-    },
-    "assistant-ui/skills": {
-      "license": "MIT",
-      "copyright": "Not stated upstream (there is no license file; its README.md says 'License: MIT')",
-      "licenseFiles": {
-        "README.md": "560ac7d0d57d0aa1a2fabc291581c356a87f61cb"
-      },
-      "discover": "none",
-      "admission": {
-        "updates": "review",
-        "additions": "review"
-      }
-    },
-    "thesysdev/skills": {
-      "license": "NONE",
-      "copyright": "Not stated upstream (there is no license file; its README.md and SKILL.md state no license)",
-      "noLicense": "Upstream states no license (checked 2027-01-01 at commit 5e5ff43). Vendored on the repository owner's decision, for the owner's own projects; thesysdev publishes the skill for installation with `npx skills add thesysdev/skills`.",
-      "discover": "none",
-      "admission": {
-        "updates": "review",
         "additions": "review"
       }
     }
@@ -1145,6 +1145,14 @@
       "commit": "49dd158d1076134a641b33efb035946536778336",
       "tree": "d6a0d9bf3cdc78cbfcbd6466ac5fd3deffb52877"
     },
+    "assistant-ui": {
+      "commit": "5ffdbcb1c0f491ba808d2874f1c45851d2739562",
+      "tree": "af16e53f060b9eff32199fbee317d63c2658c388",
+      "last_synced_at": "2027-01-01T22:20:55.055Z",
+      "last_validated_at": "2027-01-01T22:20:55.055Z",
+      "validation_ref": "5ffdbcb1c0f491ba808d2874f1c45851d2739562",
+      "validation_scope": "integrity-and-skill-scan"
+    },
     "atlassian-mcp": {
       "commit": "63a6720222acfe0311422568ed9e65262107c64d",
       "tree": "6da1d907241d4a28c843321070cae168caeae897"
@@ -1329,6 +1337,14 @@
       "commit": "9feb8147562f0f186b081b343e5ccaf53e9e7a18",
       "tree": "179ffaf610a29cc8cd9b257ae923d6ebecd1e372"
     },
+    "elements": {
+      "commit": "5ffdbcb1c0f491ba808d2874f1c45851d2739562",
+      "tree": "b194a45edb244279525a6e5828db9eaa7a0f3887",
+      "last_synced_at": "2027-01-01T22:21:17.015Z",
+      "last_validated_at": "2027-01-01T22:21:17.015Z",
+      "validation_ref": "5ffdbcb1c0f491ba808d2874f1c45851d2739562",
+      "validation_scope": "integrity-and-skill-scan"
+    },
     "entra-app-registration": {
       "commit": "5aa6e04819634ca4945ef57d6aa059eb4f5944e7",
       "tree": "051071c18ecb38347076f857819987e3ec37685e"
@@ -1398,6 +1414,14 @@
       "last_synced_at": "2026-12-17T06:09:04.055Z",
       "last_validated_at": "2026-12-17T06:09:04.055Z",
       "validation_ref": "b93fbf264e79fdd16964494a4e4452e73de15756",
+      "validation_scope": "integrity-and-skill-scan"
+    },
+    "generative-ui": {
+      "commit": "5ffdbcb1c0f491ba808d2874f1c45851d2739562",
+      "tree": "39768e652d07293fef7254857cdc52cce0884e5f",
+      "last_synced_at": "2027-01-01T22:21:48.172Z",
+      "last_validated_at": "2027-01-01T22:21:48.172Z",
+      "validation_ref": "5ffdbcb1c0f491ba808d2874f1c45851d2739562",
       "validation_scope": "integrity-and-skill-scan"
     },
     "gepa-optimize-anything": {
@@ -1587,6 +1611,14 @@
       "commit": "16a992f09ab3ccfb642dd4f08d350d833d1990bf",
       "tree": "b688ea60bf2601fad78a7b24ead62ac78408e8e1"
     },
+    "markdown": {
+      "commit": "5ffdbcb1c0f491ba808d2874f1c45851d2739562",
+      "tree": "19964cb77d406c01b0c58dfdb551cb8cc8bc81d5",
+      "last_synced_at": "2027-01-01T22:21:27.377Z",
+      "last_validated_at": "2027-01-01T22:21:27.377Z",
+      "validation_ref": "5ffdbcb1c0f491ba808d2874f1c45851d2739562",
+      "validation_scope": "integrity-and-skill-scan"
+    },
     "microsoft-foundry": {
       "commit": "9bbcb2e7188e02dab5cc47d981f34f38a2d0419d",
       "tree": "2311f81bfa096aaefd50068b61443cb92ba70bfe"
@@ -1691,6 +1723,14 @@
       "validation_ref": "e83dc68c486b21103d128d2e320f3e9b694a7469",
       "validation_scope": "integrity-and-skill-scan"
     },
+    "openui": {
+      "commit": "5e5ff43cb69752fbbd930f81325b678a87f93a63",
+      "tree": "5ed6ea5270609b0c3c01ac259c3ce54ada9ed9af",
+      "last_synced_at": "2027-01-01T22:20:49.357Z",
+      "last_validated_at": "2027-01-01T22:20:49.357Z",
+      "validation_ref": "5e5ff43cb69752fbbd930f81325b678a87f93a63",
+      "validation_scope": "integrity-and-skill-scan"
+    },
     "pgvector-semantic-search": {
       "commit": "1aef6e452b97fae580d57677a807fd0d601ddc7b",
       "tree": "41a0880d9505d691cca83a1ccaae5f0476d11922",
@@ -1740,6 +1780,14 @@
     "pr": {
       "commit": "e484a8095543718ced436b9b49a8160ed4554000",
       "tree": "00b896d811adffad747c7ca30078d909d60c7f93"
+    },
+    "primitives": {
+      "commit": "5ffdbcb1c0f491ba808d2874f1c45851d2739562",
+      "tree": "62f6c18963c9c60e4e718cfe14b347c65d03ec8b",
+      "last_synced_at": "2027-01-01T22:21:23.703Z",
+      "last_validated_at": "2027-01-01T22:21:23.703Z",
+      "validation_ref": "5ffdbcb1c0f491ba808d2874f1c45851d2739562",
+      "validation_scope": "integrity-and-skill-scan"
     },
     "prompt-engineer": {
       "commit": "b93fbf264e79fdd16964494a4e4452e73de15756",
@@ -1824,6 +1872,14 @@
       "commit": "f3ce88a7ba830f53afd6d944c1d0278ed318e142",
       "tree": "46e64350889df1af25113df450999101f48fd744"
     },
+    "runtime": {
+      "commit": "5ffdbcb1c0f491ba808d2874f1c45851d2739562",
+      "tree": "8bca87da679ce935047864f50230cf8b266bab0c",
+      "last_synced_at": "2027-01-01T22:21:34.522Z",
+      "last_validated_at": "2027-01-01T22:21:34.522Z",
+      "validation_ref": "5ffdbcb1c0f491ba808d2874f1c45851d2739562",
+      "validation_scope": "integrity-and-skill-scan"
+    },
     "secure-code-guardian": {
       "commit": "36f3fe8052da7c57083783268c6ea3265d075265",
       "tree": "430bda30376f2e0951e37367550423fdcf9d0056"
@@ -1841,6 +1897,14 @@
           "high": 2
         }
       }
+    },
+    "setup": {
+      "commit": "5ffdbcb1c0f491ba808d2874f1c45851d2739562",
+      "tree": "0fb46fed1e6d538d190d60543398ba5516831602",
+      "last_synced_at": "2027-01-01T22:21:07.328Z",
+      "last_validated_at": "2027-01-01T22:21:07.328Z",
+      "validation_ref": "5ffdbcb1c0f491ba808d2874f1c45851d2739562",
+      "validation_scope": "integrity-and-skill-scan"
     },
     "setup-ts-deep-modules": {
       "commit": "321658273cb1d20b76026717d027d505790106d4",
@@ -1881,6 +1945,14 @@
       "validation_ref": "b93fbf264e79fdd16964494a4e4452e73de15756",
       "validation_scope": "integrity-and-skill-scan"
     },
+    "streaming": {
+      "commit": "5ffdbcb1c0f491ba808d2874f1c45851d2739562",
+      "tree": "5362c35ee9daef885f421f864cc3ec346c7780e5",
+      "last_synced_at": "2027-01-01T22:21:52.746Z",
+      "last_validated_at": "2027-01-01T22:21:52.746Z",
+      "validation_ref": "5ffdbcb1c0f491ba808d2874f1c45851d2739562",
+      "validation_scope": "integrity-and-skill-scan"
+    },
     "supply-chain-risk-auditor": {
       "commit": "123037ec8aed26f0d86327cc39137ee5043e5deb",
       "tree": "954cc68e05e24a2a14447b60d1e8946b53323b1b",
@@ -1914,6 +1986,14 @@
       "validation_ref": "b93fbf264e79fdd16964494a4e4452e73de15756",
       "validation_scope": "integrity-and-skill-scan"
     },
+    "thread-list": {
+      "commit": "5ffdbcb1c0f491ba808d2874f1c45851d2739562",
+      "tree": "c0b4eccff4c8396c51ca1aa1fd8eee254f9b97f1",
+      "last_synced_at": "2027-01-01T22:21:37.757Z",
+      "last_validated_at": "2027-01-01T22:21:37.757Z",
+      "validation_ref": "5ffdbcb1c0f491ba808d2874f1c45851d2739562",
+      "validation_scope": "integrity-and-skill-scan"
+    },
     "to-questionnaire": {
       "commit": "321658273cb1d20b76026717d027d505790106d4",
       "tree": "46dfbeeba12a9e52eef446676f42e7551023d9a9"
@@ -1928,6 +2008,14 @@
       "last_synced_at": "2026-12-17T05:57:05.038Z",
       "last_validated_at": "2026-12-17T05:57:05.038Z",
       "validation_ref": "0cf239c83ccd814b53e8d526dd7bef0e9a49aca3",
+      "validation_scope": "integrity-and-skill-scan"
+    },
+    "tools": {
+      "commit": "5ffdbcb1c0f491ba808d2874f1c45851d2739562",
+      "tree": "102de4899fe8f310b861c567a8d20615af93d734",
+      "last_synced_at": "2027-01-01T22:21:43.144Z",
+      "last_validated_at": "2027-01-01T22:21:43.144Z",
+      "validation_ref": "5ffdbcb1c0f491ba808d2874f1c45851d2739562",
       "validation_scope": "integrity-and-skill-scan"
     },
     "triage": {
@@ -1952,6 +2040,14 @@
           "high": 19
         }
       }
+    },
+    "update": {
+      "commit": "5ffdbcb1c0f491ba808d2874f1c45851d2739562",
+      "tree": "efa698021c1b67531157681ff2cfc3db8d71febe",
+      "last_synced_at": "2027-01-01T22:21:56.541Z",
+      "last_validated_at": "2027-01-01T22:21:56.541Z",
+      "validation_ref": "5ffdbcb1c0f491ba808d2874f1c45851d2739562",
+      "validation_scope": "integrity-and-skill-scan"
     },
     "uv": {
       "commit": "f3ce88a7ba830f53afd6d944c1d0278ed318e142",

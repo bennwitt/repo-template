@@ -127,6 +127,16 @@
   `feature-forge`, `fullstack-guardian`, `grilling`, `handoff`, `hf-mem`, `playwright-trace`,
   `prompt-engineer`, `prototype`, `rag-architect`, `retro`, `sql-pro`, `sre-engineer`, `the-fool`,
   `to-tickets`, `wayfinder`.
+- **assistant-ui and OpenUI packs.** Two opt-in packs, vendored from the projects' own skill
+  repositories. `assistant-ui` (from `assistant-ui/skills`, MIT) holds `assistant-ui`,
+  `setup`, `elements`, `primitives`, `markdown`, `runtime`, `thread-list`, `tools`,
+  `generative-ui`, `streaming` and `update`, written for assistant-ui's 0.16 line, and brings
+  the pack server `assistant-ui-docs` (its hosted docs and templates, with `preview_template`
+  denied). The skill names are upstream's and generic. `openui` (from `thesysdev/skills`)
+  holds the `openui` skill; that repository states no license and is recorded so, on the
+  owner's decision. OpenUI publishes no MCP server.
+- Skills added from upstream: `assistant-ui`, `elements`, `generative-ui`, `markdown`, `openui`,
+  `primitives`, `runtime`, `setup`, `streaming`, `thread-list`, `tools`, `update`.
 
 ## 0.9.0 - 2026-12-10
 

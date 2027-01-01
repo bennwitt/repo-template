@@ -929,6 +929,111 @@ SOFTWARE.
    END OF TERMS AND CONDITIONS
 ```
 
+## assistant-ui/skills
+
+- Source: https://github.com/assistant-ui/skills
+- License: MIT
+- Copyright: Not stated upstream (there is no license file; its README.md says 'License: MIT')
+- Skills:
+  - `assistant-ui`: [assistant-ui/skills/assistant-ui](https://github.com/assistant-ui/skills/tree/5ffdbcb1c0f491ba808d2874f1c45851d2739562/assistant-ui/skills/assistant-ui) at 5ffdbcb1c0f4
+  - `elements`: [assistant-ui/skills/elements](https://github.com/assistant-ui/skills/tree/5ffdbcb1c0f491ba808d2874f1c45851d2739562/assistant-ui/skills/elements) at 5ffdbcb1c0f4
+  - `generative-ui`: [assistant-ui/skills/generative-ui](https://github.com/assistant-ui/skills/tree/5ffdbcb1c0f491ba808d2874f1c45851d2739562/assistant-ui/skills/generative-ui) at 5ffdbcb1c0f4
+  - `markdown`: [assistant-ui/skills/markdown](https://github.com/assistant-ui/skills/tree/5ffdbcb1c0f491ba808d2874f1c45851d2739562/assistant-ui/skills/markdown) at 5ffdbcb1c0f4
+  - `primitives`: [assistant-ui/skills/primitives](https://github.com/assistant-ui/skills/tree/5ffdbcb1c0f491ba808d2874f1c45851d2739562/assistant-ui/skills/primitives) at 5ffdbcb1c0f4
+  - `runtime`: [assistant-ui/skills/runtime](https://github.com/assistant-ui/skills/tree/5ffdbcb1c0f491ba808d2874f1c45851d2739562/assistant-ui/skills/runtime) at 5ffdbcb1c0f4
+  - `setup`: [assistant-ui/skills/setup](https://github.com/assistant-ui/skills/tree/5ffdbcb1c0f491ba808d2874f1c45851d2739562/assistant-ui/skills/setup) at 5ffdbcb1c0f4
+  - `streaming`: [assistant-ui/skills/streaming](https://github.com/assistant-ui/skills/tree/5ffdbcb1c0f491ba808d2874f1c45851d2739562/assistant-ui/skills/streaming) at 5ffdbcb1c0f4
+  - `thread-list`: [assistant-ui/skills/thread-list](https://github.com/assistant-ui/skills/tree/5ffdbcb1c0f491ba808d2874f1c45851d2739562/assistant-ui/skills/thread-list) at 5ffdbcb1c0f4
+  - `tools`: [assistant-ui/skills/tools](https://github.com/assistant-ui/skills/tree/5ffdbcb1c0f491ba808d2874f1c45851d2739562/assistant-ui/skills/tools) at 5ffdbcb1c0f4
+  - `update`: [assistant-ui/skills/update](https://github.com/assistant-ui/skills/tree/5ffdbcb1c0f491ba808d2874f1c45851d2739562/assistant-ui/skills/update) at 5ffdbcb1c0f4
+
+### README.md
+
+```text
+# assistant-ui skills
+
+Agent skills that teach Claude Code, Codex, Cursor, and other coding agents to build AI chat interfaces with [assistant-ui](https://www.assistant-ui.com). They are written for the 0.16 release line.
+
+## Install
+
+```bash
+npx skills add assistant-ui/skills
+```
+
+Add a single skill with `--skill`:
+
+```bash
+npx skills add assistant-ui/skills --skill tools
+```
+
+In Antigravity, install them as a plugin:
+
+```bash
+agy plugin install https://github.com/assistant-ui/skills/tree/main/assistant-ui
+```
+
+`npx assistant-ui@latest create` offers to install them with a new project, and `npx assistant-ui@latest agent "add a chat sidebar"` starts Claude Code with them loaded.
+
+## Skills
+
+Agents load the right skill from its description. In Claude Code you can also call one by name, for example `/setup`.
+
+| Skill | What it covers |
+| --- | --- |
+| `/assistant-ui` | Overview: how the parts fit together, choosing a runtime and packages, and which skill to use |
+| `/setup` | Installing with the CLI and connecting a backend: AI SDK, LangGraph, LangChain, Google ADK, A2A, AG-UI, Eve, Flue, OpenCode, Pi, Mastra, Python agents, or your own |
+| `/elements` | The styled components: installing, customizing, and the full catalog |
+| `/primitives` | Unstyled parts for a custom thread, composer, message, or action bar |
+| `/markdown` | Markdown, syntax highlighting, math, and diagrams in messages |
+| `/runtime` | Chat state, actions and events, custom runtimes, attachments, speech, and voice |
+| `/thread-list` | Several conversations: sidebar, switching, and your own storage |
+| `/tools` | Tools the model can call, tool UI, approvals, MCP, MCP Apps, and WebMCP |
+| `/react-mcp` | A settings screen where users connect their own MCP servers |
+| `/generative-ui` | Interfaces the model composes, including Slack, Teams, A2UI, and sandboxed frames |
+| `/copilots` | An assistant that reads and edits the app around it |
+| `/streaming` | Streaming protocols, custom backends, resumable streams, and Python |
+| `/cloud` | Assistant Cloud: saved threads, authorization, run reports, and scores |
+| `/observability` | Tracing with Langfuse, LangSmith, or Helicone, and trace views |
+| `/memory` | Remembering users across threads with supermemory, and a panel to see and forget it |
+| `/vue` | Vue and Nuxt |
+| `/solid` | Solid |
+| `/svelte` | Svelte and SvelteKit |
+| `/react-native` | Expo and React Native |
+| `/ink` | Chat in the terminal |
+| `/update` | Upgrading assistant-ui and the AI SDK |
+
+## Maintain
+
+Each skill is a `SKILL.md` with details in `references/`. The skills describe the current release only. Anything about older versions belongs in `update`.
+
+Before you open a pull request, check the skills against an assistant-ui checkout of the release they describe. Run `pnpm install` and `pnpm build` in the checkout first.
+
+```bash
+node scripts/check-skills.mjs --assistant-ui ../assistant-ui
+```
+
+The script checks frontmatter, links, and docs URLs, compiles every `ts`, `tsx`, `vue`, and `svelte` block against the built packages, parses the JSON, shell, and Python blocks, and rejects retired APIs. Useful flags:
+
+- `--skill <name>` checks one skill.
+- `--fix` formats the code blocks.
+- `--verbose` lists names that a block leaves undefined and packages the checkout does not install.
+- `--extra-modules <node_modules>` adds third-party packages to compile against.
+
+A block that shows old code on purpose starts with `// Before` and is skipped.
+
+The [assistant-ui](https://github.com/assistant-ui/assistant-ui) repository pins a commit of this one for the docs site and for `assistant-ui agent`. Move that pin after a change here lands.
+
+## Links
+
+- [Documentation](https://www.assistant-ui.com/docs)
+- [assistant-ui on GitHub](https://github.com/assistant-ui/assistant-ui)
+- [Discord](https://discord.gg/S9dwgCNEFs)
+
+## License
+
+MIT
+```
+
 ## astral-sh/claude-code-plugins
 
 - Source: https://github.com/astral-sh/claude-code-plugins
@@ -4179,6 +4284,15 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+## thesysdev/skills
+
+- Source: https://github.com/thesysdev/skills
+- License: none stated upstream
+- Copyright: Not stated upstream (there is no license file; its README.md and SKILL.md state no license)
+- Vendored without a license: Upstream states no license (checked 2027-01-01 at commit 5e5ff43). Vendored on the repository owner's decision, for the owner's own projects; thesysdev publishes the skill for installation with `npx skills add thesysdev/skills`.
+- Skills:
+  - `openui`: [skills/openui](https://github.com/thesysdev/skills/tree/5e5ff43cb69752fbbd930f81325b678a87f93a63/skills/openui) at 5e5ff43cb697
 
 ## timescale/pg-aiguide
 
