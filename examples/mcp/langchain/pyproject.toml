@@ -10,15 +10,15 @@ dependencies = [
   "langchain-azure-ai[hosting]==1.4.3",
   "azure-ai-contentsafety==1.1.0b1",
   "azure-ai-contentunderstanding==1.2.0b2",
-  "fastmcp==4.2.11",
-  "fastapi[standard]==0.142.4",
+  "fastmcp==4.2.12",
+  "fastapi[standard]==0.170.9",
 ]
 
 [dependency-groups]
-dev = ["pytest==9.1.1", "pytest-asyncio==1.4.0"]
+dev = ["pytest==9.2.0", "pytest-asyncio==1.5.0"]
 
 [build-system]
-requires = ["uv_build>=0.12.17,<0.13"]
+requires = ["uv_build>=0.14.0,<0.15.0"]
 build-backend = "uv_build"
 
 [tool.uv.build-backend]

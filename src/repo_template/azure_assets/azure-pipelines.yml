@@ -23,7 +23,7 @@ steps:
       versionSpec: '__PYTHON_VERSION__'
   - bash: |
       set -eu
-      python -m pip install --disable-pip-version-check uv==0.13.13
+      python -m pip install --disable-pip-version-check uv==0.14.0
       uv sync --locked --dev
     displayName: Install locked development environment
   - bash: |
