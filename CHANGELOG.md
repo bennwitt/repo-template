@@ -153,6 +153,7 @@
   owner's decision. OpenUI publishes no MCP server.
 - Skills added from upstream: `assistant-ui`, `elements`, `generative-ui`, `markdown`, `openui`,
   `primitives`, `runtime`, `setup`, `streaming`, `thread-list`, `tools`, `update`.
+- MCP servers re-pinned to their newest final release: `playwright`, `playwright-unsafe`, `shadcn`.
 
 ## 0.9.0 - 2026-12-10
 
