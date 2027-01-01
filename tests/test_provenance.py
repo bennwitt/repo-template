@@ -25,6 +25,8 @@ from repo_template.catalog import (
     list_skill_files,
     load_commands,
     read_skill,
+    render_catalog,
+    render_notices,
     sync_documents,
 )
 from repo_template.model import Result
@@ -377,6 +379,26 @@ def _set(path: list[str], value: Any) -> Edit:
             _set(["sources", "o/r", "licenseFiles"], {"NOTICE": COMMIT}),
             "license text .agents/licenses/o_r__NOTICE.txt is missing",
         ),
+        (
+            _set(["sources", "o/r"], {"license": "NONE", "copyright": "Not stated upstream"}),
+            "source o/r: license NONE (upstream states none) needs 'noLicense'",
+        ),
+        (
+            _set(
+                ["sources", "o/r"],
+                {
+                    "license": "NONE",
+                    "copyright": "Not stated upstream",
+                    "noLicense": "The owner's decision",
+                    "licenseFiles": {"LICENSE": blob_sha(LICENSE.encode())},
+                },
+            ),
+            "source o/r: license NONE with 'licenseFiles'",
+        ),
+        (
+            _set(["sources", "o/r", "noLicense"], "The owner's decision"),
+            "source o/r: 'noLicense' is only for license NONE",
+        ),
         (_set(["sources"], {}), "s: source o/r has no license record"),
         (_set(["skills"], {}), "s: no upstream 'commit'"),
         (_set(["skills", "s", "commit"], "HEAD"), "s: no upstream 'commit'"),
@@ -394,6 +416,24 @@ def test_every_skill_is_recorded_and_licensed(tmp_path: Path, edit: Edit, expect
     _write_sources(root, sources)
 
     assert any(expected in error for error in _errors(root)), _errors(root)
+
+
+def test_a_source_that_states_no_license_is_recorded_as_such(tmp_path: Path) -> None:
+    root = _catalog(tmp_path / "c", {"SKILL.md": SKILL})
+    sources = _sources(root)
+    sources["sources"]["o/r"] = {
+        "license": "NONE",
+        "copyright": "Not stated upstream",
+        "noLicense": "Upstream states none; vendored on the owner's decision",
+    }
+    _write_sources(root, sources)
+    (root / ".agents/licenses/o_r__LICENSE.txt").unlink()
+
+    assert _errors(root) == []
+    notices = render_notices(root, skill_names(root))
+    assert "- License: none stated upstream" in notices
+    assert "- Vendored without a license: Upstream states none; vendored on the owner" in notices
+    assert "| none stated upstream |" in render_catalog(root, skill_names(root), {})
 
 
 def test_a_local_skill_needs_a_license_and_a_derived_one_its_origin(tmp_path: Path) -> None:

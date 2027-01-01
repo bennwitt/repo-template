@@ -65,7 +65,13 @@ Every skill in `.agents/skills/` and `.agents/packs/` is recorded in one of two 
 
 `.agents/skill-sources.json` also holds each source repository's license (an SPDX id), its
 copyright line as stated upstream, and its license files, copied into `.agents/licenses/` and
-pinned to their upstream blob SHAs (`"licenseFiles": {"LICENSE": "<blob sha>"}`). It lists the
+pinned to their upstream blob SHAs (`"licenseFiles": {"LICENSE": "<blob sha>"}`). A source
+that states no license at all is recorded as exactly that, never as a guessed one:
+`"license": "NONE"` with `"noLicense"`, a sentence saying who decided to vendor it anyway and
+why, and no `licenseFiles`. The catalog and the notices then show "none stated upstream" with
+that sentence, and `globals --upstream` reports a license file that appears there later, which
+also stops a refresh until the real license is recorded. Vendoring such a skill copies work
+nobody has licensed into this repository: that is the owner's decision to make, per source. It lists the
 skills deliberately not vendored (`ignored`, with why) and the skills reviewed and allowed to run
 commands when they load (`allowCommands`; Claude Code runs `!`-prefixed inline code and
 ```` ```! ```` blocks in a SKILL.md as it loads). From all of this, `repo-template globals`

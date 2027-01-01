@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- **A source that states no license can be vendored, recorded as such.** Until now
+  `globals --check` refused any source without an SPDX license and pinned license text. A
+  source record may now say `"license": "NONE"` with `"noLicense"`, a sentence saying who
+  decided to vendor it anyway and why, and no `licenseFiles`. The catalog and
+  `THIRD_PARTY_NOTICES.md` show "none stated upstream" with that sentence.
+  `globals --upstream` reports a license file that appears in such a source later, and a
+  refresh stops until the real license is recorded. Adding a skill from a new source with no
+  detectable license is still refused until the record is written by hand.
 - **Removed: the `figma`, `gradio` and `librechat` packs.** A catalog audit found them no
   longer wanted. Their skills are gone (`figma-implement-design`, `figma-workspace`, `gradio`,
   `hf-gradio`, `librechat`, `librechat-agents`, `librechat-docs`), and so are the pack MCP
@@ -119,6 +127,16 @@
   `feature-forge`, `fullstack-guardian`, `grilling`, `handoff`, `hf-mem`, `playwright-trace`,
   `prompt-engineer`, `prototype`, `rag-architect`, `retro`, `sql-pro`, `sre-engineer`, `the-fool`,
   `to-tickets`, `wayfinder`.
+- **assistant-ui and OpenUI packs.** Two opt-in packs, vendored from the projects' own skill
+  repositories. `assistant-ui` (from `assistant-ui/skills`, MIT) holds `assistant-ui`,
+  `setup`, `elements`, `primitives`, `markdown`, `runtime`, `thread-list`, `tools`,
+  `generative-ui`, `streaming` and `update`, written for assistant-ui's 0.16 line, and brings
+  the pack server `assistant-ui-docs` (its hosted docs and templates, with `preview_template`
+  denied). The skill names are upstream's and generic. `openui` (from `thesysdev/skills`)
+  holds the `openui` skill; that repository states no license and is recorded so, on the
+  owner's decision. OpenUI publishes no MCP server.
+- Skills added from upstream: `assistant-ui`, `elements`, `generative-ui`, `markdown`, `openui`,
+  `primitives`, `runtime`, `setup`, `streaming`, `thread-list`, `tools`, `update`.
 
 ## 0.9.0 - 2026-12-10
 

@@ -271,6 +271,15 @@
       "headers": {
         "X-MCP-Readonly": "true"
       }
+    },
+    "assistant-ui-docs": {
+      "scope": "pack",
+      "url": "https://www.assistant-ui.com/mcp",
+      "deny": [
+        "preview_template"
+      ],
+      "source": "https://www.assistant-ui.com/docs/llm",
+      "why": "Searches and reads the assistant-ui docs and its hosted templates (six read-only tools), current to the release. Its preview_template tool, which sends a configuration to assistant-ui's sandbox to create a preview session, is denied."
     }
   }
 }

@@ -1,5 +1,53 @@
 # Handoff
 
+## OpenUI and assistant-ui packs, and sources without a license (2027-01-01)
+
+**Objective.** Add OpenUI and assistant-ui to the catalog from their upstream skill
+repositories (`thesysdev/skills`, `assistant-ui/skills`), with assistant-ui's hosted docs MCP
+server. `thesysdev/skills` states no license, and the owner directed that the catalog stop
+refusing such a source.
+
+**Git state.** Branch `feat/openui-assistant-ui-packs` from `main` at `fe22540`, in the linked
+worktree `.claude/worktrees/ui-packs`; see its pull request for the commits.
+
+**Changes.**
+
+- A source record may say `"license": "NONE"` with a `noLicense` reason and no
+  `licenseFiles` (`catalog.py`). The catalog and notices show "none stated upstream" with the
+  reason. `globals --upstream` reports a license file that appears in such a source, and a
+  refresh stops until it is recorded (`upstream.py`). Tests in `tests/test_provenance.py` and
+  `tests/test_upstream.py`; `docs/contributing.md`, `AGENTS.md` and the changelog describe it.
+- Pack `assistant-ui`: eleven skills vendored from `assistant-ui/skills` at `5ffdbcb`
+  (`assistant-ui`, `setup`, `elements`, `primitives`, `markdown`, `runtime`, `thread-list`,
+  `tools`, `generative-ui`, `streaming`, `update`). Its license is MIT, stated in its README,
+  which is the pinned license text. Its other ten skills (other frameworks, Assistant Cloud,
+  memory, copilots, observability, the MCP settings screen) are not vendored.
+- Pack server `assistant-ui-docs` at `https://www.assistant-ui.com/mcp`, with
+  `preview_template` denied (`mcp__*__preview_template` in the portable settings): it sends a
+  configuration to assistant-ui's sandbox and is the one tool the server doesn't mark
+  read-only.
+- Pack `openui`: the `openui` skill vendored from `thesysdev/skills` at `5e5ff43`, recorded
+  with license `NONE` on the owner's decision. OpenUI publishes no MCP server.
+- `docs/skill-packs.md`, `docs/mcp-servers.md` and the `repo-template` skill describe the
+  packs; the catalog and notices are regenerated.
+
+**Checks (2027-01-01).** See the pull request for the test, lint and type-check results. The
+owner ran `globals --upgrade ... --catalog-only` in a terminal and applied all twelve skills;
+each had been staged, verified against its upstream tree and scanned with no finding, and
+was held only for its new URLs. `tools/list` on the docs server returned the seven tools the
+record describes.
+
+**Not verified.** No session used the skills or called the docs server's tools. The
+assistant-ui skills are written for its 0.16 line; a project on 0.15 should check a detail
+against the docs for its version.
+
+**Next steps.**
+
+- The skill names are upstream's and generic (`setup`, `tools`, `update`, `runtime`): a
+  later catalog skill must not reuse them.
+- If `thesysdev/skills` adds a license, `globals --upstream` reports it: record the real
+  license then and drop `noLicense`.
+
 ## Catalog audit: figma, gradio and librechat removed (2027-01-01)
 
 **Objective.** Remove what the owner ticked in the catalog audit of 2027-01-01: the `figma`,

@@ -39,6 +39,7 @@ from repo_template.catalog import (
     LICENSE_FILE,
     LICENSES_DIR,
     LOCK_NAME,
+    NO_LICENSE,
     OVERRIDES_NAME,
     PACKS_DIR,
     PACKS_NAME,
@@ -353,9 +354,19 @@ def _stale_override(
 
 
 def _license_changes(sources: dict[str, Any], source: str, upstream: Snapshot) -> list[str]:
-    """Each pinned license file of a source that is gone or changed at this snapshot."""
+    """Each pinned license file of a source that is gone or changed at this snapshot, and a
+    license file that has appeared in a source recorded as stating none."""
     record = sources.get("sources", {}).get(source, {})
     changes = []
+    if record.get("license") == NO_LICENSE:
+        stated = sorted(
+            entry.path
+            for entry in upstream.github.tree(source, upstream.root, recursive=False)[0]
+            if entry.mode in {"100644", "100755"} and LICENSE_FILE.fullmatch(entry.path)
+        )
+        changes += [
+            f"its {file} is new upstream (the record says it states no license)" for file in stated
+        ]
     for file, pinned in sorted((record.get("licenseFiles") or {}).items()):
         found = upstream.entry(file)
         if found is None:
@@ -1276,7 +1287,10 @@ def _fetch_license(
     pinned, and the copyright line it states. Refuses when GitHub can't name the license."""
     detected = github.license(source, upstream.commit)
     if detected in {None, "NOASSERTION", "NONE", "OTHER"}:
-        raise ValueError(f"{source}: GitHub can't name its license; record it in {SOURCES_NAME}")
+        raise ValueError(
+            f"{source}: GitHub can't name its license; record it in {SOURCES_NAME} "
+            f"(license {NO_LICENSE} with a 'noLicense' reason, if it states none)"
+        )
     entries = upstream.github.tree(source, upstream.root, recursive=False)[0]
     found = sorted(
         (
@@ -1287,7 +1301,10 @@ def _fetch_license(
         key=lambda entry: entry.path,
     )
     if not found:
-        raise ValueError(f"{source}: no license file at its root; record it in {SOURCES_NAME}")
+        raise ValueError(
+            f"{source}: no license file at its root; record it in {SOURCES_NAME} "
+            f"(license {NO_LICENSE} with a 'noLicense' reason, if it states none)"
+        )
     pinned: dict[str, str] = {}
     files: dict[Path, Path] = {}
     stated = ""
