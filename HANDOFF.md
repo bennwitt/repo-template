@@ -1,5 +1,53 @@
 # Handoff
 
+## OpenUI and assistant-ui packs, and sources without a license (2027-01-01, in progress)
+
+**Objective.** Add OpenUI and assistant-ui to the catalog from their upstream skill
+repositories (`thesysdev/skills`, `assistant-ui/skills`), with assistant-ui's hosted docs MCP
+server. `thesysdev/skills` states no license, and the owner directed that the catalog stop
+refusing such a source.
+
+**Git state.** Branch `feat/openui-assistant-ui-packs` from `main` at `fe22540`, in the linked
+worktree `.claude/worktrees/ui-packs`. Two local commits, not pushed: the enforcement change,
+and a work-in-progress commit with the records below. No skill is vendored yet.
+
+**Changes.**
+
+- A source record may say `"license": "NONE"` with a `noLicense` reason and no
+  `licenseFiles` (`catalog.py`). The catalog and notices show "none stated upstream" with the
+  reason. `globals --upstream` reports a license file that appears in such a source, and a
+  refresh stops until it is recorded (`upstream.py`). Tests in `tests/test_provenance.py` and
+  `tests/test_upstream.py`; `docs/contributing.md`, `AGENTS.md` and the changelog describe it.
+- Work in progress: source records for `assistant-ui/skills` (MIT, stated in its README, which
+  is the pinned license text) and `thesysdev/skills` (`NONE`, on the owner's decision); packs
+  `assistant-ui` (eleven skills, MCP `assistant-ui-docs`) and `openui` (one skill); the pack
+  server `assistant-ui-docs` at `https://www.assistant-ui.com/mcp`.
+
+**Checks (2027-01-01).** On the enforcement commit: `uv run pytest` 1340 passed; ruff, format
+and mypy clean; `repo-template check . --no-hooks` "Standards are current." The
+work-in-progress commit is expected to fail the catalog tests until the skills are vendored:
+its packs list skills the catalog doesn't hold yet. A dry run of
+`globals --upgrade ... --catalog-only --no-input` staged, verified and scanned all twelve
+skills with no scan finding, and held each one for new URLs, which a person reviews.
+
+**Blocked on the owner.** Run the upgrade in a terminal, from the worktree, and apply or skip
+each skill:
+
+```bash
+uv run repo-template globals --standards-root . --catalog-only --upgrade \
+  thesysdev/skills@openui assistant-ui/skills@assistant-ui assistant-ui/skills@setup \
+  assistant-ui/skills@elements assistant-ui/skills@primitives assistant-ui/skills@markdown \
+  assistant-ui/skills@runtime assistant-ui/skills@thread-list assistant-ui/skills@tools \
+  assistant-ui/skills@generative-ui assistant-ui/skills@streaming assistant-ui/skills@update
+```
+
+**Next steps, after that.** Drop from the packs any skill that was skipped; describe the
+packs in `docs/skill-packs.md`, `docs/mcp-servers.md` and the `repo-template` skill; changelog
+entry; regenerate the catalog and notices; full checks; pull request. The assistant-ui skills
+are written for its 0.16 line, and their names are generic (`setup`, `tools`, `update`).
+The `assistant-ui-docs` server's tool list was taken from its documentation, not listed from
+the server.
+
 ## Catalog audit: figma, gradio and librechat removed (2027-01-01)
 
 **Objective.** Remove what the owner ticked in the catalog audit of 2027-01-01: the `figma`,
