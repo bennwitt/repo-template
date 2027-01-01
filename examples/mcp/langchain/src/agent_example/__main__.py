@@ -11,6 +11,36 @@ from agent_example.hosts import foundry_host, http_app
 from agent_example.runtime import agent_runtime
 
 
+def configured_model():
+    """Use an explicit Chat Completions endpoint for llama.cpp and vLLM."""
+    model = os.environ["AGENT_MODEL"]
+    if "AGENT_MODEL_BASE_URL" not in os.environ:
+        return init_chat_model(model)
+    from urllib.parse import urlsplit
+
+    from langchain_openai import ChatOpenAI
+
+    base = os.environ["AGENT_MODEL_BASE_URL"].strip().rstrip("/")
+    url = urlsplit(base)
+    if (
+        url.scheme not in {"http", "https"}
+        or not url.hostname
+        or url.username is not None
+        or url.query
+        or url.fragment
+        or not url.path.endswith("/v1")
+    ):
+        raise ValueError("AGENT_MODEL_BASE_URL must be a Chat Completions base ending in /v1")
+    return ChatOpenAI(
+        model=model,
+        base_url=base,
+        api_key=os.environ.get("AGENT_MODEL_API_KEY") or "local",
+        use_responses_api=False,
+        max_retries=0,
+        timeout=60,
+    )
+
+
 async def main():
     parser = argparse.ArgumentParser()
     parser.add_argument(
@@ -20,7 +50,7 @@ async def main():
     parser.add_argument("--bind", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=8088)
     args = parser.parse_args()
-    model = init_chat_model(os.environ["AGENT_MODEL"])
+    model = configured_model()
     async with (
         AsyncSqliteSaver.from_conn_string(
             os.environ.get("CHECKPOINT_DB", "checkpoints.db")

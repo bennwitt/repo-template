@@ -7,6 +7,13 @@ This repository owns the standard used to create and update other repositories.
 `repo-template` is the single maintained source for repository engineering defaults and portable
 AI-development configuration across machines. Domain terms are defined in `GLOSSARY.md`.
 
+## Release selection
+
+Across all projects, tools and packs, consider supported final releases as soon as published.
+This overrides release-age waiting periods in historical plans or imported skill examples.
+Retain compatibility bounds, integrity checks, authorization and the 24-hour maintenance cache.
+The trusted scanner uses its own committed revision date to reproduce its environment.
+
 ## Boundaries
 
 The CLI creates and updates Python/uv repository scaffolding (or, with `--packs-only`, only a
@@ -64,11 +71,17 @@ set up and changes nothing.
 
 ## Agent workflows
 
-Use the `repo-template` skill and CLI to equip this project with relevant packs and individual
-skills. Before substantial implementation, or when the stack or task needs a missing capability,
-read [docs/agents/workflow.md](docs/agents/workflow.md) for discovery, preview, application and
-verification within the user's authorized scope, review scope and workflow setup. Follow this
-repository's temporary-folder and machine-change rules below when exercising the CLI itself.
+This repository's own skills are the committed links in `.claude/skills/`: the global skills,
+and the pack skills that `DEVELOPMENT_SKILLS` in `tests/test_catalog.py` names by the work they
+are for. Read a skill's `SKILL.md` before the work it covers. To add one for work done here
+often, add its name to that set and link it
+(`ln -s ../../.agents/packs/NAME .claude/skills/NAME`). The CLI links pack skills in other
+repositories only: here `.claude/skills/` is committed and `.agents/skills/` is the catalog, so
+Codex sessions in this checkout get the global skills alone.
+
+Before substantial implementation, read [docs/agents/workflow.md](docs/agents/workflow.md) for
+choosing a workflow, review scope and evidence. Follow this repository's temporary-folder and
+machine-change rules below when exercising the CLI itself.
 
 ## Design rules
 
@@ -95,7 +108,9 @@ repository's temporary-folder and machine-change rules below when exercising the
   shows it: `README.md`, `HOW_TO_UPDATE_MACHINE_AND_ITS_REPOS.md`, the `repo-template` skill, and
   `GLOSSARY.md` for a new term.
   Keep the README focused on choosing a task. Put detailed steps in the linked guide.
-- Every skill is recorded and licensed: vendored ones in the lock (and byte-identical to it,
+- Every skill is recorded with its license, or with an explicit record that upstream states
+  none (`"license": "NONE"` and the owner's `noLicense` reason; never a guessed license):
+  vendored ones in the lock (and byte-identical to it,
   except the frontmatter fields an override changes), local ones in
   `.agents/skill-sources.json`. Run `repo-template globals --standards-root .` after catalog
   changes; it records overrides and, once the catalog is clean, regenerates `SKILL_CATALOG.md`

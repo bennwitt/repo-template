@@ -231,7 +231,7 @@ skill's resources, but not siblings or pack MCP servers; choose the pack if thos
 Removing one selection preserves skills still supplied by another selection. Version 0.6.0
 protects these manifests from older CLIs. New repositories also accept `--skill`.
 
-Domain skills (LangChain, Gradio, knowledge graphs, TypeScript) load in repositories selecting
+Domain skills (LangChain, knowledge graphs, TypeScript) load in repositories selecting
 the skill or its pack; `~/.agents/skill-packs.json` defines the packs. Add one when the repository uses
 that framework: `repo-template update <repo> --pack <name>` records it under `skill_packs` and
 links its skills into the repository's `.claude/skills/` (Claude Code) and `.agents/skills/`
@@ -270,16 +270,14 @@ plain-language browser automation. Stagehand is self-hosted, with no Browserbase
 MCP server's model tools need `STAGEHAND_MODEL_BASE_URL` and `STAGEHAND_MODEL` set on the
 machine, and say so when they're missing.
 
-The `figma` pack is for repositories that build from Figma designs. Its `figma` server is
-Figma's remote server, read-only; each person signs in once per client (`/mcp` in Claude Code,
-`codex mcp login figma`), and `FIGMA_TOKEN` can't sign it in. Its skills describe Moore's
-Figma space (Sandbox, Dev, Prod) and design-to-code with Code Connect.
-
 `retrieval` is for search over documents or records (BM25, vectors, hybrid fusion, reranking,
 index choice, evaluation); add `databases` too when it's Postgres with pgvector. `mongodb`
 brings MongoDB's skills and its official server in read-only mode, which reads
-`MDB_MCP_CONNECTION_STRING` from the machine. `librechat` is for a LibreChat deployment or
-code on `@librechat/agents`, as `openwebui` is for Open WebUI. `prompt-optimization` is for
+`MDB_MCP_CONNECTION_STRING` from the machine. `pi` is for running pi
+(`earendil-works/pi`) or building a harness, extension or MCP setup on it; pi reads
+`.agents/skills/` itself, but not `.mcp.json`. `assistant-ui` is for chat interfaces on
+assistant-ui in React, with its docs server; its skill names are upstream's and generic
+(`setup`, `tools`, `update`). `openui` is for generative UI with OpenUI. `prompt-optimization` is for
 measuring or optimizing prompts (promptfoo, DSPy, GEPA) and choosing instant versus
 reasoning models; `agent-patterns` for designing or auditing an agent's architecture;
 `algorithms` for complexity analysis and data-structure choice. `local-inference` now covers
@@ -330,8 +328,8 @@ The `mcp` pack covers Python and TypeScript clients/servers. `mcp-developer` rou
 a requested migration. Inspect application lockfiles first; skill updates do not migrate them.
 
 The standards checkout's `.agents/mcp-development.json` and `examples/mcp/` define validated
-pins and locked compatibility fixtures. `globals --upstream` reports development drift under
-the one-day policy; update fixtures and verify them before accepting a new baseline. Preserve
+pins and locked compatibility fixtures. `globals --upstream` reports development drift immediately.
+Update fixtures and verify them before accepting a new baseline. Preserve
 personal profiles and individual selections during rollout. Use clean worktrees for shared
 updates when active repositories contain user work. Format project-owned files only, avoiding
 installed skill symlinks that point into the machine catalog.
@@ -403,8 +401,7 @@ Vendored skills remain the default. Preview a client-qualified `--plugin CLIENT:
 machine. Reconcile affected repositories through normal `check`/`update` after provider changes.
 `playwright-unsafe` is such a grant for the playwright pack: grant it only on the user's explicit
 request, since its `browser_run_code_unsafe` runs code in the server's process; `update` then
-adds it to that machine's local client config only, never to `.mcp.json`. `figma-write` is the
-figma pack's grant, for Figma's write tools; grant it only on the user's explicit request too.
+adds it to that machine's local client config only, never to `.mcp.json`.
 Keep customized assets and treat unverifiable plugin components as review-required. Use temporary
 homes for fixture validation; native installation on the real machine needs user authorization.
 

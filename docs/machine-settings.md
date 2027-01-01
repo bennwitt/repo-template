@@ -57,14 +57,11 @@ checkout of this repository, name it: `repo-template globals --standards-root .`
 
 The portable settings turn on plugins that need tools on each machine (language servers, the
 Playwright CLI, `az` and `azd`, a GitHub token for the optional GitHub MCP server), and some skills drive
-CLIs. `.agents/machine-tools.json` pins each one once, to its newest final release at least one
-day old (a short supply-chain cooldown); `below` keeps one under a major version the machines
-can't run yet, a `pinException` says why a release inside its cooldown is pinned, and `azd`'s
-entry records each platform's release asset with its SHA-256. The setup script offers each tool
-at its pin, with npm's `--before` set to the end of the newest pin's day so dependencies wait out
-the cooldown too, and installs `azd` only once the download's SHA-256 matches; [section 1.1 of the guide](../HOW_TO_UPDATE_MACHINE_AND_ITS_REPOS.md#11-optional-tools)
-lists them with the macOS and Linux commands. `globals --upstream` reports a newer release past
-the cooldown, and an `azd` asset whose digest on GitHub differs from the recorded one; move a
+CLIs. `.agents/machine-tools.json` pins each tool once. The `below` field limits versions to those
+the machines support. Setup installs exact npm packages with scripts disabled and checks
+the SHA-256 of each `azd` release asset before installation. See the [macOS and Linux
+commands](../HOW_TO_UPDATE_MACHINE_AND_ITS_REPOS.md#11-optional-tools).
+`globals --upstream` immediately reports newer supported releases and changed asset digests. Move a
 pin by editing its `version` and `publishedAt` (and each asset's `sha256`), in the same commit
 as the guide's commands. The Azure CLI is the exception: Homebrew and Microsoft's packages
 install the current release.
@@ -72,6 +69,10 @@ install the current release.
 - `browse`, Stagehand's CLI for the `stagehand` pack, needs Node 22.18 or later. The portable
   settings and the setup script's shell profile block set `BROWSERBASE_TELEMETRY_DISABLED=1` and
   `BROWSE_DISABLE_UPDATE_CHECK=1`, so it sends no telemetry and doesn't look for updates.
+- `pi`, the agent harness CLI for the `pi` pack, needs Node 22.19 or later. Its pin and the
+  version the pack's skills name move together. npm doesn't pin pi's own dependencies; pi's
+  installer does, and the `pi-cli` skill says how to use it. Pi runs the model's commands
+  without asking: sandbox it for unattended work.
 - `typescript-language-server` 6 needs Node 22.22 or later; 5.3 is the newest that runs on Node
   20, which is past its end of life. TypeScript 7 is the native compiler and has no `tsserver`,
   so the language server needs TypeScript 6.
@@ -95,7 +96,7 @@ install the current release.
   `~/.claude/skills/<name>` → `<standards>/.agents/skills/<name>`, and removes links to skills
   that were deleted or moved into a pack;
 - keeps this repository's `.claude/skills/` mirror in step with the catalog (relative links, so
-  they work on every machine);
+  they work on every machine), leaving its links to pack skills as committed;
 - adds `.agents/`, `.claude/`, `.codex/`, `.playwright-cli/` and `.playwright-mcp/` to the
   global ignore file Git reads (`core.excludesFile` when set, in the system or global config or
   one they include, and expanded as Git expands it; else `$XDG_CONFIG_HOME/git/ignore`, else

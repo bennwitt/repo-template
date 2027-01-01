@@ -59,10 +59,16 @@ def http_app(graph, *, authorize_approval=None) -> FastAPI:
 
 
 def foundry_host(graph, *, protocol="responses"):
+    from azure.ai.agentserver.invocations import InvocationAgentServerHost
+    from azure.ai.agentserver.responses import ResponsesAgentServerHost
     from langchain_azure_ai.agents.hosting import InvocationsHostServer, ResponsesHostServer
 
     if protocol == "responses":
-        return ResponsesHostServer(graph)
+        return ResponsesHostServer(
+            graph, app=ResponsesAgentServerHost(configure_observability=None)
+        )
     if protocol == "invocations":
-        return InvocationsHostServer(graph)
+        return InvocationsHostServer(
+            graph, app=InvocationAgentServerHost(configure_observability=None)
+        )
     raise ValueError("protocol must be responses or invocations")

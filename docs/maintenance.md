@@ -15,8 +15,9 @@ repo-template globals --upgrade --auto --catalog-only --json --standards-root .
 ```
 
 Freshness means time since successful inspection, not the age of an upstream commit. The default
-is 24 hours. Executable releases have a separate one-day cooldown. Yanked/deprecated releases are
-excluded; reviewed pin exceptions still require a reason. Source inspection failures are isolated
+is 24 hours. Tools, MCP servers and development dependencies are eligible at publication.
+Keep final, supported versions only. Reject future dates and yanked or deprecated releases.
+Legacy `pinException` metadata grants no special treatment. Source inspection failures are isolated
 and return exit 3 after remaining sources have been evaluated. Review-needed content remains
 installed at its previous usable revision.
 

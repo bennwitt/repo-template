@@ -138,7 +138,7 @@ def test_dropping_a_pack_removes_only_its_links(tmp_path: Path) -> None:
 
 
 def test_a_skill_shared_by_two_packs_stays_when_one_is_dropped(tmp_path: Path) -> None:
-    """frontend-design serves gradio, react and openwebui."""
+    """frontend-design serves react, ux and openwebui."""
     agents = _catalog(tmp_path / "standards")
     packs = json.loads((agents / "skill-packs.json").read_text())
     packs["ui"] = {"description": "UI", "skills": ["lc-two"]}

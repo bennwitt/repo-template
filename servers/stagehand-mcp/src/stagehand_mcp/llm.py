@@ -107,7 +107,7 @@ def parse_response(params: Any, payload: dict[str, Any]) -> Any:
     """The Stagehand result for a Chat Completions response."""
     choice = (payload.get("choices") or [None])[0]
     if not isinstance(choice, dict) or not isinstance(choice.get("message"), dict):
-        raise ValueError(f"the model endpoint answered without a message: {str(payload)[:300]}")
+        raise ValueError("the model endpoint answered without a message")
     text = _text(choice["message"])
     result: dict[str, Any] = {"role": "assistant", "content": {"type": "text", "text": text}}
     if isinstance(choice.get("finish_reason"), str):
@@ -124,8 +124,7 @@ def parse_response(params: Any, payload: dict[str, Any]) -> Any:
         data = json.loads(fenced.group(1) if fenced else raw)
     except json.JSONDecodeError:
         raise ValueError(
-            f"the model returned no JSON for {form.name!r} (does it support JSON-schema "
-            f"output?): {text[:300]!r}"
+            f"the model returned no JSON for {form.name!r} (does it support JSON-schema output?)"
         ) from None
     return LLMStructuredGenerateResult.model_validate(
         {**result, "output_format": "json_schema", "structured_content": data}
@@ -143,11 +142,14 @@ def generator(endpoint: Endpoint, client: httpx.AsyncClient) -> Callable[[Any], 
             headers=headers,
             timeout=endpoint.timeout,
         )
-        if response.is_error:
-            raise RuntimeError(
-                f"the model endpoint {endpoint.url} answered {response.status_code}: "
-                f"{response.text[:300]}"
-            )
-        return parse_response(params, response.json())
+        if not response.is_success:
+            raise RuntimeError(f"the model endpoint answered {response.status_code}")
+        try:
+            payload = response.json()
+        except ValueError:
+            raise ValueError("the model endpoint did not return JSON") from None
+        if not isinstance(payload, dict):
+            raise ValueError("expected a Chat Completions response object")
+        return parse_response(params, payload)
 
     return generate

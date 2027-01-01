@@ -3,8 +3,7 @@
 One definition per server, rendered for each client: Claude Code expands `${NAME:-default}` in
 its config, so a machine can override a default by exporting the variable; Codex expands
 nothing and passes servers a filtered environment, so it gets literal values. Pinned npx servers
-run with `npm_config_before` at their pin's date and a cache of their own, so the cooldown holds
-for their dependencies on a first install too. Servers are read-only with no embedded secrets.
+use a separate cache. Servers are read-only with no embedded secrets.
 GitHub alone may reference a machine-owned bearer-token variable at its fixed read-only endpoint.
 """
 
@@ -16,11 +15,9 @@ import re
 import urllib.parse
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
-from datetime import UTC, datetime, timedelta
+from datetime import datetime
 from pathlib import Path
 from typing import Any, Literal
-
-from repo_template.release_policy import COOLDOWN
 
 MCP_SERVERS_NAME = "mcp-servers.json"
 SERVER_NAME = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")  # a TOML bare key and a Claude name too
@@ -156,21 +153,14 @@ def _pin(path: Path, name: str, raw: Any) -> Pin | None:
     return Pin(raw["registry"], raw["package"], raw["version"], raw["publishedAt"], exception)
 
 
-def cooldown_problem(server: Server, now: datetime) -> str | None:
-    """Why a server's pin can't be used yet: published in the future, or less than COOLDOWN
-    old without a pinException saying why."""
+def publication_problem(server: Server, now: datetime) -> str | None:
+    """Reject future timestamps, including on pins with legacy exceptions."""
     pin = server.pin
     if pin is None:
         return None
     published = datetime.fromisoformat(pin.published_at.replace("Z", "+00:00"))
     if published > now:
         return f"MCP server {server.name}: its pin's publishedAt is in the future"
-    if now - published < COOLDOWN and not pin.exception:
-        return (
-            f"MCP server {server.name}: {pin.package}@{pin.version} is less than "
-            f"{COOLDOWN.days} day old; pin an older release, or give the pin a pinException "
-            f"saying why"
-        )
     return None
 
 
@@ -178,7 +168,7 @@ def usable(servers: Mapping[str, Server], now: datetime, errors: list[str]) -> d
     """The servers whose pins may run now; each one held back is reported in errors."""
     kept = {}
     for name, server in servers.items():
-        problem = cooldown_problem(server, now)
+        problem = publication_problem(server, now)
         if problem:
             errors.append(f"{problem}; not installed")
         else:
@@ -530,22 +520,12 @@ def _args(server: Server, cache: str) -> list[str]:
     for flag, values in server.pack_args.items():
         for value in values:
             args += [flag, value]
-    if server.command == "uvx" and server.pin and "--exclude-newer" not in args:
-        args[:0] = ["--exclude-newer", _cutoff(server.pin)]
     return args
-
-
-def _cutoff(pin: Pin) -> str:
-    """The end of the day the pin was published (UTC): what a cooldown lets in alongside it."""
-    published = datetime.fromisoformat(pin.published_at.replace("Z", "+00:00")).astimezone(UTC)
-    day = (published + timedelta(days=1)).date()
-    return f"{day.isoformat()}T00:00:00Z"
 
 
 def _env(server: Server, cache: str) -> dict[str, str]:
     env = dict(server.env)
     if server.command == "npx" and server.pin:
-        env.setdefault("npm_config_before", _cutoff(server.pin))
         env.setdefault("npm_config_cache", f"{cache}/npm")
     return env
 
@@ -553,7 +533,7 @@ def _env(server: Server, cache: str) -> dict[str, str]:
 def claude_entry(server: Server, cache: str) -> dict[str, Any]:
     """A Claude Code mcpServers entry, in the normalized form `claude mcp add-json` stores.
     Each env default is a `${NAME:-default}`, so a machine can override it by exporting NAME;
-    the npm cooldown settings repo-template adds are literal."""
+    the npm cache path repo-template adds is literal."""
     if server.url is not None:
         remote: dict[str, Any] = {"type": "http", "url": server.url}
         if server.bearer_token_env:

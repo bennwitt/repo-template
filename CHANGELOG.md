@@ -2,6 +2,55 @@
 
 ## Unreleased
 
+- **README rewritten for the current tool.** It now opens with what repo-template gives you,
+  a three-step quick start (`setup-machine.sh`, the four ways a repository takes part,
+  selecting packs), the packs by area, and how each assistant (Claude Code, Codex, GitHub
+  Copilot, pi) gets its skills. The design-review example and the guide tables stay.
+- **A source that states no license can be vendored, recorded as such.** Until now
+  `globals --check` refused any source without an SPDX license and pinned license text. A
+  source record may now say `"license": "NONE"` with `"noLicense"`, a sentence saying who
+  decided to vendor it anyway and why, and no `licenseFiles`. The catalog and
+  `THIRD_PARTY_NOTICES.md` show "none stated upstream" with that sentence.
+  `globals --upstream` reports a license file that appears in such a source later, and a
+  refresh stops until the real license is recorded. Adding a skill from a new source with no
+  detectable license is still refused until the record is written by hand.
+- **Removed: the `figma`, `gradio` and `librechat` packs.** A catalog audit found them no
+  longer wanted. Their skills are gone (`figma-implement-design`, `figma-workspace`, `gradio`,
+  `hf-gradio`, `librechat`, `librechat-agents`, `librechat-docs`), and so are the pack MCP
+  servers `figma`, `figma-write` and `gradio-docs`. `frontend-design` stays in `react`, `ux`
+  and `openwebui`. The portable settings drop the Figma rules: the denied write tools on
+  `figma`, the ask-first rules for `figma-write` and for Figma's own plugin, and the denied
+  Weave tools. A machine that connects Figma by hand now sets its own rules. A repository
+  that selected one of these packs gets an error from `check` and `update` naming it, with
+  its links left in place; run `repo-template update . --remove-pack NAME` there, which
+  removes the links and the pack's MCP entries.
+- **Pi pack.** New opt-in `pi` pack for repositories that build on pi, the minimal agent
+  harness (`earendil-works/pi`): `pi-cli` (install, models including local OpenAI-compatible
+  endpoints, print, JSON and RPC modes, project trust, sandboxing), `pi-sdk` (a harness on
+  `createAgentSession`, RPC, `pi-agent-core` or `pi-ai`), `pi-extensions` (tools, gates,
+  packages) and `pi-mcp` (MCP servers in pi). They are written here from pi's documentation
+  at v1.12.0 and recorded as derived from it, so `globals --upstream` reports when those pages
+  change. The pack has no MCP server: pi publishes none, and it reads its own `mcp.json`
+  files, not `.mcp.json`; `pi-mcp` shows how to carry an entry over.
+  `setup-machine.sh` offers the pi CLI (`@earendil-works/pi-coding-agent` 1.12.0) with the
+  other optional tools; like them it asks first and defaults to no, and `--check` reports it.
+
+- **Development skills in the standards checkout.** Claude Code sessions opened in the
+  standards repository now load fifteen pack skills for its own work beside the five global
+  ones: `skill-scanner`, `skill-evaluation`, `writing-for-agents`, `supply-chain-risk-auditor`,
+  `github-actions-hardening`, `source-driven-development`, `uv`, `ruff`, `cli-developer`,
+  `property-based-testing`, `mcp-developer`, `mcp-servers`, `fastmcp-server`, `domain-modeling`
+  and `deprecation-and-migration`. They are committed relative links in `.claude/skills/`;
+  they stay pack skills, so no other repository and no machine's global set changes.
+
+- Upgrade self-hosted Stagehand to 4.5.0, FastMCP to 4.2.11, Python MCP to 2.4.1 and the
+  TypeScript SDK to 2.6.0. Refresh Inspector, LangChain, LangGraph and SQLite locks. Add
+  explicit llama.cpp and vLLM routing and keep the legacy adapter on MCP 1.30.0.
+
+- Report new supported final releases immediately for machine tools, MCP servers and development
+  dependencies. Remove publication cutoffs from setup, generated clients and the Stagehand
+  lock. Keep the 24-hour maintenance cache, exact pins, checksums and authorization checks.
+
 - **Commit messages and pull requests written from the change.** The GitHub baseline adds
   three scripts. `.githooks/prepare-commit-msg`: a `git commit` with no message opens the
   editor on a draft that `claude -p`, given the staged diff and no tools, wrote; edit it, or
@@ -82,6 +131,16 @@
   `feature-forge`, `fullstack-guardian`, `grilling`, `handoff`, `hf-mem`, `playwright-trace`,
   `prompt-engineer`, `prototype`, `rag-architect`, `retro`, `sql-pro`, `sre-engineer`, `the-fool`,
   `to-tickets`, `wayfinder`.
+- **assistant-ui and OpenUI packs.** Two opt-in packs, vendored from the projects' own skill
+  repositories. `assistant-ui` (from `assistant-ui/skills`, MIT) holds `assistant-ui`,
+  `setup`, `elements`, `primitives`, `markdown`, `runtime`, `thread-list`, `tools`,
+  `generative-ui`, `streaming` and `update`, written for assistant-ui's 0.16 line, and brings
+  the pack server `assistant-ui-docs` (its hosted docs and templates, with `preview_template`
+  denied). The skill names are upstream's and generic. `openui` (from `thesysdev/skills`)
+  holds the `openui` skill; that repository states no license and is recorded so, on the
+  owner's decision. OpenUI publishes no MCP server.
+- Skills added from upstream: `assistant-ui`, `elements`, `generative-ui`, `markdown`, `openui`,
+  `primitives`, `runtime`, `setup`, `streaming`, `thread-list`, `tools`, `update`.
 
 ## 0.9.0 - 2026-12-10
 

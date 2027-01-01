@@ -144,9 +144,9 @@ nothing anyone else sees changes. Its manifest, ignore entries and MCP servers s
 person's machine (`.git/`, Claude Code's local scope).
 _Avoid_: private adoption, local adoption
 
-**Cooldown**:
-The one day a package release must be public before repo-template pins it (MCP servers, tools).
-Upstream skill revisions don't wait; they are reviewed and scanned instead.
+**Release eligibility**:
+Published, supported final releases are eligible immediately. A successful maintenance check
+stays fresh for 24 hours independently of publication dates.
 
 **MCP catalog**:
 `.agents/mcp-servers.json`: each MCP server once, with what it runs, its pin, its denied tools
@@ -166,8 +166,8 @@ once (npm by version, a GitHub release by version and each platform's asset SHA-
 _Avoid_: machine tools list, tool versions file
 
 **Re-pin**:
-`globals --upgrade mcp:<name>`: moving an MCP server's pin to its newest final release past the
-cooldown, its args, version and `publishedAt` together.
+`globals --upgrade mcp:<name>`: moving an MCP server's pin to its newest final release with
+its args, version and `publishedAt` together.
 
 **Kept entry**:
 An MCP entry repo-template would manage but leaves alone, because it was changed or removed by
@@ -208,8 +208,13 @@ repository-specific configuration is needed. It belongs to the project after cre
 _Avoid_: universal router, installer
 
 **Skill mirror**:
-`.claude/skills/` in the standards repository: one relative link per global skill (pack skills
-aren't mirrored).
+`.claude/skills/` in the standards repository: one relative link per global skill and per
+development skill. Other pack skills aren't mirrored.
+
+**Development skill**:
+A pack skill the standards repository uses for its own work, such as vetting a skill or
+auditing a pin. It stays a pack skill everywhere else.
+_Avoid_: global skill, selected skill
 
 **Receipt policy**:
 `.ai/receipt-policy.json`: whether a repository records skill receipts, and where.
@@ -247,5 +252,5 @@ for floating executable dependencies.
 **Machine capability grant**:
 Explicit machine-local authorization to configure an optional write-capable MCP integration.
 It stores integration names and evidence, never credentials or client approval/trust settings.
-For an optional pack server (`playwright-unsafe`, `figma-write`), the grant lets `update` add
+For an optional pack server (`playwright-unsafe`), the grant lets `update` add
 it to that machine's own client config in repositories with the pack, never to committed files.

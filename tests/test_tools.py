@@ -165,10 +165,8 @@ def test_a_github_tool_is_checked_and_its_digests_compared(tmp_path: Path) -> No
 
     check_machine_tools(tools, FakeRegistry({}), releases, NOW, report)
 
-    assert report.changed == []  # 1.1.0 is still in its cooldown
-    assert report.notes == [
-        "tool: github o/tool 1.1.0 is in its cooldown until 2026-10-15T00:00:00Z"
-    ]
+    assert report.changed[0].startswith("tool: github o/tool 1.1.0 is newer")
+    assert report.notes == []
     assert len(report.review) == 1 and "has sha256 " + "b" * 64 in report.review[0]
 
 
@@ -189,10 +187,8 @@ def test_a_pin_older_than_the_recent_releases_is_found_by_its_tag(tmp_path: Path
     ]
 
 
-@pytest.mark.parametrize(("age", "review"), [(0.5, False), (30, True)])
-def test_a_pin_exception_lets_a_young_release_through_until_it_is_old_enough(
-    tmp_path: Path, age: int, review: bool
-) -> None:
+@pytest.mark.parametrize("age", [0.5, 30])
+def test_legacy_exception_is_inert(tmp_path: Path, age: float) -> None:
     entry = _npm(publishedAt=_stamp(NOW - age * DAY), pinException="a security fix")
     tools = load_machine_tools(_write(tmp_path, {"lsp": entry}))
     report = Report()
@@ -201,6 +197,4 @@ def test_a_pin_exception_lets_a_young_release_through_until_it_is_old_enough(
         tools, FakeRegistry({"1.0.0": NOW - age * DAY}), FakeReleases([]), NOW, report
     )
 
-    assert report.review == (
-        ["lsp: npm lsp@1.0.0 is past its cooldown; its pinException can go"] if review else []
-    )
+    assert report.review == []
