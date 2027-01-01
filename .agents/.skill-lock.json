@@ -169,10 +169,10 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/mattpocock/skills.git",
       "skillPath": "skills/engineering/wayfinder/SKILL.md",
-      "skillFolderHash": "1ff04a2f61432554ac7cac676c0b01e682474dd6",
+      "skillFolderHash": "d1a09107256c675ba10ad0947ca14f348e68accd",
       "pluginName": "mattpocock-skills",
       "installedAt": "2026-09-16T00:35:37.635Z",
-      "updatedAt": "2026-12-17T05:57:06.606Z"
+      "updatedAt": "2027-01-01T23:45:34.885Z"
     },
     "wizard": {
       "source": "mattpocock/skills",
@@ -581,7 +581,7 @@
       "skillPath": "packages/playwright-core/src/tools/skills/playwright-trace/SKILL.md",
       "skillFolderHash": "37865b9d6be8bea4176b1a14d81e0a029e4aaa33",
       "installedAt": "2026-10-14T06:25:01.108Z",
-      "updatedAt": "2026-12-17T05:50:20.203Z"
+      "updatedAt": "2027-01-01T23:52:43.919Z"
     },
     "frontend-design": {
       "source": "anthropics/skills",

@@ -1753,13 +1753,13 @@
       "tree": "bb8e2966cf79803f5c4e7011be2cd76c5cb74236"
     },
     "playwright-trace": {
-      "commit": "3c14ce782706e0a5c474a7034e5eafbd4fe0b7a4",
+      "commit": "4222ebe7f99e30789ee65f29b14ac9f29f7ff9bd",
       "tree": "37865b9d6be8bea4176b1a14d81e0a029e4aaa33",
-      "last_synced_at": "2026-12-17T05:50:20.203Z",
-      "last_validated_at": "2026-12-17T05:50:20.203Z",
-      "validation_ref": "3c14ce782706e0a5c474a7034e5eafbd4fe0b7a4",
+      "last_synced_at": "2027-01-01T23:52:43.919Z",
+      "last_validated_at": "2027-01-01T23:52:43.919Z",
+      "validation_ref": "4222ebe7f99e30789ee65f29b14ac9f29f7ff9bd",
       "validation_scope": "integrity-and-skill-scan",
-      "ref": "v1.66.0"
+      "ref": "v1.66.1"
     },
     "ponytail": {
       "commit": "09c434ab73ca43761c5d8b0c5d341926c2fba710",
@@ -2078,11 +2078,11 @@
       "tree": "c8b050e6b8c711be1a9008ceacb2126914f0763e"
     },
     "wayfinder": {
-      "commit": "0cf239c83ccd814b53e8d526dd7bef0e9a49aca3",
-      "tree": "1ff04a2f61432554ac7cac676c0b01e682474dd6",
-      "last_synced_at": "2026-12-17T05:57:06.606Z",
-      "last_validated_at": "2026-12-17T05:57:06.606Z",
-      "validation_ref": "0cf239c83ccd814b53e8d526dd7bef0e9a49aca3",
+      "commit": "558baad362af1352fb24c7998d758ba15ed8d581",
+      "tree": "d1a09107256c675ba10ad0947ca14f348e68accd",
+      "last_synced_at": "2027-01-01T23:45:34.885Z",
+      "last_validated_at": "2027-01-01T23:45:34.885Z",
+      "validation_ref": "558baad362af1352fb24c7998d758ba15ed8d581",
       "validation_scope": "integrity-and-skill-scan"
     },
     "wizard": {
