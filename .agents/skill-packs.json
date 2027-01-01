@@ -359,6 +359,15 @@
       "performance-optimization"
     ]
   },
+  "pi": {
+    "description": "Pi, the minimal agent harness (earendil-works/pi): running and scripting the CLI, building a harness on its SDK, RPC mode or agent core, extensions and packages, and MCP servers.",
+    "skills": [
+      "pi-cli",
+      "pi-sdk",
+      "pi-extensions",
+      "pi-mcp"
+    ]
+  },
   "planning": {
     "description": "Planning before code: grilling a plan, research, specs, tickets, triage and a domain glossary, with the tracker setup those workflows read.",
     "skills": [

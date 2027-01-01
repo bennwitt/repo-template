@@ -836,6 +836,76 @@
         ]
       }
     },
+    "pi-cli": {
+      "license": "MIT",
+      "derivedFrom": {
+        "license": "MIT",
+        "copyright": "Copyright (c) 2026 Earendil Inc.",
+        "licenseFiles": {
+          "LICENSE": "84a048b9045e3c033b64f816af23a8cfde001e06"
+        },
+        "source": "earendil-works/pi",
+        "path": "packages/coding-agent/docs/cli.md",
+        "commit": "145f6b3a1f9239e82e587ad60a17290227ae1b55",
+        "additionalPaths": [
+          "packages/coding-agent/docs/cli-integration.md",
+          "packages/coding-agent/docs/models.md",
+          "packages/coding-agent/docs/models-configuration.md",
+          "packages/coding-agent/docs/security.md"
+        ]
+      }
+    },
+    "pi-extensions": {
+      "license": "MIT",
+      "derivedFrom": {
+        "license": "MIT",
+        "copyright": "Copyright (c) 2026 Earendil Inc.",
+        "licenseFiles": {
+          "LICENSE": "84a048b9045e3c033b64f816af23a8cfde001e06"
+        },
+        "source": "earendil-works/pi",
+        "path": "packages/coding-agent/docs/extensions.md",
+        "commit": "145f6b3a1f9239e82e587ad60a17290227ae1b55",
+        "additionalPaths": [
+          "packages/coding-agent/docs/packages.md",
+          "packages/coding-agent/docs/skills.md"
+        ]
+      }
+    },
+    "pi-mcp": {
+      "license": "MIT",
+      "derivedFrom": {
+        "license": "MIT",
+        "copyright": "Copyright (c) 2026 Earendil Inc.",
+        "licenseFiles": {
+          "LICENSE": "84a048b9045e3c033b64f816af23a8cfde001e06"
+        },
+        "source": "earendil-works/pi",
+        "path": "packages/coding-agent/docs/mcp.md",
+        "commit": "145f6b3a1f9239e82e587ad60a17290227ae1b55",
+        "additionalPaths": [
+          "packages/mcp/README.md"
+        ]
+      }
+    },
+    "pi-sdk": {
+      "license": "MIT",
+      "derivedFrom": {
+        "license": "MIT",
+        "copyright": "Copyright (c) 2026 Earendil Inc.",
+        "licenseFiles": {
+          "LICENSE": "84a048b9045e3c033b64f816af23a8cfde001e06"
+        },
+        "source": "earendil-works/pi",
+        "path": "packages/coding-agent/docs/sdk.md",
+        "commit": "145f6b3a1f9239e82e587ad60a17290227ae1b55",
+        "additionalPaths": [
+          "packages/coding-agent/docs/rpc.md",
+          "packages/coding-agent/docs/rpc-commands.md",
+          "packages/agent/README.md"
+        ]
+      }
+    },
     "python-mcp-server-generator": {
       "license": "MIT",
       "derivedFrom": {

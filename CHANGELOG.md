@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+- **Pi pack.** New opt-in `pi` pack for repositories that build on pi, the minimal agent
+  harness (`earendil-works/pi`): `pi-cli` (install, models including local OpenAI-compatible
+  endpoints, print, JSON and RPC modes, project trust, sandboxing), `pi-sdk` (a harness on
+  `createAgentSession`, RPC, `pi-agent-core` or `pi-ai`), `pi-extensions` (tools, gates,
+  packages) and `pi-mcp` (MCP servers in pi). They are written here from pi's documentation
+  at v1.12.0 and recorded as derived from it, so `globals --upstream` reports when those pages
+  change. The pack has no MCP server: pi publishes none, and it reads its own `mcp.json`
+  files, not `.mcp.json`; `pi-mcp` shows how to carry an entry over.
+  `setup-machine.sh` offers the pi CLI (`@earendil-works/pi-coding-agent` 1.12.0) with the
+  other optional tools; like them it asks first and defaults to no, and `--check` reports it.
+
 - **Development skills in the standards checkout.** Claude Code sessions opened in the
   standards repository now load fifteen pack skills for its own work beside the five global
   ones: `skill-scanner`, `skill-evaluation`, `writing-for-agents`, `supply-chain-risk-auditor`,
