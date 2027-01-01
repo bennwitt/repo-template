@@ -1,6 +1,5 @@
-"""Shared release-age policy for reporting, validation and installation."""
+"""Default lifetime of a successful maintenance check."""
 
 from datetime import timedelta
 
-COOLDOWN = timedelta(days=1)
 FRESHNESS = timedelta(hours=24)

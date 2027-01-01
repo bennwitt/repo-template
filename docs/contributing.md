@@ -38,6 +38,13 @@ dependency) on it.
   `tests/test_baseline_sync.py` fails until this repository's manifest records the new version.
 - `GLOSSARY.md` defines the domain terms used here, such as standards repository, project
   baseline, managed file, seed file, portable global, machine state and skill receipt.
+- Claude Code sessions here load the skills linked in `.claude/skills/`: the global skills, which
+  `globals` links, and fifteen pack skills for this repository's own work (vetting and writing
+  skills, pins and workflows, the CLI, the MCP fixtures, the glossary, retiring a default).
+  `DEVELOPMENT_SKILLS` in `tests/test_catalog.py` names them, and the links are committed and
+  relative (`../../.agents/packs/NAME`), so every checkout uses its own copy of a skill.
+  `repo-template update . --skill NAME` can't make them: it links only where Git ignores the
+  link, and never into the catalog. To add or drop one, change the set and the link together.
 
 ## Add, update, or remove a skill
 
@@ -58,7 +65,13 @@ Every skill in `.agents/skills/` and `.agents/packs/` is recorded in one of two 
 
 `.agents/skill-sources.json` also holds each source repository's license (an SPDX id), its
 copyright line as stated upstream, and its license files, copied into `.agents/licenses/` and
-pinned to their upstream blob SHAs (`"licenseFiles": {"LICENSE": "<blob sha>"}`). It lists the
+pinned to their upstream blob SHAs (`"licenseFiles": {"LICENSE": "<blob sha>"}`). A source
+that states no license at all is recorded as exactly that, never as a guessed one:
+`"license": "NONE"` with `"noLicense"`, a sentence saying who decided to vendor it anyway and
+why, and no `licenseFiles`. The catalog and the notices then show "none stated upstream" with
+that sentence, and `globals --upstream` reports a license file that appears there later, which
+also stops a refresh until the real license is recorded. Vendoring such a skill copies work
+nobody has licensed into this repository: that is the owner's decision to make, per source. It lists the
 skills deliberately not vendored (`ignored`, with why) and the skills reviewed and allowed to run
 commands when they load (`allowCommands`; Claude Code runs `!`-prefixed inline code and
 ```` ```! ```` blocks in a SKILL.md as it loads). From all of this, `repo-template globals`
@@ -135,11 +148,9 @@ a manual comparison and merge that preserves local corrections. Adopted source p
 reported as new skills, and `--upgrade` does not overwrite local adaptations.
 
 It also checks each MCP server's pin (`.agents/mcp-servers.json`) against npm or PyPI. A newer
-final release at least one day old is reported as a change; a younger one is a note with the day
-its cooldown ends. Pre-releases, and releases yanked or deprecated, are never offered. A pin
-younger than one day needs a `pinException` giving the reason, and `--upstream` says when it no
-longer does. `globals --upgrade mcp:<name>` (or the bare name, when no vendored skill has it)
-re-pins a server to its newest final release past the cooldown: the version in its args, its
+published final release is reported immediately. Pre-releases, yanked versions and deprecated
+packages are excluded. `globals --upgrade mcp:<name>` (or the bare name, when no vendored skill has it)
+re-pins a server to its newest final release. The version in its args, its
 `version` and `publishedAt` move together and a `pinException` goes, after it shows the change
 and asks (`--no-input` applies it: you named it). It notes the server in `CHANGELOG.md`, and names any
 catalog file still holding the old version (a skill from the same package) for you to update.

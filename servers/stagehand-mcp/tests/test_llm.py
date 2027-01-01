@@ -98,9 +98,10 @@ def test_the_answer_becomes_structured_content(text: str) -> None:
     assert (result.usage.input_tokens, result.usage.total_tokens) == (7, 10)
 
 
-def test_an_answer_that_isnt_json_says_what_the_model_returned() -> None:
-    with pytest.raises(ValueError, match=r"no JSON for 'Extraction v2'.*'about four dollars'"):
+def test_invalid_output_is_not_echoed_to_the_client() -> None:
+    with pytest.raises(ValueError, match="no JSON for 'Extraction v2'") as exc:
         parse_response(_structured(), _answer("about four dollars"))
+    assert "about four dollars" not in str(exc.value)
 
 
 def test_a_text_generation_returns_text() -> None:
@@ -130,6 +131,7 @@ async def test_the_callback_posts_with_the_machines_key_and_reports_errors() -> 
         assert requests[0].headers["authorization"] == "Bearer local-key"
 
         missing = Endpoint("http://models.internal/v1", "missing")
-        with pytest.raises(RuntimeError, match="answered 404: model not found"):
+        with pytest.raises(RuntimeError, match="answered 404") as exc:
             await generator(missing, client)(_structured())
+        assert "model not found" not in str(exc.value)
         assert "authorization" not in requests[1].headers

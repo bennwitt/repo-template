@@ -196,7 +196,6 @@ def test_rendering_differs_by_client_as_each_expands(tmp_path: Path) -> None:
     assert claude["args"] == ["-y", "@x/mcp@1.0.0", "--out", f"{CACHE}/x"]
     assert claude["env"] == {
         "TELEMETRY": "${TELEMETRY:-false}",
-        "npm_config_before": "2026-09-02T00:00:00Z",  # the cooldown, for first installs too
         "npm_config_cache": f"{CACHE}/npm",
     }
     assert codex["env"]["TELEMETRY"] == "false"
@@ -230,7 +229,6 @@ def test_pack_args_are_the_sorted_union_over_the_packs(tmp_path: Path) -> None:
     )
 
     assert rendered["args"] == [
-        "--exclude-newer", "2026-09-02T00:00:00Z",
         "--from", "msmcp-azure==1", "azmcp", "--read-only",
         "--namespace", "foundry", "--namespace", "storage",
     ]  # fmt: skip
@@ -1096,15 +1094,15 @@ def test_a_transport_of_stdio_is_fine(tmp_path: Path) -> None:
     assert "stdio" in load_mcp_servers(_agents(tmp_path, {"az": server}))["az"].args
 
 
-def test_a_young_pin_is_held_back_from_both_syncs(tmp_path: Path) -> None:
+def test_a_future_pin_is_held_back_from_both_syncs(tmp_path: Path) -> None:
     """The catalog check reports it; the syncs don't install it meanwhile."""
     from datetime import UTC, datetime, timedelta
 
     from repo_template.mcp import usable
 
-    recent = (datetime.now(UTC) - timedelta(hours=12)).strftime("%Y-%m-%dT%H:%M:%SZ")
-    young = {**NPX, "pin": {**NPX["pin"], "publishedAt": recent}}
-    servers = load_mcp_servers(_agents(tmp_path / "c", {"x": young, "docs": URL}))
+    later = (datetime.now(UTC) + timedelta(hours=12)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    future = {**NPX, "pin": {**NPX["pin"], "publishedAt": later}}
+    servers = load_mcp_servers(_agents(tmp_path / "c", {"x": future, "docs": URL}))
     errors: list[str] = []
 
     kept = usable(servers, datetime.now(UTC), errors)
@@ -1112,10 +1110,10 @@ def test_a_young_pin_is_held_back_from_both_syncs(tmp_path: Path) -> None:
     assert list(kept) == ["docs"] and len(errors) == 1 and "not installed" in errors[0]
     root, catalog = _repository(tmp_path)
     catalog_servers = json.loads((catalog / "mcp-servers.json").read_text())
-    catalog_servers["servers"]["docs"] = {**young, "scope": "pack"}
+    catalog_servers["servers"]["docs"] = {**future, "scope": "pack"}
     (catalog / "mcp-servers.json").write_text(json.dumps(catalog_servers))
     result = _update(root, catalog, packs=["lc"])
-    assert any("less than 1 day old" in error for error in result.errors)
+    assert any("publishedAt is in the future" in error for error in result.errors)
     project = root / ".mcp.json"
     assert not project.exists() or "docs" not in json.loads(project.read_text())["mcpServers"]
 
@@ -1127,22 +1125,22 @@ def test_a_pack_with_an_unknown_key_is_refused(tmp_path: Path) -> None:
         pack_servers(agents, load_mcp_servers(agents))
 
 
-def test_the_cutoff_is_the_next_utc_midnight_whatever_the_offset(tmp_path: Path) -> None:
+def test_an_offset_timestamp_does_not_restrict_npm(tmp_path: Path) -> None:
     pin = {**NPX["pin"], "publishedAt": "2026-09-01T20:00:00-05:00"}  # 01:00 UTC on the 2nd
     server = load_mcp_servers(_agents(tmp_path, {"x": {**NPX, "pin": pin}}))["x"]
 
-    assert claude_entry(server, CACHE)["env"]["npm_config_before"] == "2026-09-03T00:00:00Z"
+    assert "npm_config_before" not in claude_entry(server, CACHE)["env"]
 
 
 @pytest.mark.parametrize(
     ("change", "problem"),
     [
         ({"publishedAt": "2099-01-01T00:00:00Z"}, "publishedAt is in the future"),
-        ({"publishedAt": "{recent}"}, "is less than 1 day old"),
+        ({"publishedAt": "{recent}"}, None),
         ({"publishedAt": "{recent}", "pinException": "fixes the crash on Node 20"}, None),
     ],
 )
-def test_the_catalog_check_holds_pins_to_the_cooldown(
+def test_the_catalog_only_rejects_future_dates(
     tmp_path: Path, change: dict[str, str], problem: str | None
 ) -> None:
     from datetime import UTC, datetime, timedelta

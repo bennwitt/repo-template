@@ -2,7 +2,7 @@
 name = "repo-template-mcp-example"
 version = "0.1.0"
 requires-python = ">=3.12"
-dependencies = ["mcp==2.3.0", "fastmcp==4.1.4", "fastapi==0.142.4"]
+dependencies = ["mcp==2.4.1", "fastmcp==4.2.11", "fastapi==0.142.4"]
 
 [dependency-groups]
 dev = ["pytest==9.1.1", "pytest-asyncio==1.4.0"]

@@ -201,3 +201,28 @@ async def test_an_observed_action_replays_without_a_model_call(site: str) -> Non
 
     assert acted.data["success"] is True and "RootWebArea: Clicked" in tree
     assert _Site.calls == []
+
+
+@pytest.mark.skipif(os.getenv("MCP_LIVE_MODEL") != "1", reason="requires a local inference server")
+async def test_local_model_extracts_a_price_from_a_fresh_browser(site: str) -> None:
+    """Run once per llama.cpp or vLLM endpoint. Never attach to a personal session."""
+    endpoint = Settings.from_env(os.environ).endpoint
+    assert endpoint is not None, "set STAGEHAND_MODEL_BASE_URL and STAGEHAND_MODEL"
+    settings = Settings(endpoint=endpoint, chrome_path=CHROME, allowed_domains=("127.0.0.1",))
+    async with Client(build(settings)) as client:
+        await client.call_tool("navigate", {"url": f"{site}/"})
+        result = await client.call_tool(
+            "extract",
+            {
+                "instruction": "Extract the numeric price shown on the page.",
+                "schema": {
+                    "type": "object",
+                    "properties": {"price": {"type": "number"}},
+                    "required": ["price"],
+                    "additionalProperties": False,
+                },
+            },
+        )
+        assert result.data == {"price": 4.5}
+        assert (await client.call_tool("close", {})).data == "closed"
+    assert not _Site.calls

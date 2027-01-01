@@ -87,6 +87,27 @@ def test_repository_mirror_uses_portable_relative_links(tmp_path: Path) -> None:
     assert link.resolve() == (standards / ".agents/skills/example").resolve()
 
 
+def test_repository_mirror_keeps_a_committed_link_to_a_pack_skill(tmp_path: Path) -> None:
+    """The standards repository links the pack skills it develops with beside the global ones."""
+    standards = _standards(tmp_path)
+    pack_skill = standards / ".agents/packs/helper"
+    pack_skill.mkdir(parents=True)
+    (pack_skill / "SKILL.md").write_text("# Helper\n")
+    packs = {"tools": {"description": "Tools", "skills": ["helper"]}}
+    (standards / ".agents/skill-packs.json").write_text(json.dumps(packs))
+    link = standards / ".claude/skills/helper"
+    link.parent.mkdir(parents=True)
+    link.symlink_to("../../.agents/packs/helper", target_is_directory=True)
+    home = tmp_path / "home"
+
+    sync_globals(standards, home=home)
+    again = sync_globals(standards, home=home, check=True)
+
+    assert os.readlink(link) == "../../.agents/packs/helper"
+    assert not (home / ".claude/skills/helper").exists()  # still a pack skill, not a global one
+    assert not again.needs_attention
+
+
 def test_links_to_a_deleted_skill_are_reported_then_pruned(tmp_path: Path) -> None:
     standards = _standards(tmp_path)
     home = tmp_path / "home"
