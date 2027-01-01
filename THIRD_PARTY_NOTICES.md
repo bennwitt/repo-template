@@ -6859,7 +6859,7 @@ SOFTWARE.
 - License: MIT
 - Copyright: Copyright (c) 2023 shadcn
 - Skills:
-  - `shadcn` (a derived work, under MIT): from [skills/shadcn](https://github.com/shadcn-ui/ui/tree/a934a52d241f9c6648a153680ea52bd13eb924a1/skills/shadcn) at a934a52d241f
+  - `shadcn` (a derived work, under MIT): from [skills/shadcn](https://github.com/shadcn-ui/ui/tree/9e3d25c63d68a5ea920675164d574a1a7b495029/skills/shadcn) at 9e3d25c63d68
 
 ### LICENSE.md
 
