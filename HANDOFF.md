@@ -1,5 +1,28 @@
 # Handoff
 
+## Development dependencies and the build backend (2027-01-01)
+
+**Objective.** The owner asked for every outstanding pull request to be merged. Three
+Dependabot pull requests (#114 `uv_build`, #115 ruff, #116 mypy) could not pass:
+`tests/test_baseline_sync.py` requires the generated baseline to carry this repository's
+pins, and Dependabot changes `pyproject.toml` alone. This change replaces them.
+
+**Git state.** Branch `chore/dev-dependencies` from `main` at `e4e65e0`; see its pull request.
+
+**Changes.** `uv_build>=0.14.0,<0.15.0` in `pyproject.toml` and in the baseline
+(`templates.py`). `uv.lock` moves ruff to 0.17.8 and mypy to 2.5.0; their floors
+(`ruff>=0.13`, `mypy>=1.18`) stay as the baseline has them, where Dependabot had raised them.
+
+**Checks (2027-01-01).** `uv run pytest` 1352 passed; ruff 0.17.8 check and format clean;
+mypy 2.5.0 clean on `src`; `repo-template check . --no-hooks` "Standards are current."
+`uv build` of this package, and of a project generated in a temporary folder, produced a
+wheel and an sdist with the new range; the generated project's test passed.
+
+**Not changed.** The Azure Pipelines baseline still installs `uv==0.13.13`; it fetches the
+0.14 build backend like any other. `#112` (`actions/create-github-app-token` 2.2.2 to 3.5.0,
+a major version in the catalog maintenance workflow) is left open for the owner: CI does not
+run that workflow.
+
 ## README rewrite (2027-01-01)
 
 **Objective.** The owner asked for the README to be brought fully up to date: it was last
