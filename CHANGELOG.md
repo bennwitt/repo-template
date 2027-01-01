@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- A generated `pyproject.toml` builds with `uv_build>=0.14.0,<0.15.0` (was
+  `>=0.13.13,<0.14.0`), as this repository now does. `repo-template update .` offers the new
+  range to a repository that still has the old one.
 - **README rewritten for the current tool.** It now opens with what repo-template gives you,
   a three-step quick start (`setup-machine.sh`, the four ways a repository takes part,
   selecting packs), the packs by area, and how each assistant (Claude Code, Codex, GitHub

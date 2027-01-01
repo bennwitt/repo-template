@@ -30,7 +30,7 @@ packages = ["__PACKAGE_NAME__"]
 
 BUILD_SYSTEM = """
 [build-system]
-requires = ["uv_build>=0.13.13,<0.14.0"]
+requires = ["uv_build>=0.14.0,<0.15.0"]
 build-backend = "uv_build"
 
 """  # src/<package>/ is installed into the environment, so its tests can import it
