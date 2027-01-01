@@ -291,6 +291,7 @@ def dependencies(root: Path) -> list[dict[str, Any]]:
     projects = [
         root,
         *(root / "examples/mcp" / n for n in ("python", "langchain", "legacy-langchain")),
+        root / "servers/stagehand-mcp",
     ]
     for project in projects:
         if not (project / "pyproject.toml").is_file():

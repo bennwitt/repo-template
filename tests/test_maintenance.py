@@ -5,7 +5,13 @@ from pathlib import Path
 
 import pytest
 
-from repo_template.maintenance import CheckCache, automatic_reason, freshness_warning, read_json
+from repo_template.maintenance import (
+    CheckCache,
+    automatic_reason,
+    dependencies,
+    freshness_warning,
+    read_json,
+)
 from repo_template.release_policy import FRESHNESS
 
 NOW = datetime(2026, 11, 5, 12, tzinfo=UTC)
@@ -150,3 +156,17 @@ def test_immutable_blob_cache_checks_integrity_and_avoids_redownload(tmp_path):
     assert calls == [sha]
     (tmp_path / "objects" / sha).write_bytes(b"corrupt")
     assert github.blob("owner/repo", sha) == data and calls == [sha, sha]
+
+
+def test_the_upstream_report_covers_every_pinned_environment_this_repository_ships() -> None:
+    """The bundled server's pins went stale unseen while only the fixtures were reported."""
+    root = Path(__file__).resolve().parents[1]
+    manifests = {row["configuration"]["manifest"] for row in dependencies(root)}
+
+    assert {
+        "pyproject.toml",
+        "examples/mcp/python/pyproject.toml",
+        "examples/mcp/langchain/pyproject.toml",
+        "examples/mcp/legacy-langchain/pyproject.toml",
+        "servers/stagehand-mcp/pyproject.toml",
+    } <= manifests

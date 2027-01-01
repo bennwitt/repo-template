@@ -2,9 +2,18 @@
 
 ## Unreleased
 
-- A generated `pyproject.toml` builds with `uv_build>=0.14.0,<0.15.0` (was
-  `>=0.13.13,<0.14.0`), as this repository now does. `repo-template update .` offers the new
-  range to a repository that still has the old one.
+- **Current pins, and fewer Dependabot pull requests that can't pass.** The generated
+  `.github/dependabot.yml` sets `versioning-strategy: increase-if-necessary` for uv, so
+  Dependabot updates the lock and leaves a requirement alone when it already allows the new
+  release; `repo-template update .` brings an unedited file along. The Azure Pipelines
+  baseline installs uv 0.14.0. In this repository the MCP fixtures and the bundled Stagehand
+  server move to `uv_build` 0.14, FastMCP 4.2.12, FastAPI 0.170.9, httpx 0.29.0, pytest 9.2.0,
+  pytest-asyncio 1.5.0, tsx 4.23.18 and zod 4.6.7, and `globals --upstream` now reports the
+  bundled server's pins as it does the fixtures'.
+- A newly generated `pyproject.toml` builds with `uv_build>=0.14.0,<0.15.0` (was
+  `>=0.13.13,<0.14.0`), as this repository now does. An existing repository keeps the range
+  it has: `update` adds a `[build-system]` only where there is none, and that repository's
+  own Dependabot proposes the newer range.
 - **README rewritten for the current tool.** It now opens with what repo-template gives you,
   a three-step quick start (`setup-machine.sh`, the four ways a repository takes part,
   selecting packs), the packs by area, and how each assistant (Claude Code, Codex, GitHub

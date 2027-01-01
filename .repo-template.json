@@ -38,7 +38,7 @@
     },
     ".github/dependabot.yml": {
       "policy": "managed",
-      "sha256": "9820e8b80838dc09ae07a83813fa1ba2313126596749d4da8544482cc29bb18a"
+      "sha256": "3e64843bc6ebfa17010ec2d9798fb586a231a473435438897730daf073305cb2"
     },
     ".github/workflows/ci.yml": {
       "policy": "managed",

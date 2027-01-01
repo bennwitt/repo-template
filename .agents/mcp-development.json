@@ -11,8 +11,8 @@
     "fastmcp": {
       "registry": "pypi",
       "package": "fastmcp",
-      "version": "4.2.11",
-      "publishedAt": "2026-12-22T05:11:42.295256Z"
+      "version": "4.2.12",
+      "publishedAt": "2026-12-28T22:07:57.227800Z"
     },
     "typescript-server": {
       "registry": "npm",

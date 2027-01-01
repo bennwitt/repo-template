@@ -1,5 +1,44 @@
 # Handoff
 
+## Current pins across the repository (2027-01-01)
+
+**Objective.** The owner asked that nothing stay locked to an old package version and that
+Dependabot's pull requests stop failing for version reasons.
+
+**Git state.** Branch `chore/current-pins` from `main` at `83036c1`; see its pull request.
+
+**Changes.**
+
+- The baseline's `.github/dependabot.yml` (and this repository's copy) sets
+  `versioning-strategy: increase-if-necessary` for uv. Dependabot then updates the lock and
+  leaves a requirement such as `ruff>=0.13` alone, so the pull request no longer trips
+  `tests/test_baseline_sync.py`. A `uv_build` minor still changes `pyproject.toml`, because
+  the capped range excludes it: that one needs `templates.py` changed with it, by design.
+- Stale pins brought current: `uv_build>=0.14.0,<0.15.0` in the two MCP fixtures that build a
+  package and in `servers/stagehand-mcp` (they were on 0.12 and 0.9 to 0.11); the Azure
+  Pipelines baseline installs uv 0.14.0; FastMCP 4.2.12 in `.agents/mcp-development.json`,
+  the fixtures and the bundled server; FastAPI 0.170.9, pytest 9.2.0, pytest-asyncio 1.5.0,
+  httpx 0.29.0, tsx 4.23.18, zod 4.6.7. Locks regenerated.
+- `maintenance.dependencies` includes `servers/stagehand-mcp`, so `globals --upstream`
+  reports its drift; a test names the environments it must cover.
+- The changelog line from the earlier dependency update said `update` offers the new
+  `uv_build` range to existing repositories. It does not: `update` adds a `[build-system]`
+  only where there is none. Corrected.
+
+**Checks (2027-01-01).** `uv run pytest` passed; ruff, format and mypy clean;
+`repo-template check . --no-hooks` "Standards are current." Fixtures on the new locks:
+`examples/mcp/python` 12 passed, `langchain` 16 passed, `legacy-langchain` 1 passed,
+`typescript` build and 7 tests passed (Node 24), `servers/stagehand-mcp` 13 passed and 1
+skipped (its live test needs a local inference server).
+
+**Not verified.** An Azure Pipelines run with uv 0.14.0. Dependabot's behavior with the new
+setting, which shows at its next weekly run.
+
+**Still behind upstream.** `globals --upstream` on 2027-01-01 listed 42 vendored skills
+changed upstream and newer `@playwright/mcp` (0.0.88) and `shadcn` (4.24.2) releases. Those
+are a catalog upgrade (`globals --upgrade`), not part of this change. `legacy-langchain` stays
+on `mcp` 1.30.0, the last 1.x release, on purpose.
+
 ## Development dependencies and the build backend (2027-01-01)
 
 **Objective.** The owner asked for every outstanding pull request to be merged. Three
