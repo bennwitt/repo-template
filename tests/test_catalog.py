@@ -38,7 +38,7 @@ def test_skill_frontmatter_is_valid(name: str) -> None:
 
 
 def test_every_pack_lists_catalog_skills() -> None:
-    """A skill may be in several packs (frontend-design serves gradio, react and openwebui)."""
+    """A skill may be in several packs (frontend-design serves react, ux and openwebui)."""
     members = [name for skills in PACKS.values() for name in skills]
 
     assert set(members) <= set(SKILLS), set(members) - set(SKILLS)

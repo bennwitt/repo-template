@@ -848,6 +848,15 @@ if [ "$run_tools" = 1 ] && ! copilot_machine; then
       warn "browse's pin couldn't be read from $dir/.agents/machine-tools.json (above): not installed"
     fi
   fi
+  if have npm && confirm "Install the pi CLI (a global npm package; it needs Node 22.19 or later), for the pi pack?" n; then
+    if packages=$(pin "$dir" npm pi); then
+      # shellcheck disable=SC2086 # one argument per word
+      optional "Installing pi" npm install -g --ignore-scripts $packages
+      note "run pi, then /login, to connect a model; pi asks for no approval before it runs a command"
+    else
+      warn "pi's pin couldn't be read from $dir/.agents/machine-tools.json (above): not installed"
+    fi
+  fi
   if confirm "Set up the Azure CLI and azd, for the azure and foundry packs?" n; then
     if ! have az; then
       if [ "$os" = mac ] && have brew; then

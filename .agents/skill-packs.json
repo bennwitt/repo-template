@@ -36,6 +36,25 @@
       "graphql-architect"
     ]
   },
+  "assistant-ui": {
+    "description": "assistant-ui chat interfaces in React (assistant-ui/skills): setup and backends, elements and primitives, runtime, tools, generative UI, streaming, thread lists and upgrades, with its docs MCP server.",
+    "skills": [
+      "assistant-ui",
+      "setup",
+      "elements",
+      "primitives",
+      "markdown",
+      "runtime",
+      "thread-list",
+      "tools",
+      "generative-ui",
+      "streaming",
+      "update"
+    ],
+    "mcp": [
+      "assistant-ui-docs"
+    ]
+  },
   "atlassian": {
     "description": "Jira and Confluence through an Atlassian MCP server. It needs a sign-in, so connect one yourself (such as the Atlassian plugin); the pack ships none.",
     "skills": [
@@ -161,17 +180,6 @@
       "fastapi-services"
     ]
   },
-  "figma": {
-    "description": "Figma for designers and developers: Figma's read-only MCP server, an optional write server for the canvas, and Moore's Figma space (Sandbox, Dev, Prod) and design-to-code workflow",
-    "skills": [
-      "figma-implement-design",
-      "figma-workspace"
-    ],
-    "mcp": [
-      "figma",
-      "figma-write"
-    ]
-  },
   "foundry": {
     "description": "Microsoft Foundry: agents, models, evaluation and the Foundry SDK, through the Azure MCP foundry tools.",
     "skills": [
@@ -214,17 +222,6 @@
     "description": "Go services: goroutines and channels, interfaces and generics, gRPC or REST, testing and pprof.",
     "skills": [
       "golang-pro"
-    ]
-  },
-  "gradio": {
-    "description": "Building Gradio apps and calling Gradio apps through their API",
-    "skills": [
-      "frontend-design",
-      "gradio",
-      "hf-gradio"
-    ],
-    "mcp": [
-      "gradio-docs"
     ]
   },
   "implementation": {
@@ -277,14 +274,6 @@
     "plugins": [
       "langchain-skills@langchain-plugins",
       "langchain-mcp@langchain-plugins"
-    ]
-  },
-  "librechat": {
-    "description": "LibreChat as the chat front end: librechat.yaml, custom endpoints, MCP servers, agents and deployment; the @librechat/agents SDK and tool registries.",
-    "skills": [
-      "librechat-docs",
-      "librechat",
-      "librechat-agents"
     ]
   },
   "local-inference": {
@@ -346,6 +335,12 @@
       "neo4j-document-import-skill"
     ]
   },
+  "openui": {
+    "description": "OpenUI generative UI (thesysdev/skills): OpenUI Lang, component libraries, the @openuidev packages and CLI, Gateway and dashboards.",
+    "skills": [
+      "openui"
+    ]
+  },
   "openwebui": {
     "description": "Open WebUI as the chat front end for your own agents: connections, Pipes, Tools, Filters, tool servers and deployment.",
     "skills": [
@@ -357,6 +352,15 @@
     "description": "Measured browser, service, database and memory performance: matched baselines, profiling, experiment records and honest source-only audits. Uses available tools; ships no MCP server.",
     "skills": [
       "performance-optimization"
+    ]
+  },
+  "pi": {
+    "description": "Pi, the minimal agent harness (earendil-works/pi): running and scripting the CLI, building a harness on its SDK, RPC mode or agent core, extensions and packages, and MCP servers.",
+    "skills": [
+      "pi-cli",
+      "pi-sdk",
+      "pi-extensions",
+      "pi-mcp"
     ]
   },
   "planning": {

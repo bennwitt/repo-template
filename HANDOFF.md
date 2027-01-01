@@ -1,5 +1,183 @@
 # Handoff
 
+## README rewrite (2027-01-01)
+
+**Objective.** The owner asked for the README to be brought fully up to date: it was last
+written on 2026-12-12, before the minimal defaults, machine setup script, commit-message
+hooks, optional MCP servers and the newer packs.
+
+**Git state.** Branch `docs/readme-refresh` from `main` at `9126781`, in the linked worktree
+`.claude/worktrees/ui-packs`; see its pull request for the commit. It changes `README.md`,
+`CHANGELOG.md` and this file.
+
+**Changes.** `README.md` is rewritten: badges, a three-command opening, a "What you get"
+table, a quick start in three steps, the design-review example with the existing terminal
+image, every pack grouped by area, how each assistant gets its skills, and the two guide
+tables. The anchors older links point at are kept. It gives no exact catalog counts ("about
+50 packs and more than 200 skills"), so a pack added later doesn't make it wrong, but the
+pack table names every pack and needs a new pack added to it.
+
+**Checks (2027-01-01).** `uv run pytest` 1352 passed (`tests/test_docs.py` checks the README's
+links, anchors and flags); ruff and format clean; `repo-template check . --no-hooks`
+"Standards are current." With a temporary HOME: `new document-search` and its first test,
+`check .`, `update . --pack react --skill postgres-pro`, `globals --list --repo .`, the role
+preview, and the `--personal` and `--packs-only` checks all ran as the README says. The pack
+table was compared with `skill-packs.json`: all 49 packs, no other names.
+
+**Not verified.** How the page and its badges render on GitHub was not looked at.
+
+## OpenUI and assistant-ui packs, and sources without a license (2027-01-01)
+
+**Objective.** Add OpenUI and assistant-ui to the catalog from their upstream skill
+repositories (`thesysdev/skills`, `assistant-ui/skills`), with assistant-ui's hosted docs MCP
+server. `thesysdev/skills` states no license, and the owner directed that the catalog stop
+refusing such a source.
+
+**Git state.** Branch `feat/openui-assistant-ui-packs` from `main` at `fe22540`, in the linked
+worktree `.claude/worktrees/ui-packs`; see its pull request for the commits.
+
+**Changes.**
+
+- A source record may say `"license": "NONE"` with a `noLicense` reason and no
+  `licenseFiles` (`catalog.py`). The catalog and notices show "none stated upstream" with the
+  reason. `globals --upstream` reports a license file that appears in such a source, and a
+  refresh stops until it is recorded (`upstream.py`). Tests in `tests/test_provenance.py` and
+  `tests/test_upstream.py`; `docs/contributing.md`, `AGENTS.md` and the changelog describe it.
+- Pack `assistant-ui`: eleven skills vendored from `assistant-ui/skills` at `5ffdbcb`
+  (`assistant-ui`, `setup`, `elements`, `primitives`, `markdown`, `runtime`, `thread-list`,
+  `tools`, `generative-ui`, `streaming`, `update`). Its license is MIT, stated in its README,
+  which is the pinned license text. Its other ten skills (other frameworks, Assistant Cloud,
+  memory, copilots, observability, the MCP settings screen) are not vendored.
+- Pack server `assistant-ui-docs` at `https://www.assistant-ui.com/mcp`, with
+  `preview_template` denied (`mcp__*__preview_template` in the portable settings): it sends a
+  configuration to assistant-ui's sandbox and is the one tool the server doesn't mark
+  read-only.
+- Pack `openui`: the `openui` skill vendored from `thesysdev/skills` at `5e5ff43`, recorded
+  with license `NONE` on the owner's decision. OpenUI publishes no MCP server.
+- `docs/skill-packs.md`, `docs/mcp-servers.md` and the `repo-template` skill describe the
+  packs; the catalog and notices are regenerated.
+
+**Checks (2027-01-01).** See the pull request for the test, lint and type-check results. The
+owner ran `globals --upgrade ... --catalog-only` in a terminal and applied all twelve skills;
+each had been staged, verified against its upstream tree and scanned with no finding, and
+was held only for its new URLs. `tools/list` on the docs server returned the seven tools the
+record describes.
+
+**Not verified.** No session used the skills or called the docs server's tools. The
+assistant-ui skills are written for its 0.16 line; a project on 0.15 should check a detail
+against the docs for its version.
+
+**Next steps.**
+
+- The skill names are upstream's and generic (`setup`, `tools`, `update`, `runtime`): a
+  later catalog skill must not reuse them.
+- If `thesysdev/skills` adds a license, `globals --upstream` reports it: record the real
+  license then and drop `noLicense`.
+
+## Catalog audit: figma, gradio and librechat removed (2027-01-01)
+
+**Objective.** Remove what the owner ticked in the catalog audit of 2027-01-01: the `figma`,
+`gradio` and `librechat` packs, with the seven skills and three MCP servers only they listed.
+
+**Git state.** Branch `chore/remove-figma-gradio-librechat` from `main` at `c66b3f2`, in the
+linked worktree `.claude/worktrees/catalog-removal`; see its pull request for the commit. The
+main working tree still holds the uncommitted `feat/standards-checkout-selection` work,
+untouched.
+
+**Changes.**
+
+- Deleted `.agents/packs/` folders `figma-implement-design`, `figma-workspace`, `gradio`,
+  `hf-gradio`, `librechat`, `librechat-agents` and `librechat-docs`, with their lock entries,
+  `local` and `skills` records, and the three packs in `.agents/skill-packs.json`.
+- Deleted the sources `gradio-app/gradio` and `LibreChat-AI/docs` and their licence copies:
+  no skill from either remains. `TerminalSkills/skills` stays (`graphrag`, `lightrag`).
+- Deleted the servers `figma`, `figma-write` and `gradio-docs` from
+  `.agents/mcp-servers.json`, and 49 Figma and Weave permission rules from the portable
+  settings (19 denied, 30 ask-first).
+- `frontend-design` stays: `react`, `ux` and `openwebui` list it.
+- Guides, the `repo-template` skill, the glossary, the generated workflow table
+  (`templates.py` and this repository's `docs/agents/workflow.md`) and two skills written
+  here (`sam3`, `llama-app`) no longer name the removed packs or skills. Historical changelog
+  entries and `docs/plans` are left as written.
+- The test of the shipped Figma servers is deleted with them.
+
+**Checks (2027-01-01, this branch).** See the pull request for the test, lint and type-check
+results. In a temporary home, a repository created with `--pack librechat --pack figma
+--pack fastapi` from the old catalog reported one error per removed pack from `check` and
+`update` against this branch, with its links left in place; `update . --remove-pack
+librechat --remove-pack figma` removed the ten skill links, `.mcp.json` `mcpServers.figma`
+and the Codex entry, and `check` then printed "Standards are current."
+
+**Not verified.** No machine with a signed-in Figma server or a hand-installed Figma plugin
+was used, so the effect of dropping the permission rules was not observed in a client.
+
+**Next steps.**
+
+- Two repositories on the development machine select `librechat`: after the installed
+  checkout is pulled, run `repo-template update . --remove-pack librechat` in each. Their
+  `check` reports an error until then.
+- A repository that had the `figma` server is no longer on that machine; a copy elsewhere
+  needs `--remove-pack figma`.
+- No code is stranded: `playwright-unsafe` still uses the `allow` list that `figma-write`
+  shared, and another shipped server still uses the Codex tool allowlist.
+
+## Pi pack (2027-01-01)
+
+**Objective.** Add skills, and any MCP server, for pi (`earendil-works/pi`, formerly
+`badlogic/pi-mono`), which is being adopted for building agent harnesses.
+
+**Git state.** Branch `feat/pi-pack` from `main` at `c609632`, made in the linked worktree
+`.claude/worktrees/pi-pack` of the development checkout; see its pull request for the commit.
+The main working tree still holds the uncommitted `feat/standards-checkout-selection` work,
+untouched. That branch also edits `CHANGELOG.md`, `HANDOFF.md`, `docs/skill-packs.md` and the
+`repo-template` skill, in different places.
+
+**Changes.**
+
+- `.agents/packs/pi-cli`, `pi-sdk`, `pi-extensions`, `pi-mcp`: four local skills written from
+  pi's documentation at `v1.12.0` (`145f6b3`, 2026-12-25). Each tells the agent to read the
+  installed version's docs, which ship in the npm package, before relying on an API detail.
+- `.agents/skill-packs.json`: the `pi` pack. `.agents/skill-sources.json`: the four `local`
+  records, each `derivedFrom` `earendil-works/pi` with the doc pages it was written from, so
+  `globals --upstream` names the pages that changed. `.agents/licenses/earendil-works_pi__LICENSE.txt`.
+- `.agents/machine-tools.json` pins `pi` (`@earendil-works/pi-coding-agent` 1.12.0) and
+  `setup-machine.sh` offers it after the `browse` CLI (asks first, default no);
+  `tests/test_setup_machine.py` covers the install and the unanswered default.
+- `SKILL_CATALOG.md` and `THIRD_PARTY_NOTICES.md`, regenerated by `globals` under a temporary
+  HOME. `CHANGELOG.md`, `docs/skill-packs.md` (the pack, and "Use the catalog from pi") and the
+  `repo-template` skill describe it.
+
+**What was found upstream.**
+
+- Pi ships no skills about itself and no MCP server. Since 0.99 it has a built-in MCP
+  client, configured in `~/.pi/agent/mcp.json` and `.pi/mcp.json`. `pi.dev` has no docs MCP
+  endpoint and no `llms.txt`; its pages are served as Markdown at `pi.dev/docs/latest/<page>.md`.
+- Pi reads `~/.agents/skills/` and a repository's `.agents/skills/`, so the catalog already
+  reaches pi. It does not read `.mcp.json` or `.codex/config.toml`.
+- Not added: `TerminalSkills/skills@earendil-pi` (the scanner reports 2 high findings, a
+  `` !`…` `` sequence in its prose that Claude Code would run on load; `--no-input` holds it
+  for a terminal review), `K-Dense-AI/scientific-agent-skills@pi-agent` (checked against pi
+  0.99.2, and it tells the agent to add a citation to the user's work), and
+  `badlogic/pi-skills` (search, browser, Google and transcription tools for pi users, last
+  changed 2026-06; nothing about building on pi).
+
+**Checks (2027-01-01, in the worktree).** `uv run pytest`: 1343 passed; `uv run ruff check .`,
+`uv run ruff format --check .` and `uv run mypy src` pass; `uv run repo-template check .
+--no-hooks` prints "Standards are current."; `skill-scanner` reports no findings for the four
+skills; `globals --upstream --source earendil-works/pi --force` reports them current. With a
+temporary HOME, `globals` linked the catalog and `new demo --pack pi` linked the four skills
+into `.claude/skills/` and `.agents/skills/`, and `check` on it printed "Standards are
+current.".
+
+**Not verified.** Pi itself was not installed or run: the skills rest on its documentation,
+examples and package metadata at the tag, and the claim that pi loads `.agents/skills/` is its
+documentation's.
+
+**Next steps.** Possible follow-ups, each its own change: write pack MCP servers to `.pi/mcp.json` from `update` (pi as a third client);
+select `pi` in the repositories
+that build on it (`repo-template update . --pack pi`) once this is on `main` and the installed
+checkout is pulled.
+
 ## Development skills for this repository (2026-12-29)
 
 **Objective.** Give sessions in the standards repository the pack skills that match its own
