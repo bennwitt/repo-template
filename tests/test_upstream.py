@@ -1843,6 +1843,35 @@ def test_licenses_are_checked_before_a_refresh_and_a_skills_own(tmp_path: Path) 
     assert _git(root, "status", "--porcelain", "--untracked-files=all") == ""
 
 
+def test_a_license_that_appears_in_a_source_recorded_without_one_stops_a_refresh(
+    tmp_path: Path,
+) -> None:
+    github = FakeGitHub()
+    root = _catalog(tmp_path, github, V1)
+    sources = json.loads((root / ".agents/skill-sources.json").read_text())
+    sources["sources"]["o/r"] = {
+        "license": "NONE",
+        "copyright": "Not stated upstream",
+        "noLicense": "Upstream states none; vendored on the owner's decision",
+        "discover": "none",
+    }
+    (root / ".agents/skill-sources.json").write_text(json.dumps(sources, indent=2) + "\n")
+    (root / ".agents/licenses/o_r__LICENSE.txt").unlink()
+    result = sync_globals(root, home=tmp_path / "home")
+    assert result.errors == [], result.errors
+    _git(root, "commit", "-qam", "o/r states no license")
+
+    _publish(github, V2)  # with a LICENSE, as _publish adds one
+    report = upstream_report(root, github)
+    licensed = _run(root, github, ["s"], "a")
+    github.publish("o/r", V2)  # without one again
+    unlicensed = _run(root, github, ["s"], "a")
+
+    assert any("o/r: its LICENSE is new upstream" in line for line in report.review), report
+    assert any("its LICENSE is new upstream" in line for line in licensed.refused), licensed
+    assert unlicensed.applied == ["s"] and not unlicensed.refused, unlicensed
+
+
 def test_code_with_a_nul_byte_is_shown_not_called_binary(tmp_path: Path) -> None:
     github = FakeGitHub()
     root = _catalog(tmp_path, github, V1)

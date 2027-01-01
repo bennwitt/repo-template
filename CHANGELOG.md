@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- **A source that states no license can be vendored, recorded as such.** Until now
+  `globals --check` refused any source without an SPDX license and pinned license text. A
+  source record may now say `"license": "NONE"` with `"noLicense"`, a sentence saying who
+  decided to vendor it anyway and why, and no `licenseFiles`. The catalog and
+  `THIRD_PARTY_NOTICES.md` show "none stated upstream" with that sentence.
+  `globals --upstream` reports a license file that appears in such a source later, and a
+  refresh stops until the real license is recorded. Adding a skill from a new source with no
+  detectable license is still refused until the record is written by hand.
 - **Removed: the `figma`, `gradio` and `librechat` packs.** A catalog audit found them no
   longer wanted. Their skills are gone (`figma-implement-design`, `figma-workspace`, `gradio`,
   `hf-gradio`, `librechat`, `librechat-agents`, `librechat-docs`), and so are the pack MCP

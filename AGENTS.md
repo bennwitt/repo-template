@@ -108,7 +108,9 @@ machine-change rules below when exercising the CLI itself.
   shows it: `README.md`, `HOW_TO_UPDATE_MACHINE_AND_ITS_REPOS.md`, the `repo-template` skill, and
   `GLOSSARY.md` for a new term.
   Keep the README focused on choosing a task. Put detailed steps in the linked guide.
-- Every skill is recorded and licensed: vendored ones in the lock (and byte-identical to it,
+- Every skill is recorded with its license, or with an explicit record that upstream states
+  none (`"license": "NONE"` and the owner's `noLicense` reason; never a guessed license):
+  vendored ones in the lock (and byte-identical to it,
   except the frontmatter fields an override changes), local ones in
   `.agents/skill-sources.json`. Run `repo-template globals --standards-root .` after catalog
   changes; it records overrides and, once the catalog is clean, regenerates `SKILL_CATALOG.md`

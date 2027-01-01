@@ -57,6 +57,9 @@ DESCRIPTION_LIMIT = 350  # for descriptions this repository writes: overrides an
 SHA = re.compile(r"[0-9a-f]{40}")
 STAGE_PREFIX = ".repo-template-upgrade-"  # a `globals --upgrade` staging folder
 LICENSE_FILE = re.compile(r"(licen[cs]e|notice|copying)([.-].*)?", re.I)
+# SPDX's id for "states no license at all". A record may use it only with a `noLicense`
+# reason: who decided to vendor the work anyway, and why.
+NO_LICENSE = "NONE"
 
 # What Claude Code (2.1) runs when it loads a skill, found as it finds it. It drops a leading
 # BOM, ends the frontmatter at the first "---" anywhere, substitutes the arguments, and prefixes
@@ -392,7 +395,8 @@ def derived_inputs(record: dict[str, Any]) -> list[dict[str, Any]]:
 
 def _check_license(root: Path, label: str, source: str, record: Any, problems: _Problems) -> None:
     """A license record: an SPDX id, the copyright line as stated upstream, and each license
-    text, copied here and pinned to its upstream blob SHA."""
+    text, copied here and pinned to its upstream blob SHA. Where upstream states no license,
+    the record says so (NO_LICENSE) and why the work is vendored anyway, with no texts."""
     if not isinstance(record, dict):
         problems.add(None, f"{label}: no license record in {SOURCES_NAME}")
         return
@@ -400,6 +404,23 @@ def _check_license(root: Path, label: str, source: str, record: Any, problems: _
         if not isinstance(record.get(key), str) or not record[key].strip():
             problems.add(None, f"{label}: no '{key}' in {SOURCES_NAME}")
     files = record.get("licenseFiles")
+    reason = record.get("noLicense")
+    if record.get("license") == NO_LICENSE:
+        if not isinstance(reason, str) or not reason.strip():
+            problems.add(
+                None,
+                f"{label}: license {NO_LICENSE} (upstream states none) needs 'noLicense' in "
+                f"{SOURCES_NAME}: who decided to vendor it anyway, and why",
+            )
+        if files:
+            problems.add(
+                None,
+                f"{label}: license {NO_LICENSE} with 'licenseFiles'; record the license "
+                f"those files state",
+            )
+        return
+    if reason is not None:
+        problems.add(None, f"{label}: 'noLicense' is only for license {NO_LICENSE}; remove it")
     if not isinstance(files, dict) or not files:
         problems.add(
             None,
@@ -748,6 +769,11 @@ def check_integrity(root: Path, names: list[str]) -> list[str]:
 # Generated documents.
 
 
+def license_label(spdx: str) -> str:
+    """How a recorded license reads in the catalog and the notices."""
+    return "none stated upstream" if spdx == NO_LICENSE else spdx
+
+
 def _cell(text: str) -> str:
     """Text safe inside a Markdown table cell."""
     return " ".join(text.split()).replace("|", "\\|")
@@ -811,7 +837,8 @@ def render_catalog(root: Path, names: list[str], packs: dict[str, list[str]]) ->
         if fields.get("disable-model-invocation") == "true":
             notes.append("runs only as `/" + name + "`")
         lines.append(
-            f"| `{name}` | {_where(name, packs)} | {link} | {license_id} | {'; '.join(notes)} |"
+            f"| `{name}` | {_where(name, packs)} | {link} | {license_label(license_id)} | "
+            f"{'; '.join(notes)} |"
         )
     return "\n".join(lines + _mcp_rows(root))
 
@@ -912,9 +939,11 @@ def render_notices(root: Path, names: list[str]) -> str:
         parts += ["", f"## {source}", "", f"- Source: https://github.com/{source}"]
         if record.get("license"):
             parts += [
-                f"- License: {record['license']}",
+                f"- License: {license_label(record['license'])}",
                 f"- Copyright: {record.get('copyright', '?')}",
             ]
+        if record.get("license") == NO_LICENSE:
+            parts.append(f"- Vendored without a license: {record.get('noLicense', '?')}")
         if str(record.get("license", "")).startswith("CC-BY-SA"):
             parts.append(
                 f"- Changes this repository makes to these skills are licensed under "
