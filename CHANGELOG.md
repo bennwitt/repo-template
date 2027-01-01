@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **README rewritten for the current tool.** It now opens with what repo-template gives you,
+  a three-step quick start (`setup-machine.sh`, the four ways a repository takes part,
+  selecting packs), the packs by area, and how each assistant (Claude Code, Codex, GitHub
+  Copilot, pi) gets its skills. The design-review example and the guide tables stay.
 - **A source that states no license can be vendored, recorded as such.** Until now
   `globals --check` refused any source without an SPDX license and pinned license text. A
   source record may now say `"license": "NONE"` with `"noLicense"`, a sentence saying who
