@@ -88,7 +88,7 @@
       "command": "npx",
       "args": [
         "-y",
-        "@playwright/mcp@0.0.87",
+        "@playwright/mcp@0.0.88",
         "--isolated",
         "--headless",
         "--no-webmcp",
@@ -99,8 +99,8 @@
       "pin": {
         "registry": "npm",
         "package": "@playwright/mcp",
-        "version": "0.0.87",
-        "publishedAt": "2026-12-10T23:05:19Z"
+        "version": "0.0.88",
+        "publishedAt": "2026-12-17T23:32:35Z"
       },
       "deny": [
         "browser_run_code_unsafe"
@@ -118,7 +118,7 @@
       "command": "npx",
       "args": [
         "-y",
-        "@playwright/mcp@0.0.87",
+        "@playwright/mcp@0.0.88",
         "--isolated",
         "--headless",
         "--no-webmcp",
@@ -129,8 +129,8 @@
       "pin": {
         "registry": "npm",
         "package": "@playwright/mcp",
-        "version": "0.0.87",
-        "publishedAt": "2026-12-10T23:05:19Z"
+        "version": "0.0.88",
+        "publishedAt": "2026-12-17T23:32:35Z"
       },
       "allow": [
         "browser_run_code_unsafe"
@@ -152,14 +152,14 @@
       "command": "npx",
       "args": [
         "-y",
-        "shadcn@4.24.1",
+        "shadcn@4.24.2",
         "mcp"
       ],
       "pin": {
         "registry": "npm",
         "package": "shadcn",
-        "version": "4.24.1",
-        "publishedAt": "2026-12-04T12:09:55Z"
+        "version": "4.24.2",
+        "publishedAt": "2027-01-01T19:50:52Z"
       },
       "source": "https://ui.shadcn.com/docs/mcp",
       "why": "Searches and views items in the project's shadcn registries, and gives the command that adds one (it installs nothing itself)."

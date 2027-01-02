@@ -2337,7 +2337,7 @@ SOFTWARE.
   - `to-tickets`: [skills/engineering/to-tickets](https://github.com/mattpocock/skills/tree/0cf239c83ccd814b53e8d526dd7bef0e9a49aca3/skills/engineering/to-tickets) at 0cf239c83ccd
   - `triage`: [skills/engineering/triage](https://github.com/mattpocock/skills/tree/d80fa0f4ebe0c5714af0adf8670336065233ecc6/skills/engineering/triage) at d80fa0f4ebe0
   - `wait-what`: [skills/productivity/wait-what](https://github.com/mattpocock/skills/tree/d80fa0f4ebe0c5714af0adf8670336065233ecc6/skills/productivity/wait-what) at d80fa0f4ebe0
-  - `wayfinder`: [skills/engineering/wayfinder](https://github.com/mattpocock/skills/tree/0cf239c83ccd814b53e8d526dd7bef0e9a49aca3/skills/engineering/wayfinder) at 0cf239c83ccd
+  - `wayfinder`: [skills/engineering/wayfinder](https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/wayfinder) at 558baad362af
   - `wizard`: [skills/engineering/wizard](https://github.com/mattpocock/skills/tree/49dd158d1076134a641b33efb035946536778336/skills/engineering/wizard) at 49dd158d1076
   - `writing-beats`: [skills/in-progress/writing-beats](https://github.com/mattpocock/skills/tree/321658273cb1d20b76026717d027d505790106d4/skills/in-progress/writing-beats) at 321658273cb1
   - `writing-for-agents`: [skills/productivity/writing-for-agents](https://github.com/mattpocock/skills/tree/321658273cb1d20b76026717d027d505790106d4/skills/productivity/writing-for-agents) at 321658273cb1
@@ -3253,7 +3253,7 @@ SOFTWARE
 - License: Apache-2.0
 - Copyright: Portions Copyright (c) Microsoft Corporation.
 - Skills:
-  - `playwright-trace`: [packages/playwright-core/src/tools/skills/playwright-trace](https://github.com/microsoft/playwright/tree/3c14ce782706e0a5c474a7034e5eafbd4fe0b7a4/packages/playwright-core/src/tools/skills/playwright-trace) at 3c14ce782706
+  - `playwright-trace`: [packages/playwright-core/src/tools/skills/playwright-trace](https://github.com/microsoft/playwright/tree/4222ebe7f99e30789ee65f29b14ac9f29f7ff9bd/packages/playwright-core/src/tools/skills/playwright-trace) at 4222ebe7f99e
 
 ### LICENSE
 
@@ -6859,7 +6859,7 @@ SOFTWARE.
 - License: MIT
 - Copyright: Copyright (c) 2023 shadcn
 - Skills:
-  - `shadcn` (a derived work, under MIT): from [skills/shadcn](https://github.com/shadcn-ui/ui/tree/a934a52d241f9c6648a153680ea52bd13eb924a1/skills/shadcn) at a934a52d241f
+  - `shadcn` (a derived work, under MIT): from [skills/shadcn](https://github.com/shadcn-ui/ui/tree/9e3d25c63d68a5ea920675164d574a1a7b495029/skills/shadcn) at 9e3d25c63d68
 
 ### LICENSE.md
 

@@ -153,6 +153,10 @@
   owner's decision. OpenUI publishes no MCP server.
 - Skills added from upstream: `assistant-ui`, `elements`, `generative-ui`, `markdown`, `openui`,
   `primitives`, `runtime`, `setup`, `streaming`, `thread-list`, `tools`, `update`.
+- Skills refreshed from upstream: `wayfinder`, and `playwright-trace` at v1.66.1.
+- MCP servers re-pinned to their newest final release: `playwright`, `playwright-unsafe`, `shadcn`.
+- The `shadcn` skill names shadcn 4.24.2, the release its MCP server is pinned to. Upstream's
+  skill text did not change between the commit it was derived from and that release.
 
 ## 0.9.0 - 2026-12-10
 

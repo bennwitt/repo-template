@@ -1,5 +1,45 @@
 # Handoff
 
+## Catalog upgrade from upstream: what applied and what is held (2027-01-01)
+
+**Objective.** Bring the catalog current with upstream, as the owner asked. `globals
+--upstream` listed 42 vendored skills changed upstream and three MCP servers with newer
+releases.
+
+**Git state.** Branch `chore/catalog-upstream` from `main` at `a47b23c`; see its pull request.
+
+**Applied.**
+
+- Skills refreshed by `globals --upgrade ... --catalog-only --no-input` (clean scans, nothing
+  to review): `wayfinder`, and `playwright-trace` re-pinned to v1.66.1.
+- MCP servers re-pinned: `playwright` and `playwright-unsafe` to `@playwright/mcp` 0.0.88,
+  `shadcn` to 4.24.2. `tests/test_mcp.py` expects the new Playwright pin.
+- The local `shadcn` skill names 4.24.2 throughout and records upstream commit `9e3d25c`
+  (the `shadcn@4.24.2` tag). Upstream's `skills/shadcn` is identical at that tag and at the
+  commit the skill was derived from, and its `LICENSE.md` blob is unchanged.
+
+**Held for the owner, in a terminal.** The same run left 38 skills as they are, because each
+needs a person to look at it: new or untrusted URLs, files the scanner does not read, an
+upstream description that an override replaces, or scan findings (`prompt-engineer`: 3
+critical; `azure-diagnostics`: 5 medium). From a clean checkout of `main`:
+
+```bash
+uv run repo-template globals --standards-root . --catalog-only --upgrade
+```
+
+It shows each changed skill and asks apply, skip or quit. Two are pinned to a release and
+need naming: `fastapi/fastapi@fastapi/.agents/skills/fastapi#0.170.9` and
+`microsoft/playwright-cli@skills/playwright-cli#v0.1.27`.
+
+**Refused.** `managed-deep-agents`: the upgrade reported "SKILL.md must start with a ---
+frontmatter block" for upstream's copy. `eval-engineering`, from the same source
+(`langchain-ai/langchain-skills`), was named in the run and appears in neither the refreshed
+nor the held list; why was not looked into.
+
+**Checks (2027-01-01).** `uv run pytest` 1353 passed; ruff and format clean;
+`repo-template check . --no-hooks` "Standards are current."; `globals --check` with a
+temporary HOME reports no catalog error. The re-pinned servers were not started.
+
 ## Current pins across the repository (2027-01-01)
 
 **Objective.** The owner asked that nothing stay locked to an old package version and that

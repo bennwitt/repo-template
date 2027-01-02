@@ -142,7 +142,7 @@
       "files": [],
       "expected_output": "Components composed with UI SDK APIs: render without nativeButton, Select placeholder on the root, array slider values, string accordion values, checked=\"indeterminate\", toast() from the toast component.",
       "expectations": [
-        "Reads base from npx shadcn@4.24.1 info and follows rules/ui-sdk.md",
+        "Reads base from npx shadcn@4.24.2 info and follows rules/ui-sdk.md",
         "Docs link is <Button render={<a href=\"/docs\" />}> with no nativeButton and no asChild",
         "DropdownMenuTrigger and DialogTrigger use render={<Button />}; DialogContent has a DialogTitle",
         "Select has placeholder on the Select root and SelectItems inside SelectGroup",
